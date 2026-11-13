@@ -4,7 +4,7 @@
 > **Topic:** `portfolio` | **Action:** `db-migration`  
 
 - [x] Task 1: Clean up obsolete tables in `alexseif` MySQL database and verify `user` table integrity
-- [ ] Task 2: Initialize Symfony 6.4 backend skeleton in `/var/www/alexseif.com/backend` with Composer dependencies
+- [x] Task 2: Initialize Symfony 6.4 backend skeleton in `/var/www/alexseif.com/backend` with Composer dependencies
 - [ ] Task 3: Configure backend environment (`.env.local`), database connection, Nelmio CORS, and security firewall with login throttling
 - [ ] Task 4: Implement Doctrine entities (`User`, `Client`, `Project`) and execute migrations
 - [ ] Task 5: Configure Vite (`pentatrion/vite-bundle`) and EasyAdmin 4 dashboard controllers
