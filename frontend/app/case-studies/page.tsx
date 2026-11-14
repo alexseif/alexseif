@@ -19,8 +19,8 @@ export const metadata: Metadata = {
 };
 
 export default async function CaseStudiesIndex() {
-  const selectedProjects = getSelectedProjects();
-  const archiveProjects = getArchiveProjects();
+  const selectedProjects = await getSelectedProjects();
+  const archiveProjects = await getArchiveProjects();
 
   const jsonLd = {
     "@context": "https://schema.org",

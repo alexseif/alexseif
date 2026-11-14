@@ -9,7 +9,7 @@ import { ReactNode } from "react";
 import type { Metadata } from "next";
 
 export async function generateStaticParams() {
-  const slugs = getProjectSlugs();
+  const slugs = await getProjectSlugs();
   return slugs.map((slug) => ({
     slug: slug.replace(/\.(md|yaml)$/, ""),
   }));
@@ -22,7 +22,7 @@ export async function generateMetadata({
 }): Promise<Metadata> {
   const { slug } = await params;
   try {
-    const project = getProjectBySlug(slug);
+    const project = await getProjectBySlug(slug);
     return {
       title: `${project.title} | Case Study`,
       description:
@@ -50,7 +50,7 @@ export default async function CaseStudyPage({
   const { slug } = await params;
   let project;
   try {
-    project = getProjectBySlug(slug);
+    project = await getProjectBySlug(slug);
   } catch (e) {
     notFound();
   }

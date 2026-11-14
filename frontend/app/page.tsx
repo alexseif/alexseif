@@ -7,7 +7,7 @@ import { FloatingActionDock } from "@/components/home/FloatingActionDock";
 import { Footer } from "@/components/Footer";
 
 export default async function HomePage() {
-  const allSelected = getSelectedProjects();
+  const allSelected = await getSelectedProjects();
   // Randomly select 4 projects from the selected projects pool
   const eliteProjects = [...allSelected].sort(() => 0.5 - Math.random()).slice(0, 4);
 

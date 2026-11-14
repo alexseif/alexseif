@@ -1,20 +1,31 @@
 import React from "react"
 import type { Metadata } from 'next'
-import { Amiri, Inter } from 'next/font/google'
+import localFont from 'next/font/local'
 import Script from 'next/script'
 import { NavigationProgressBar } from '@/components/NavigationProgressBar'
 import './globals.css'
 
-const _amiri = Amiri({
-  subsets: ["arabic", "latin"],
-  weight: ["400", "700"],
-  variable: "--font-arabic",
-  display: "swap",
+const _amiri = localFont({
+  src: [
+    {
+      path: '../public/fonts/Amiri_Regular.ttf',
+      weight: '400',
+      style: 'normal',
+    },
+    {
+      path: '../public/fonts/Amiri_Bold.ttf',
+      weight: '700',
+      style: 'normal',
+    },
+  ],
+  variable: '--font-arabic',
+  display: 'swap',
 });
-const _inter = Inter({
-  subsets: ["latin"],
-  variable: "--font-sans",
-  display: "swap",
+
+const _inter = localFont({
+  src: '../public/fonts/Inter.woff2',
+  variable: '--font-sans',
+  display: 'swap',
 });
 
 export const metadata: Metadata = {

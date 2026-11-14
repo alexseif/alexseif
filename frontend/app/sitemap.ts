@@ -1,9 +1,9 @@
 import { MetadataRoute } from "next";
 import { getAllProjects } from "@/lib/projects";
 
-export default function sitemap(): MetadataRoute.Sitemap {
+export default async function sitemap(): Promise<MetadataRoute.Sitemap> {
   const baseUrl = "https://alexseif.com";
-  const projects = getAllProjects();
+  const projects = await getAllProjects();
 
   const staticRoutes: MetadataRoute.Sitemap = [
     {
