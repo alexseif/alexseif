@@ -32,10 +32,10 @@ class ClientCrudController extends AbstractCrudController
     public function configureFields(string $pageName): iterable
     {
         yield IdField::new('id')->hideOnForm();
-        yield TextField::new('name', 'Client / Company Name');
+        yield TextField::new('name', 'Company / Experience');
         yield SlugField::new('slug')->setTargetFieldName('name');
-        yield TextField::new('client_type', 'Organization Type');
-        yield TextField::new('industry', 'Industry');
+        yield TextField::new('client_type', 'Organization Type')->hideOnIndex();
+        yield TextField::new('industry', 'Industry')->hideOnIndex();
         yield UrlField::new('website', 'Website URL')->hideOnIndex();
         yield TextField::new('primary_role', 'Primary Role');
         yield IntegerField::new('start_year', 'Start Year');

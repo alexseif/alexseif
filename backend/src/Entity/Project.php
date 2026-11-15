@@ -30,6 +30,18 @@ class Project
     #[Groups(['project:read', 'client:read'])]
     private ?string $title = null;
 
+    #[ORM\Column(length: 255, nullable: true)]
+    #[Groups(['project:read', 'client:read'])]
+    private ?string $client_name = null;
+
+    #[ORM\Column(length: 255, nullable: true)]
+    #[Groups(['project:read', 'client:read'])]
+    private ?string $client_type = null;
+
+    #[ORM\Column(length: 255, nullable: true)]
+    #[Groups(['project:read', 'client:read'])]
+    private ?string $industry = null;
+
     #[ORM\Column]
     #[Groups(['project:read', 'client:read'])]
     private ?int $year = null;
@@ -123,6 +135,42 @@ class Project
     public function setTitle(string $title): static
     {
         $this->title = $title;
+
+        return $this;
+    }
+
+    public function getClientName(): ?string
+    {
+        return $this->client_name;
+    }
+
+    public function setClientName(?string $client_name): static
+    {
+        $this->client_name = $client_name;
+
+        return $this;
+    }
+
+    public function getClientType(): ?string
+    {
+        return $this->client_type;
+    }
+
+    public function setClientType(?string $client_type): static
+    {
+        $this->client_type = $client_type;
+
+        return $this;
+    }
+
+    public function getIndustry(): ?string
+    {
+        return $this->industry;
+    }
+
+    public function setIndustry(?string $industry): static
+    {
+        $this->industry = $industry;
 
         return $this;
     }

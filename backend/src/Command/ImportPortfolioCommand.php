@@ -8,22 +8,30 @@ use Doctrine\ORM\EntityManagerInterface;
 use Symfony\Component\Console\Attribute\AsCommand;
 use Symfony\Component\Console\Command\Command;
 use Symfony\Component\Console\Input\InputInterface;
+use Symfony\Component\Console\Input\InputOption;
 use Symfony\Component\Console\Output\OutputInterface;
 use Symfony\Component\Console\Style\SymfonyStyle;
+use Symfony\Component\HttpKernel\KernelInterface;
 use Symfony\Component\String\Slugger\AsciiSlugger;
 use Symfony\Component\Yaml\Yaml;
 
 #[AsCommand(
     name: 'app:import-portfolio',
-    description: 'Import portfolio projects from markdown and experiences from YAML into the MySQL database'
+    description: 'Import portfolio experiences and projects into MySQL (idempotent, supports --fresh)'
 )]
 class ImportPortfolioCommand extends Command
 {
     public function __construct(
         private EntityManagerInterface $em,
-        private \Symfony\Component\HttpKernel\KernelInterface $kernel
+        private KernelInterface $kernel
     ) {
         parent::__construct();
+    }
+
+    protected function configure(): void
+    {
+        $this
+            ->addOption('fresh', null, InputOption::VALUE_NONE, 'Empty client and project tables before importing');
     }
 
     protected function execute(InputInterface $input, OutputInterface $output): int
@@ -36,82 +44,99 @@ class ImportPortfolioCommand extends Command
         $projectsDir = $rootPath . '/projects';
         $selectedDir = $rootPath . '/projects/selected';
 
-        $io->title('Migrating Portfolio to MySQL Database');
+        if ($input->getOption('fresh')) {
+            $io->warning('Emptying project and client tables...');
+            $connection = $this->em->getConnection();
+            $connection->executeStatement('SET FOREIGN_KEY_CHECKS = 0');
+            $connection->executeStatement('TRUNCATE TABLE project');
+            $connection->executeStatement('TRUNCATE TABLE client');
+            $connection->executeStatement('SET FOREIGN_KEY_CHECKS = 1');
+            $io->success('Tables emptied.');
+        }
 
-        // --- Step 1: Import Experiences (Clients / Agencies) ---
+        $io->title('Importing Career Experiences as Clients');
+
+        // --- Step 1: Ingest Experiences (The 6 Canonical Employers / Agencies) ---
+        $experienceFiles = glob($experiencesDir . '/*.yaml') ?: [];
         $clientsBySlug = [];
-        $clientsByName = [];
 
-        // Preload existing clients
-        $existingClients = $this->em->getRepository(Client::class)->findAll();
-        foreach ($existingClients as $c) {
-            $clientsBySlug[$c->getSlug()] = $c;
-            $clientsByName[mb_strtolower($c->getName())] = $c;
-        }
-
-        if (is_dir($experiencesDir)) {
-            $experienceFiles = glob($experiencesDir . '/*.yaml') ?: [];
-            $io->section(sprintf('Importing %d Experiences from %s', count($experienceFiles), $experiencesDir));
-
-            foreach ($experienceFiles as $file) {
-                $yamlData = Yaml::parseFile($file);
-                if (!is_array($yamlData) || empty($yamlData['company_agency'])) {
-                    continue;
-                }
-
-                $name = trim($yamlData['company_agency']);
-                $slug = strtolower($slugger->slug($name)->toString());
-
-                $client = $clientsBySlug[$slug] ?? $clientsByName[mb_strtolower($name)] ?? new Client();
-                $client->setName($name);
-                $client->setSlug($slug);
-
-                if (!empty($yamlData['employment_type'])) {
-                    $client->setEmploymentType($yamlData['employment_type']);
-                }
-                if (!empty($yamlData['primary_role'])) {
-                    $client->setPrimaryRole($yamlData['primary_role']);
-                }
-                if (!empty($yamlData['timeline']['start_year'])) {
-                    $client->setStartYear((int)$yamlData['timeline']['start_year']);
-                }
-                if (!empty($yamlData['timeline']['end_year'])) {
-                    $client->setEndYear((int)$yamlData['timeline']['end_year']);
-                }
-                if (!empty($yamlData['agency_level_impact']) && is_array($yamlData['agency_level_impact'])) {
-                    $client->setAgencyLevelImpact($yamlData['agency_level_impact']);
-                }
-
-                $this->em->persist($client);
-                $clientsBySlug[$slug] = $client;
-                $clientsByName[mb_strtolower($name)] = $client;
-                $io->writeln(sprintf('  [Client Experience] %s (slug: %s)', $name, $slug));
+        foreach ($experienceFiles as $file) {
+            $yamlData = Yaml::parseFile($file);
+            if (!is_array($yamlData) || empty($yamlData['company_agency'])) {
+                continue;
             }
-            $this->em->flush();
+
+            $name = trim($yamlData['company_agency']);
+            $fileSlug = basename($file, '.yaml'); // e.g. 2006-consultancy, 2020-isoft
+
+            // Canonical slugs for reliable mapping
+            $slug = match ($fileSlug) {
+                '2006-consultancy' => 'independent-consultancy',
+                '2009-mitchdesigns' => 'mitchdesigns',
+                '2009-wallety' => 'wallety',
+                '2016-niletech' => 'niletech',
+                '2020-isoft' => 'isoft',
+                '2024-meemdev' => 'meemdev',
+                default => strtolower($slugger->slug($name)->toString()),
+            };
+
+            $client = $this->em->getRepository(Client::class)->findOneBy(['slug' => $slug]) ?? new Client();
+            $client->setName($name);
+            $client->setSlug($slug);
+
+            if (!empty($yamlData['employment_type'])) {
+                $client->setEmploymentType($yamlData['employment_type']);
+            }
+            if (!empty($yamlData['primary_role'])) {
+                $client->setPrimaryRole($yamlData['primary_role']);
+            }
+            if (!empty($yamlData['timeline']['start_year'])) {
+                $client->setStartYear((int)$yamlData['timeline']['start_year']);
+            }
+            if (!empty($yamlData['timeline']['end_year'])) {
+                $client->setEndYear((int)$yamlData['timeline']['end_year']);
+            }
+            if (!empty($yamlData['agency_level_impact']) && is_array($yamlData['agency_level_impact'])) {
+                $client->setAgencyLevelImpact($yamlData['agency_level_impact']);
+            }
+
+            $this->em->persist($client);
+            $clientsBySlug[$slug] = $client;
+            $io->writeln(sprintf('  [Experience Client] %s (%s, %d - %s)', $name, $slug, $client->getStartYear(), $client->getEndYear() ?: 'Present'));
         }
 
-        // --- Step 2: Import Projects ---
+        $this->em->flush();
+        $io->success(sprintf('Seeded %d canonical experiences/clients.', count($clientsBySlug)));
+
+        // --- Step 2: Map and Ingest Projects ---
         $selectedFiles = [];
         if (is_dir($selectedDir)) {
             foreach (glob($selectedDir . '/*.md') ?: [] as $f) {
-                $base = basename($f, '.md');
-                $selectedFiles[$base] = $f;
+                $selectedFiles[basename($f, '.md')] = $f;
             }
         }
 
         $allProjectFiles = [];
         if (is_dir($projectsDir)) {
             foreach (glob($projectsDir . '/*.md') ?: [] as $f) {
-                $base = basename($f, '.md');
-                $allProjectFiles[$base] = $f;
+                $allProjectFiles[basename($f, '.md')] = $f;
             }
         }
 
-        // Merge selected into all files so we process all unique project slugs
         $mergedSlugs = array_unique(array_merge(array_keys($allProjectFiles), array_keys($selectedFiles)));
         sort($mergedSlugs);
 
-        $io->section(sprintf('Importing %d Unique Project Dossiers', count($mergedSlugs)));
+        $io->section(sprintf('Importing %d Projects Mapped to Experiences', count($mergedSlugs)));
+
+        $mappingRules = [
+            'isoft' => ['isoft', 'saso', 'aman', 'dubai-police', 'moi-egypt', 'salama'],
+            'mitchdesigns' => ['mitchdesigns', 'smash', 'agazat', 'bouri', 'resort', 'giftery', 'alsson', 'arts-mart', 'farah', 'mystic', 'myzouk', 'soho', 'jamming', 'yadaweya', 'egyptolution', 'taziry', 'training-staff'],
+            'wallety' => ['wallety'],
+            'niletech' => ['niletech', '218tv', 'turathuna'],
+            'meemdev' => ['meem', 'sef-academy'],
+        ];
+
+        $consultancyClient = $clientsBySlug['independent-consultancy'] ?? reset($clientsBySlug);
 
         $importedCount = 0;
         foreach ($mergedSlugs as $slug) {
@@ -136,48 +161,37 @@ class ImportPortfolioCommand extends Command
             $title = $frontmatter['title'] ?? $frontmatter['client_name'] ?? str_replace('-', ' ', $slug);
             $year = !empty($frontmatter['year']) ? (int)$frontmatter['year'] : 0;
             $clientName = !empty($frontmatter['client_name']) ? trim($frontmatter['client_name']) : $title;
-            $clientSlug = strtolower($slugger->slug($clientName)->toString());
 
-            // Associate or create Client
-            $client = $clientsBySlug[$clientSlug] ?? $clientsByName[mb_strtolower($clientName)] ?? null;
-            if (!$client) {
-                // Check if agency or parent company matches
-                $client = new Client();
-                $client->setName($clientName);
-                $client->setSlug($clientSlug);
-                if (!empty($frontmatter['client_type'])) {
-                    $client->setClientType($frontmatter['client_type']);
-                }
-                if (!empty($frontmatter['industry'])) {
-                    $client->setIndustry($frontmatter['industry']);
-                }
-                if (!empty($frontmatter['project_role'])) {
-                    $client->setPrimaryRole($frontmatter['project_role']);
-                }
-                if ($year > 0) {
-                    $client->setStartYear($year);
-                    $client->setEndYear($year);
-                }
-                $this->em->persist($client);
-                $this->em->flush(); // flush so client gets an ID
-                $clientsBySlug[$clientSlug] = $client;
-                $clientsByName[mb_strtolower($clientName)] = $client;
-            } else {
-                if (empty($client->getClientType()) && !empty($frontmatter['client_type'])) {
-                    $client->setClientType($frontmatter['client_type']);
-                }
-                if (empty($client->getIndustry()) && !empty($frontmatter['industry'])) {
-                    $client->setIndustry($frontmatter['industry']);
+            // Determine which of the 6 experiences owns this project
+            $matchedExpSlug = null;
+            $slugLower = strtolower($slug);
+            $clientNameLower = strtolower($clientName);
+
+            foreach ($mappingRules as $expSlug => $patterns) {
+                foreach ($patterns as $pattern) {
+                    if (str_contains($slugLower, $pattern) || str_contains($clientNameLower, $pattern)) {
+                        $matchedExpSlug = $expSlug;
+                        break 2;
+                    }
                 }
             }
 
-            // Find or create Project
+            $targetClient = $matchedExpSlug ? ($clientsBySlug[$matchedExpSlug] ?? $consultancyClient) : $consultancyClient;
+
+            // Find or create Project idempotently
             $project = $this->em->getRepository(Project::class)->findOneBy(['slug' => $slug]) ?? new Project();
-            $project->setClient($client);
+            $project->setClient($targetClient);
             $project->setSlug($slug);
             $project->setTitle($title);
             $project->setYear($year);
+            $project->setClientName($clientName);
 
+            if (!empty($frontmatter['client_type'])) {
+                $project->setClientType($frontmatter['client_type']);
+            }
+            if (!empty($frontmatter['industry'])) {
+                $project->setIndustry($frontmatter['industry']);
+            }
             if (!empty($frontmatter['project_role'])) {
                 $project->setProjectRole($frontmatter['project_role']);
             }
@@ -198,17 +212,18 @@ class ImportPortfolioCommand extends Command
             $importedCount++;
 
             $io->writeln(sprintf(
-                '  [%s] %s (%d) -> Client: %s',
+                '  [%s] %s (%d) -> %s [Client: %s]',
                 $project->isSelected() ? 'FEATURED' : 'ARCHIVE ',
                 $title,
                 $year,
-                $client->getName()
+                $targetClient->getName(),
+                $clientName
             ));
         }
 
         $this->em->flush();
 
-        $io->success(sprintf('Successfully imported %d clients and %d projects into MySQL!', count($clientsBySlug), $importedCount));
+        $io->success(sprintf('Successfully imported %d experiences and %d projects into MySQL (zero duplicates).', count($clientsBySlug), $importedCount));
 
         return Command::SUCCESS;
     }

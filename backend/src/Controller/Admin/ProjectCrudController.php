@@ -45,9 +45,12 @@ class ProjectCrudController extends AbstractCrudController
         yield IdField::new('id')->hideOnForm();
         yield TextField::new('title', 'Project Title');
         yield SlugField::new('slug')->setTargetFieldName('title');
-        yield AssociationField::new('client', 'Client / Agency');
+        yield AssociationField::new('client', 'Experience / Agency');
+        yield TextField::new('client_name', 'End Client / Brand');
         yield IntegerField::new('year', 'Year');
         yield TextField::new('project_role', 'Engineering Role');
+        yield TextField::new('client_type', 'Client Type')->hideOnIndex();
+        yield TextField::new('industry', 'Industry')->hideOnIndex();
         yield BooleanField::new('selected', 'Featured / Selected');
         yield BooleanField::new('interview_completed', 'Interview Done')->hideOnIndex();
         yield TextareaField::new('subtitle', 'Subtitle / Headline')->hideOnIndex();
