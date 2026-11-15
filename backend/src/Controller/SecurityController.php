@@ -31,6 +31,10 @@ class SecurityController extends AbstractController
             'sign_in_label' => 'Log in',
             'username_parameter' => '_username',
             'password_parameter' => '_password',
+            'remember_me_enabled' => true,
+            'remember_me_parameter' => '_remember_me',
+            'remember_me_checked' => true,
+            'remember_me_label' => 'Remember me',
         ]);
     }
 

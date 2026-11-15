@@ -40,14 +40,14 @@ class DashboardController extends AbstractDashboardController
         yield MenuItem::linkToDashboard('Dashboard', 'fa fa-home');
 
         yield MenuItem::section('Portfolio Management');
-        yield MenuItem::linkToCrud('Projects', 'fas fa-layer-group', Project::class);
-        yield MenuItem::linkToCrud('Clients & Experiences', 'fas fa-building', Client::class);
+        yield MenuItem::linkTo(ProjectCrudController::class, 'Projects', 'fas fa-layer-group');
+        yield MenuItem::linkTo(ClientCrudController::class, 'Clients & Experiences', 'fas fa-building');
 
         yield MenuItem::section('Access Control');
-        yield MenuItem::linkToCrud('Administrators', 'fas fa-user-shield', User::class);
+        yield MenuItem::linkTo(UserCrudController::class, 'Administrators', 'fas fa-user-shield');
 
         yield MenuItem::section('Site');
-        yield MenuItem::linkToUrl('Live Site', 'fas fa-external-link-alt', 'https://alexseif.com');
-        yield MenuItem::linkToRoute('Logout', 'fas fa-sign-out-alt', 'admin_logout');
+        yield MenuItem::linkToUrl('Live Site', 'fas fa-external-link-alt', 'http://alexseif.local');
+        yield MenuItem::linkToLogout('Logout', 'fas fa-sign-out-alt');
     }
 }

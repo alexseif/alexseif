@@ -25,6 +25,11 @@ security:
             logout:
                 path: admin_logout
                 target: admin_login
+            remember_me:
+                secret: '%kernel.secret%'
+                lifetime: 2592000
+                path: /
+                always_remember_me: false
             login_throttling:
                 max_attempts: 5
                 interval: '15 minutes'
