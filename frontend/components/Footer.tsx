@@ -29,7 +29,10 @@ export function Footer() {
             <span title="Kuwait">KW</span>
           </div>
 
-          <div className="flex items-center gap-6">
+          <div className="flex flex-wrap items-center justify-center md:justify-end gap-6">
+            <Link href="/services" className="text-foreground hover:text-primary transition-colors text-[10px] font-mono tracking-widest uppercase">
+              [ Services & Pathways ]
+            </Link>
             <Link href="/resume" className="text-foreground hover:text-primary transition-colors text-[10px] font-mono tracking-widest uppercase">
               [ Alex Seif CV.pdf ]
             </Link>
