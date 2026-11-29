@@ -3,6 +3,7 @@ import { HeroSection } from "@/components/home/HeroSection";
 
 export const dynamic = "force-dynamic";
 import { StatCounterSection } from "@/components/home/StatCounterSection";
+import { WaysToWorkTogetherSection } from "@/components/home/WaysToWorkTogetherSection";
 import { CaseStudiesSection } from "@/components/home/CaseStudiesSection";
 import { SpecializedOfferingsSection } from "@/components/home/SpecializedOfferingsSection";
 import { FloatingActionDock } from "@/components/home/FloatingActionDock";
@@ -17,12 +18,14 @@ export default async function HomePage() {
     "@context": "https://schema.org",
     "@type": "Person",
     "name": "Alex Seif",
-    "jobTitle": "Software Architect | Full-Stack Engineer",
+    "jobTitle": "Software Architect | Full-Stack Developer",
     "url": "https://alexseif.com",
     "sameAs": [
       "https://github.com/alexseif"
     ],
     "knowsAbout": [
+      "Technical Webmastering & Asset Custody",
+      "Corporate B2B Engineering Operations",
       "Deep-End Enterprise Infrastructures",
       "Digital System Deployments",
       "Legacy Monolith Decoupling",
@@ -43,6 +46,7 @@ export default async function HomePage() {
       <main className="min-h-screen bg-background overflow-x-hidden blueprint-grid">
         <HeroSection />
         <StatCounterSection />
+        <WaysToWorkTogetherSection />
         <CaseStudiesSection eliteProjects={eliteProjects} />
         <SpecializedOfferingsSection />
         <Footer />
