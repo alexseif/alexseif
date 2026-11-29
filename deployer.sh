@@ -13,6 +13,7 @@ echo "🐘 Updating Backend & Database..."
 cd "$PROJECT_ROOT/backend"
 COMPOSER_ALLOW_SUPERUSER=1 composer install --no-dev --optimize-autoloader --no-interaction
 php bin/console doctrine:migrations:migrate --no-interaction
+php bin/console assets:install public --no-interaction
 php bin/console cache:clear
 
 # --- FRONTEND ---
