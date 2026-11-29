@@ -11,9 +11,8 @@ git pull origin master
 # --- BACKEND (Symfony 6.4 LTS & MySQL) ---
 echo "🐘 Updating Backend & Database..."
 cd "$PROJECT_ROOT/backend"
-composer install --no-dev --optimize-autoloader --no-interaction
+COMPOSER_ALLOW_SUPERUSER=1 composer install --no-dev --optimize-autoloader --no-interaction
 php bin/console doctrine:migrations:migrate --no-interaction
-php bin/console app:import-portfolio --no-interaction
 php bin/console cache:clear
 
 # --- FRONTEND ---

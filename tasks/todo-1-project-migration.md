@@ -9,4 +9,4 @@
 - [x] **Task 2.1:** Execute migration for the remaining files.
 - [x] **Task 2.2:** Run JSON Schema validation on all `/projects/*.yaml` files.
 - [x] **CHECKPOINT:** Human review of the full dataset to ensure semantic accuracy before destructive operations.
-- [ ] **Task 3.1:** Execute deletion of `/projects/*.md` files.
+- [x] **Task 3.1:** Execute deletion of `/projects/*.md` files.

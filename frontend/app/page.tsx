@@ -1,5 +1,7 @@
 import { getSelectedProjects } from "@/lib/projects";
 import { HeroSection } from "@/components/home/HeroSection";
+
+export const dynamic = "force-dynamic";
 import { StatCounterSection } from "@/components/home/StatCounterSection";
 import { CaseStudiesSection } from "@/components/home/CaseStudiesSection";
 import { SpecializedOfferingsSection } from "@/components/home/SpecializedOfferingsSection";

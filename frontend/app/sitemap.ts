@@ -1,6 +1,8 @@
 import { MetadataRoute } from "next";
 import { getAllProjects } from "@/lib/projects";
 
+export const dynamic = "force-dynamic";
+
 export default async function sitemap(): Promise<MetadataRoute.Sitemap> {
   const baseUrl = "https://alexseif.com";
   const projects = await getAllProjects();

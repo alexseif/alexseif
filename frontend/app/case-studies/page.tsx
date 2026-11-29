@@ -1,5 +1,7 @@
 import { getSelectedProjects, getArchiveProjects } from "@/lib/projects";
 import Link from "next/link";
+
+export const dynamic = "force-dynamic";
 import { ArrowLeft, Terminal, ArrowRight, ShieldCheck, Layers } from "lucide-react";
 import { Footer } from "@/components/Footer";
 import type { Metadata } from "next";

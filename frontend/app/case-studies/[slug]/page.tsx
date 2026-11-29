@@ -1,4 +1,4 @@
-import { getProjectBySlug, getProjectSlugs } from "@/lib/projects";
+import { getProjectBySlug } from "@/lib/projects";
 import Link from "next/link";
 import { ArrowLeft, Terminal, Server, Building2, Code2, ShieldAlert, Cpu, Briefcase } from "lucide-react";
 import { Footer } from "@/components/Footer";
@@ -8,12 +8,8 @@ import { notFound } from "next/navigation";
 import { ReactNode } from "react";
 import type { Metadata } from "next";
 
-export async function generateStaticParams() {
-  const slugs = await getProjectSlugs();
-  return slugs.map((slug) => ({
-    slug: slug.replace(/\.(md|yaml)$/, ""),
-  }));
-}
+export const dynamic = "force-dynamic";
+export const dynamicParams = true;
 
 export async function generateMetadata({
   params,
