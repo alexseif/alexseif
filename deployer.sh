@@ -32,10 +32,23 @@ npm install --no-audit
 echo "🔨 Executing Next.js Build..."
 NODE_OPTIONS="--max-old-space-size=1024" npm run build
 
+# Sync standalone artifacts and static assets
+echo "📦 Syncing Standalone Distribution and Assets..."
+mkdir -p .standalone
+if [ -d ".next/standalone/frontend" ]; then
+  cp -r .next/standalone/frontend/* .standalone/
+elif [ -d ".next/standalone" ]; then
+  cp -r .next/standalone/* .standalone/
+fi
+mkdir -p .standalone/.next
+cp -r .next/static .standalone/.next/
+cp -r public .standalone/ 2>/dev/null || true
+chmod -R a+rX .standalone .next
+
 # Restart PM2 cleanly using ecosystem config from project root
 echo "♻️ Reloading PM2 Service..."
 cd "$PROJECT_ROOT"
-pm2 startOrReload ecosystem.config.cjs --update-env
+pm2 restart alexseif-frontend --update-env || pm2 startOrReload ecosystem.config.cjs --update-env
 pm2 save
 
 echo "✅ Deployment Successful. The machine is serving the story."
