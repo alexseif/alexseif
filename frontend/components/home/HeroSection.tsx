@@ -1,5 +1,6 @@
 import React from "react";
-import { Mail, MessageSquare } from "lucide-react";
+import Link from "next/link";
+import { Mail, MessageSquare, ArrowRight } from "lucide-react";
 import { BrevoButton } from "./BrevoButton";
 
 export const HeroSection = () => {
@@ -40,26 +41,36 @@ export const HeroSection = () => {
             </h1>
             <div className="h-px w-12 bg-primary/50" />
           </div>
-          <p className="text-foreground text-sm md:text-base tracking-[0.25em] uppercase text-center font-mono">
-            Software Architect | Full-Stack Engineer
+          <p className="text-foreground text-xs md:text-sm tracking-[0.2em] uppercase text-center font-mono">
+            Software Architect | Full-Stack Developer (20+ Years Web Engineering)
           </p>
         </div>
 
-        {/* Minimal High-Impact Core Pitch */}
-        <div className="pt-5 pb-1">
-          <p className="text-foreground text-base md:text-lg leading-relaxed max-w-2xl mx-auto font-mono text-center">
-            20 years of{" "}
-            <span className="relative inline-block group/edit cursor-pointer select-none">
-              <span className="absolute -top-6 left-1/2 -translate-x-1/2 text-xs md:text-sm font-mono font-semibold text-primary tracking-wider uppercase whitespace-nowrap opacity-0 group-hover/edit:opacity-100 translate-y-1 group-hover/edit:translate-y-0 transition-all duration-300 pointer-events-none drop-shadow-[0_0_8px_hsl(var(--primary)/0.5)]">
-                Web Development
-              </span>
-              <span className="relative inline-block transition-colors duration-300">
-                copy-pasting
-                <span className="absolute left-0 top-1/2 -translate-y-1/2 h-[2px] w-0 bg-primary group-hover/edit:w-full transition-all duration-300 ease-out" />
-              </span>
-            </span>{" "}
-            until AI came along.
+        {/* Headline & Grounded Subhead */}
+        <div className="space-y-4 pt-2 pb-2 max-w-2xl mx-auto">
+          <h2 className="text-foreground text-2xl md:text-3xl font-sans font-light tracking-wide text-center">
+            Software Architecture Built to Endure
+          </h2>
+          <p className="text-foreground text-sm md:text-base leading-relaxed font-mono text-center">
+            20+ years of steady internet delivery across PHP, MySQL, Symfony, Drupal, WordPress, and DevOps. Technical custody of digital systems, platform uptime, and long-term client stewardship.
           </p>
+        </div>
+
+        {/* Dual Primary Call-to-Actions */}
+        <div className="flex flex-col sm:flex-row items-center justify-center gap-4 pt-2">
+          <a
+            href="#ways-to-work"
+            className="w-full sm:w-auto inline-flex items-center justify-center gap-2 bg-primary/15 text-primary hover:bg-primary/25 border border-primary/40 transition-all font-mono text-xs tracking-wider uppercase px-6 py-3 rounded-sm shadow-sm group"
+          >
+            <span>Ways to Work Together</span>
+            <ArrowRight className="h-3.5 w-3.5 group-hover:translate-x-0.5 transition-transform" />
+          </a>
+          <Link
+            href="/case-studies"
+            className="w-full sm:w-auto inline-flex items-center justify-center gap-2 bg-card/70 text-foreground hover:text-primary hover:border-primary/40 border border-border/60 transition-all font-mono text-xs tracking-wider uppercase px-6 py-3 rounded-sm"
+          >
+            <span>View Case Studies</span>
+          </Link>
         </div>
 
         {/* Contact Links */}
