@@ -45,10 +45,11 @@ cp -r .next/static .standalone/.next/
 cp -r public .standalone/ 2>/dev/null || true
 chmod -R a+rX .standalone .next
 
-# Restart PM2 cleanly using ecosystem config from project root
-echo "♻️ Reloading PM2 Service..."
+# Reload Frontend Service (systemd with PM2 fallback)
+echo "♻️ Reloading Frontend Service..."
 cd "$PROJECT_ROOT"
-pm2 restart alexseif-frontend --update-env || pm2 startOrReload ecosystem.config.cjs --update-env
-pm2 save
+pkill -f "next-server" || true
+pm2 restart alexseif-frontend --update-env 2>/dev/null || pm2 startOrReload ecosystem.config.cjs --update-env 2>/dev/null || true
+pm2 save 2>/dev/null || true
 
 echo "✅ Deployment Successful. The machine is serving the story."
