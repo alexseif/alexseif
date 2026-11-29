@@ -51,16 +51,23 @@ jobs:
           ssh-keyscan -p "$SSH_PORT" -H "$SSH_HOST" >> ~/.ssh/known_hosts
 
           echo "🚀 Transferring release artifact to server..."
-          scp -P "$SSH_PORT" release.tar.gz "$SSH_USER@$SSH_HOST:/tmp/release.tar.gz"
+          scp -o ConnectTimeout=15 -o ConnectionAttempts=3 -P "$SSH_PORT" release.tar.gz "$SSH_USER@$SSH_HOST:/tmp/release.tar.gz"
 
           echo "⚡ Executing remote deployment on server..."
-          ssh -p "$SSH_PORT" "$SSH_USER@$SSH_HOST" '
+          ssh -o ConnectTimeout=15 -o ConnectionAttempts=3 -p "$SSH_PORT" "$SSH_USER@$SSH_HOST" '
             set -e
             echo "📦 Extracting clean release artifact..."
             mkdir -p /var/www/alexseif.com/frontend/.standalone
             rm -rf /var/www/alexseif.com/frontend/.standalone/*
             tar -xzf /tmp/release.tar.gz -C /var/www/alexseif.com/frontend/.standalone
             rm -f /tmp/release.tar.gz
+
+            echo "📂 Ensuring static assets and readable permissions..."
+            mkdir -p /var/www/alexseif.com/frontend/.next
+            rm -rf /var/www/alexseif.com/frontend/.next/static
+            cp -r /var/www/alexseif.com/frontend/.standalone/.next/static /var/www/alexseif.com/frontend/.next/static
+            chmod -R a+rX /var/www/alexseif.com/frontend/.standalone
+            chmod -R a+rX /var/www/alexseif.com/frontend/.next
 
             echo "♻️ Recycling PM2 process..."
             cd /var/www/alexseif.com
@@ -69,16 +76,33 @@ jobs:
 
             echo "🩺 Running Health Check on port 3000..."
             sleep 3
+            HEALTHY=false
             for i in {1..10}; do
               if curl -sf http://127.0.0.1:3000/ > /dev/null; then
-                echo "✅ Health check passed! Website is live and healthy."
-                exit 0
+                echo "✅ Homepage responded successfully."
+                HEALTHY=true
+                break
               fi
               echo "Waiting for Next.js to respond ($i/10)..."
               sleep 1
             done
 
-            echo "❌ Health check failed after 10 seconds! Checking logs:"
-            pm2 logs alexseif-frontend --lines 30 --nostream
-            exit 1
+            if [ "$HEALTHY" != "true" ]; then
+              echo "❌ Health check failed after 10 seconds! Checking logs:"
+              pm2 logs alexseif-frontend --lines 30 --nostream
+              exit 1
+            fi
+
+            sample_chunk=$(find /var/www/alexseif.com/frontend/.standalone/.next/static/chunks -type f -name "*.js" | head -n 1 | sed "s|.*/\.next/static/|/_next/static/|")
+            if [ -n "$sample_chunk" ]; then
+              echo "🩺 Verifying static asset delivery ($sample_chunk)..."
+              chunk_status=$(curl -s -o /dev/null -w "%{http_code}" "http://127.0.0.1:3000$sample_chunk")
+              if [ "$chunk_status" != "200" ]; then
+                echo "❌ Static asset delivery returned HTTP $chunk_status instead of 200!"
+                exit 1
+              fi
+              echo "✅ Static asset delivery verified (HTTP 200)."
+            fi
+
+            echo "🚀 Deployment verified and live."
           '
