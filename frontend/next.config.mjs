@@ -9,6 +9,7 @@ const nextConfig = {
   },
   experimental: {
     optimizePackageImports: ['lucide-react'],
+    agentUpgrade: 'security',
   },
   // Enable standard HTTP ETags for 304 conditional validation
   generateEtags: true,
