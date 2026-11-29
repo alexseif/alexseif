@@ -35,7 +35,7 @@ const stats: Stat[] = [
   {
     count: "10+ Yrs",
     label: "Continuity",
-    subtext: "Proud of my long-term relationships keeping heritage portals alive.",
+    subtext: "Proud of my multi-year relationships taking custody of digital platforms and keeping them running smoothly.",
   },
 ];
 
