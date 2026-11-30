@@ -4,6 +4,7 @@ on:
   push:
     branches:
       - master
+  workflow_dispatch:
 
 concurrency:
   group: production_deployment
@@ -66,13 +67,13 @@ jobs:
             mkdir -p /var/www/alexseif.com/frontend/.next
             rm -rf /var/www/alexseif.com/frontend/.next/static
             cp -r /var/www/alexseif.com/frontend/.standalone/.next/static /var/www/alexseif.com/frontend/.next/static
-            chmod -R a+rX /var/www/alexseif.com/frontend/.standalone
-            chmod -R a+rX /var/www/alexseif.com/frontend/.next
+            chmod -R a+rX /var/www/alexseif.com/frontend/.standalone 2>/dev/null || true
+            chmod -R a+rX /var/www/alexseif.com/frontend/.next 2>/dev/null || true
 
-            echo "♻️ Recycling PM2 process..."
+            echo "♻️ Recycling Frontend Service (systemd with PM2 fallback)..."
             cd /var/www/alexseif.com
-            pm2 restart alexseif-frontend --update-env || pm2 startOrReload ecosystem.config.cjs --update-env
-            pm2 save
+            pkill -u devops -f "next-server" || true
+            pm2 restart alexseif-frontend --update-env 2>/dev/null || true
 
             echo "🩺 Running Health Check on port 3000..."
             sleep 3
