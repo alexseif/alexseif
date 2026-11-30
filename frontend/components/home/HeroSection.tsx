@@ -52,7 +52,7 @@ export const HeroSection = () => {
             Software Architecture Built to Endure
           </h2>
           <p className="text-foreground text-sm md:text-base leading-relaxed font-mono text-center">
-            20+ years of steady internet delivery across PHP, MySQL, Symfony, Drupal, WordPress, and DevOps. Technical custody of digital systems, platform uptime, and long-term client stewardship.
+            20+ years of web development across PHP, MySQL, Symfony, Drupal, WordPress, and DevOps. Hands-on system custody and long-term stewardship, serving solopreneurs, government-grade institutions, and modern tech ventures.
           </p>
         </div>
 
