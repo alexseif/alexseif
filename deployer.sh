@@ -43,7 +43,7 @@ fi
 mkdir -p .standalone/.next
 cp -r .next/static .standalone/.next/
 cp -r public .standalone/ 2>/dev/null || true
-chmod -R a+rX .standalone .next
+chmod -R a+rX .standalone .next/static 2>/dev/null || true
 
 # Reload Frontend Service (systemd with PM2 fallback)
 echo "♻️ Reloading Frontend Service..."
