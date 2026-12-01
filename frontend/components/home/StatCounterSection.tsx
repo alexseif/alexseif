@@ -66,7 +66,7 @@ function StatCard({ stat }: { stat: Stat }) {
 
 export function StatCounterSection() {
   return (
-    <section className="py-20 px-6 relative border-t border-border/30 bg-background overflow-hidden">
+    <section className="py-20 px-6 relative border-t border-border/30 bg-background/30 overflow-hidden">
       {/* Decorative grid lines */}
       <div className="absolute inset-0 pointer-events-none opacity-50">
         <div className="absolute top-1/2 left-0 right-0 h-px bg-gradient-to-r from-transparent via-primary/10 to-transparent" />

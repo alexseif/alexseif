@@ -5,7 +5,7 @@ import { BrevoButton } from "./BrevoButton";
 
 export const WaysToWorkTogetherSection = () => {
   return (
-    <section id="ways-to-work" className="py-20 px-6 relative bg-background border-t border-border/30">
+    <section id="ways-to-work" className="py-20 px-6 relative bg-background/30 border-t border-border/30">
       <div className="max-w-6xl mx-auto space-y-12">
         {/* Section Header */}
         <div className="text-center space-y-3">

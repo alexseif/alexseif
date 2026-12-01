@@ -158,12 +158,18 @@
   color: #E8E8E8;
 }
 
-/* Blueprint grid overlay */
-.blueprint-grid {
-  background-image: 
-    linear-gradient(rgba(184, 134, 11, 0.03) 1px, transparent 1px),
-    linear-gradient(90deg, rgba(184, 134, 11, 0.03) 1px, transparent 1px);
+/* Fixed GPU-composited blueprint grid backdrop */
+.blueprint-backdrop {
+  background-image:
+    linear-gradient(rgba(184, 134, 11, 0.045) 1px, transparent 1px),
+    linear-gradient(90deg, rgba(184, 134, 11, 0.045) 1px, transparent 1px);
   background-size: 50px 50px;
+  transform: translateZ(0);
+}
+
+/* Blueprint grid container: reveals fixed viewport backdrop beneath content */
+.blueprint-grid {
+  background-color: transparent;
 }
 
 /* Pulse animation for map points */

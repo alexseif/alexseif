@@ -3,6 +3,7 @@ import type { Metadata } from 'next'
 import localFont from 'next/font/local'
 import Script from 'next/script'
 import { NavigationProgressBar } from '@/components/NavigationProgressBar'
+import { BlueprintBackdrop } from '@/components/BlueprintBackdrop'
 import './globals.css'
 
 const _amiri = localFont({
@@ -105,6 +106,7 @@ j=d.createElement(s),dl=l!='dataLayer'?'&l='+l:'';j.async=true;j.src=
         {/* End Google Tag Manager */}
       </head>
       <body className={`${_amiri.variable} ${_inter.variable} font-sans antialiased`}>
+        <BlueprintBackdrop />
         <NavigationProgressBar />
         {/* Google Tag Manager (noscript) */}
         <noscript>
@@ -116,7 +118,7 @@ j=d.createElement(s),dl=l!='dataLayer'?'&l='+l:'';j.async=true;j.src=
           ></iframe>
         </noscript>
         {/* End Google Tag Manager (noscript) */}
-        {children}
+        <div className="relative z-10">{children}</div>
 
         {/* Schema.org JSON-LD */}
         <Script id="schema-org" type="application/ld+json" strategy="afterInteractive">
