@@ -1,4 +1,11 @@
 import React from "react";
+import {
+  CountUpValue,
+  Hairline,
+  Reveal,
+  StaggerContainer,
+  StaggerItem,
+} from "@/components/motion/MotionPrimitives";
 
 interface Stat {
   count: string;
@@ -43,16 +50,19 @@ function StatCard({ stat }: { stat: Stat }) {
   return (
     <div className="group flex flex-col space-y-5">
       <div className="flex items-center gap-6">
-        <span
+        <CountUpValue
+          value={stat.count}
           className="text-6xl md:text-7xl font-sans font-light text-foreground tracking-tighter"
           style={{ textShadow: "0 4px 24px hsl(var(--primary) / 0.15)" }}
-        >
-          {stat.count}
-        </span>
-        <div className="h-px flex-1 bg-gradient-to-r from-primary/40 to-transparent group-hover:from-primary transition-colors duration-500" />
+        />
+        <Hairline
+          origin="left"
+          delay={0.15}
+          className="h-px flex-1 bg-gradient-to-r from-primary/40 to-transparent group-hover:from-primary transition-colors duration-500"
+        />
       </div>
 
-      <div className="space-y-2 border-l border-primary/20 pl-4">
+      <div className="space-y-2 border-l border-primary/20 pl-4 group-hover:border-primary/50 transition-colors duration-500">
         <h3 className="text-lg md:text-xl font-sans text-primary tracking-wide">
           {stat.label}
         </h3>
@@ -73,21 +83,25 @@ export function StatCounterSection() {
         <div className="absolute left-1/2 top-0 bottom-0 w-px bg-gradient-to-b from-transparent via-primary/10 to-transparent" />
       </div>
 
-
       <div className="max-w-6xl mx-auto relative z-10">
         <div className="space-y-16 md:space-y-24">
-          <div className="text-center space-y-4">
+          <Reveal className="text-center space-y-4">
             <p className="text-primary text-xs tracking-[0.4em] uppercase font-mono">// Scale & Impact</p>
             <h3 className="text-foreground text-2xl tracking-[0.2em] font-sans font-light uppercase">
               Executed globally; <br /> Realised by precision;
             </h3>
-          </div>
+          </Reveal>
 
-          <div className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-x-12 gap-y-16 lg:gap-y-20">
+          <StaggerContainer
+            staggerDelay={0.09}
+            className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-x-12 gap-y-16 lg:gap-y-20"
+          >
             {stats.map((stat, index) => (
-              <StatCard key={index} stat={stat} />
+              <StaggerItem key={index}>
+                <StatCard stat={stat} />
+              </StaggerItem>
             ))}
-          </div>
+          </StaggerContainer>
         </div>
       </div>
     </section>

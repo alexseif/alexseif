@@ -1,4 +1,8 @@
 import React from "react";
+import {
+  StaggerContainer,
+  StaggerItem,
+} from "@/components/motion/MotionPrimitives";
 
 interface TechItem {
   name: string;
@@ -76,10 +80,14 @@ const TECH_STACK: TechItem[] = [
 
 export function TechStackGrid() {
   return (
-    <div className="grid grid-cols-2 sm:grid-cols-3 md:grid-cols-4 lg:grid-cols-7 gap-6 pt-4">
+    <StaggerContainer
+      staggerDelay={0.05}
+      className="grid grid-cols-2 sm:grid-cols-3 md:grid-cols-4 lg:grid-cols-7 gap-6 pt-4"
+    >
       {TECH_STACK.map((item) => (
-        <div
+        <StaggerItem
           key={item.name}
+          y={12}
           className="group flex flex-col items-center justify-center text-center p-3 transition-all duration-300 cursor-default"
         >
           <div className="text-foreground group-hover:text-primary transition-all duration-300 group-hover:scale-110 group-hover:drop-shadow-[0_0_12px_rgba(184,134,11,0.35)] mb-3">
@@ -97,8 +105,8 @@ export function TechStackGrid() {
           <span className="block font-mono text-[10px] text-foreground tracking-tight mt-0.5">
             {item.category}
           </span>
-        </div>
+        </StaggerItem>
       ))}
-    </div>
+    </StaggerContainer>
   );
 }

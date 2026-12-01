@@ -2,13 +2,18 @@ import React from "react";
 import Link from "next/link";
 import { Briefcase, Building2, CheckCircle2, ArrowRight, Mail, MessageSquare } from "lucide-react";
 import { BrevoButton } from "./BrevoButton";
+import {
+  Reveal,
+  StaggerContainer,
+  StaggerItem,
+} from "@/components/motion/MotionPrimitives";
 
 export const WaysToWorkTogetherSection = () => {
   return (
     <section id="ways-to-work" className="py-20 px-6 relative bg-background/30 border-t border-border/30">
       <div className="max-w-6xl mx-auto space-y-12">
         {/* Section Header */}
-        <div className="text-center space-y-3">
+        <Reveal className="text-center space-y-3">
           <p className="text-primary text-xs tracking-[0.4em] uppercase font-mono">
             // Engagement Pathways
           </p>
@@ -18,12 +23,16 @@ export const WaysToWorkTogetherSection = () => {
           <p className="text-foreground text-sm md:text-base font-mono max-w-2xl mx-auto leading-relaxed">
             Direct executive employment or corporate B2B engineering. Total reassurance and flexibility tailored to your organizational structure.
           </p>
-        </div>
+        </Reveal>
 
         {/* Dual Pathway Comparison Grid */}
-        <div className="grid grid-cols-1 lg:grid-cols-2 gap-8 items-stretch">
+        <StaggerContainer
+          staggerDelay={0.12}
+          className="grid grid-cols-1 lg:grid-cols-2 gap-8 items-stretch"
+        >
           {/* Pathway 1: Direct Hire */}
-          <div className="p-8 md:p-10 border border-border/50 bg-card/60 rounded-sm flex flex-col justify-between space-y-8 hover:border-primary/40 transition-colors">
+          <StaggerItem className="flex">
+            <div className="w-full p-8 md:p-10 border border-border/50 bg-card/75 backdrop-blur-[2px] rounded-sm flex flex-col justify-between space-y-8 hover:border-primary/40 hover:-translate-y-1 hover:shadow-[0_12px_40px_rgba(184,134,11,0.08)] transition-all duration-300">
             <div className="space-y-6">
               <div className="flex items-center justify-between gap-4 border-b border-border/40 pb-4">
                 <div className="flex items-center gap-2">
@@ -106,9 +115,11 @@ export const WaysToWorkTogetherSection = () => {
               </Link>
             </div>
           </div>
+          </StaggerItem>
 
           {/* Pathway 2: Corporate B2B Contract */}
-          <div className="p-8 md:p-10 border border-primary/30 bg-card/60 rounded-sm flex flex-col justify-between space-y-8 hover:border-primary/60 transition-colors relative">
+          <StaggerItem className="flex">
+            <div className="w-full p-8 md:p-10 border border-primary/30 bg-card/75 backdrop-blur-[2px] rounded-sm flex flex-col justify-between space-y-8 hover:border-primary/60 hover:-translate-y-1 hover:shadow-[0_12px_40px_rgba(184,134,11,0.1)] transition-all duration-300 relative">
             <div className="space-y-6">
               <div className="flex items-center justify-between gap-4 border-b border-border/40 pb-4">
                 <div className="flex items-center gap-2">
@@ -194,7 +205,8 @@ export const WaysToWorkTogetherSection = () => {
               </Link>
             </div>
           </div>
-        </div>
+          </StaggerItem>
+        </StaggerContainer>
       </div>
     </section>
   );
