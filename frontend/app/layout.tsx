@@ -4,6 +4,7 @@ import localFont from 'next/font/local'
 import Script from 'next/script'
 import { NavigationProgressBar } from '@/components/NavigationProgressBar'
 import { BlueprintBackdrop } from '@/components/BlueprintBackdrop'
+import { SmoothScrollProvider } from '@/components/SmoothScrollProvider'
 import './globals.css'
 
 const _amiri = localFont({
@@ -118,7 +119,9 @@ j=d.createElement(s),dl=l!='dataLayer'?'&l='+l:'';j.async=true;j.src=
           ></iframe>
         </noscript>
         {/* End Google Tag Manager (noscript) */}
-        <div className="relative z-10">{children}</div>
+        <SmoothScrollProvider>
+          <div className="relative z-10">{children}</div>
+        </SmoothScrollProvider>
 
         {/* Schema.org JSON-LD */}
         <Script id="schema-org" type="application/ld+json" strategy="afterInteractive">

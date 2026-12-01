@@ -1,5 +1,6 @@
 @import 'tailwindcss';
 @import 'tw-animate-css';
+@import 'lenis/dist/lenis.css';
 
 @custom-variant dark (&:is(.dark *));
 
@@ -156,6 +157,17 @@
 ::selection {
   background: rgba(184, 134, 11, 0.3);
   color: #E8E8E8;
+}
+
+/* Native smooth scroll fallback when Lenis is inactive */
+@media (prefers-reduced-motion: no-preference) {
+  html:not(.lenis) {
+    scroll-behavior: smooth;
+  }
+}
+
+html.lenis.lenis-smooth {
+  scroll-behavior: auto !important;
 }
 
 /* Fixed GPU-composited blueprint grid backdrop */
