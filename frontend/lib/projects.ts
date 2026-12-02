@@ -3,6 +3,7 @@ import { cache } from "react";
 const API_BASE = process.env.NEXT_PUBLIC_API_URL || "https://api.alexseif.com";
 
 export interface ProjectData {
+  id?: number;
   slug: string;
   title: string;
   year: number;
@@ -15,11 +16,13 @@ export interface ProjectData {
   subtitle?: string;
   tech_stack?: string[];
   selected?: boolean;
+  created_at?: string;
   content: string;
 }
 
 function mapApiProject(item: any): ProjectData {
   return {
+    id: typeof item.id === "number" ? item.id : 0,
     slug: item.slug,
     title: item.title,
     year: item.year || 0,
@@ -32,8 +35,17 @@ function mapApiProject(item: any): ProjectData {
     subtitle: item.subtitle || "",
     tech_stack: Array.isArray(item.tech_stack) ? item.tech_stack : [],
     selected: Boolean(item.selected),
+    created_at: item.created_at || "",
     content: item.content || "",
   };
+}
+
+function compareProjectsNewestFirst(a: ProjectData, b: ProjectData): number {
+  if (b.year !== a.year) return b.year - a.year;
+  const aTime = a.created_at ? Date.parse(a.created_at) : 0;
+  const bTime = b.created_at ? Date.parse(b.created_at) : 0;
+  if (bTime !== aTime) return bTime - aTime;
+  return (b.id || 0) - (a.id || 0);
 }
 
 export const fetchProjectsFromApi = cache(async (): Promise<ProjectData[]> => {
@@ -86,17 +98,17 @@ export async function getSelectedProjects(): Promise<ProjectData[]> {
   const projects = await fetchProjectsFromApi();
   return projects
     .filter((p) => p.selected)
-    .sort((a, b) => (a.year > b.year ? -1 : 1));
+    .sort(compareProjectsNewestFirst);
 }
 
 export async function getArchiveProjects(): Promise<ProjectData[]> {
   const projects = await fetchProjectsFromApi();
   return projects
     .filter((p) => !p.selected)
-    .sort((a, b) => (a.year > b.year ? -1 : 1));
+    .sort(compareProjectsNewestFirst);
 }
 
 export async function getAllProjects(): Promise<ProjectData[]> {
   const projects = await fetchProjectsFromApi();
-  return [...projects].sort((a, b) => (a.year > b.year ? -1 : 1));
+  return [...projects].sort(compareProjectsNewestFirst);
 }

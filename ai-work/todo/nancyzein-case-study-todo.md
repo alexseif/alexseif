@@ -8,4 +8,4 @@
 - [x] Task 3: Create and execute idempotent Doctrine migration `backend/migrations/Version20261202120000.php` and verify API + build
 - [x] Task 4: Finalize checklist and prepare production deployment instructions
 - [x] Task 5: Sort backend `ProjectRepository` queries by `year DESC, created_at DESC, id DESC`
-- [ ] Task 6: Fix frontend `projects.ts` comparator to preserve newest-added ordering on `/case-studies`
+- [x] Task 6: Fix frontend `projects.ts` comparator to preserve newest-added ordering on `/case-studies`
