@@ -6,4 +6,4 @@
 - [x] Task 1: Create `logo.svg` medallion and live WebP desktop screenshot in `frontend/public/case-studies/nancyzein/`
 - [x] Task 2: Add blueprint-framed `img` Markdown renderer to `frontend/app/case-studies/[slug]/page.tsx`
 - [x] Task 3: Create and execute idempotent Doctrine migration `backend/migrations/Version20261202120000.php` and verify API + build
-- [ ] Task 4: Finalize checklist and prepare production deployment instructions
+- [x] Task 4: Finalize checklist and prepare production deployment instructions
