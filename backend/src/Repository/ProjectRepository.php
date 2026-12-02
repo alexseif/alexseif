@@ -25,7 +25,8 @@ class ProjectRepository extends ServiceEntityRepository
             ->leftJoin('p.client', 'c')
             ->addSelect('c')
             ->orderBy('p.year', 'DESC')
-            ->addOrderBy('p.title', 'ASC')
+            ->addOrderBy('p.created_at', 'DESC')
+            ->addOrderBy('p.id', 'DESC')
             ->getQuery()
             ->getResult();
     }
@@ -41,6 +42,8 @@ class ProjectRepository extends ServiceEntityRepository
             ->where('p.selected = :selected')
             ->setParameter('selected', true)
             ->orderBy('p.year', 'DESC')
+            ->addOrderBy('p.created_at', 'DESC')
+            ->addOrderBy('p.id', 'DESC')
             ->getQuery()
             ->getResult();
     }
