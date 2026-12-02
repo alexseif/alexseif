@@ -3,7 +3,7 @@
 > **Todo File:** `ai-work/todo/nancyzein-case-study-todo.md`  
 > **Topic:** `nancyzein` | **Action:** `case-study`
 
-- [ ] Task 1: Create `logo.svg` medallion and live WebP desktop screenshot in `frontend/public/case-studies/nancyzein/`
+- [x] Task 1: Create `logo.svg` medallion and live WebP desktop screenshot in `frontend/public/case-studies/nancyzein/`
 - [ ] Task 2: Add blueprint-framed `img` Markdown renderer to `frontend/app/case-studies/[slug]/page.tsx`
 - [ ] Task 3: Create and execute idempotent Doctrine migration `backend/migrations/Version20261202120000.php` and verify API + build
 - [ ] Task 4: Finalize checklist and prepare production deployment instructions

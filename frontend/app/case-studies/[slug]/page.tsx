@@ -110,6 +110,44 @@ export default async function CaseStudyPage({
         {children}
       </blockquote>
     ),
+    img: ({ src, alt, title }: { src?: string | Blob; alt?: string; title?: string }) => {
+      const imgSrc = typeof src === "string" ? src : undefined;
+      if (title === "logo") {
+        return (
+          <span className="inline-flex items-center gap-4 my-6 px-4 py-3 border border-primary/30 bg-[#07090e] rounded-sm">
+            <img
+              src={imgSrc}
+              alt={alt || "Client logo"}
+              className="h-14 w-14 object-contain shrink-0"
+            />
+            {alt && (
+              <span className="font-mono text-xs uppercase tracking-widest text-primary">
+                {alt}
+              </span>
+            )}
+          </span>
+        );
+      }
+      return (
+        <span className="block my-8 border border-primary/30 bg-[#07090e] rounded-sm overflow-hidden shadow-2xl">
+          <span className="flex items-center justify-between px-4 py-2 bg-card/60 border-b border-border/40 text-xs font-mono text-foreground">
+            <span className="tracking-widest uppercase text-[11px] text-primary">
+              {alt || "Production Interface Snapshot"}
+            </span>
+            <span className="flex items-center gap-1.5 opacity-60">
+              <span className="w-2 h-2 rounded-full bg-border"></span>
+              <span className="w-2 h-2 rounded-full bg-border"></span>
+              <span className="w-2 h-2 rounded-full bg-border"></span>
+            </span>
+          </span>
+          <img
+            src={imgSrc}
+            alt={alt || "Case study screenshot"}
+            className="w-full h-auto block"
+          />
+        </span>
+      );
+    },
     // Monospace Blueprint Terminal Frame for Architecture Box Diagrams & Code Blocks
     pre: ({ children }: { children?: ReactNode }) => (
       <div className="my-8 border border-primary/30 bg-[#07090e] rounded-sm overflow-hidden shadow-2xl">
