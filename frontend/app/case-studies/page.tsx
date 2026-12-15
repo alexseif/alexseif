@@ -8,11 +8,11 @@ import { Footer } from "@/components/Footer";
 import type { Metadata } from "next";
 
 export const metadata: Metadata = {
-  title: "Case Studies & Architectural Vault | Alex Seif",
+  title: "Case Studies & Architectural Vault",
   description:
-    "Engineering case studies and system dossiers by Alex Seif. High-concurrency systems, Symfony payment engines, Drupal portals, WordPress FSE migrations, and Web GIS platforms.",
+    "Software architecture case studies by Alex Seif: high-concurrency PHP/Symfony, Drupal portals, WordPress FSE migrations, and Web GIS platforms.",
   alternates: {
-    canonical: "/case-studies",
+    canonical: "https://alexseif.com/case-studies",
   },
   openGraph: {
     title: "Case Studies & Architectural Vault | Alex Seif",

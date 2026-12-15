@@ -20,9 +20,9 @@ import { Footer } from "@/components/Footer";
 import type { Metadata } from "next";
 
 export const metadata: Metadata = {
-  title: "PHP Emergency Patching & php2shell (CVE-2026-109618 / CVE-2026-109619) Remediation | Alex Seif",
+  title: "PHP Emergency Patching & php2shell Remediation",
   description:
-    "Emergency incident response, zero-downtime runtime binary patching, and vulnerability audit for PHP systems affected by php2shell. 20+ years PHP architecture experience.",
+    "Emergency incident response, zero-downtime runtime patching, and exposure audits for PHP systems affected by php2shell (CVE-2026-109618/109619).",
   alternates: {
     canonical: "https://alexseif.com/php-emergency-patch",
   },

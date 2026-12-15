@@ -12,6 +12,14 @@ import type { Metadata } from "next";
 export const dynamic = "force-dynamic";
 export const dynamicParams = true;
 
+function trimMetaDescription(text: string, maxLen = 158): string {
+  const cleaned = text.replace(/\u2014/g, "-").replace(/\s+/g, " ").trim();
+  if (cleaned.length <= maxLen) return cleaned;
+  const sliced = cleaned.slice(0, maxLen - 3);
+  const lastSpace = sliced.lastIndexOf(" ");
+  return `${(lastSpace > 0 ? sliced.slice(0, lastSpace) : sliced).replace(/[.,;:\-\s]+$/, "")}...`;
+}
+
 export async function generateMetadata({
   params,
 }: {
@@ -20,22 +28,28 @@ export async function generateMetadata({
   const { slug } = await params;
   try {
     const project = await getProjectBySlug(slug);
+    const description = trimMetaDescription(
+      project.subtitle || `Architectural case study on ${project.title} by Alex Seif.`
+    );
     return {
       title: `${project.title} | Case Study`,
-      description:
-        project.subtitle ||
-        `Architectural case study on ${project.title} by Alex Seif.`,
+      description,
       alternates: {
-        canonical: `/case-studies/${slug}`,
+        canonical: `https://alexseif.com/case-studies/${slug}`,
       },
       openGraph: {
-        title: `${project.title} | Architectural Case Study | Alex Seif`,
-        description: project.subtitle,
+        title: `${project.title} | Case Study | Alex Seif`,
+        description,
         url: `https://alexseif.com/case-studies/${slug}`,
       },
     };
   } catch (e) {
-    return { title: "Project Not Found" };
+    return {
+      title: "Project Not Found",
+      alternates: {
+        canonical: `https://alexseif.com/case-studies/${slug}`,
+      },
+    };
   }
 }
 

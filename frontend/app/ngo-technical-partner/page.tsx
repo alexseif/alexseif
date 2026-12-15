@@ -21,9 +21,12 @@ import { BrevoButton } from "@/components/home/BrevoButton";
 import type { Metadata } from "next";
 
 export const metadata: Metadata = {
-  title: "Technical Partner for NGOs & Practitioners | Alex Seif",
+  title: "Technical Partner for NGOs & Practitioners",
   description:
-    "Online booking that just works, smooth Stripe payments, automated Brevo CRM and newsletters, faster pages that turn visitors into bookings, reliable multilingual publishing (EN/AR/FR), and zero tech headaches.",
+    "Ongoing technical partner for NGOs and practitioners: reliable booking, Stripe payments, Brevo newsletters, EN/AR/FR publishing, and zero tech headaches.",
+  alternates: {
+    canonical: "https://alexseif.com/ngo-technical-partner",
+  },
   openGraph: {
     title: "Technical Partner for NGOs & Practitioners | Alex Seif",
     description:

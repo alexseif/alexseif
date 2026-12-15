@@ -21,11 +21,14 @@ import { Footer } from "@/components/Footer";
 import type { Metadata } from "next";
 
 export const metadata: Metadata = {
-  title: "Services & Engagement Models | Alex Seif & Sandcastle Holdings",
+  title: "Services & Engagement Models",
   description:
-    "Train an AI as one of your own staff, build Drupal, Moodle LMS, WordPress, and Symfony / PHP 8 platforms, or engage a hands-on technical partner for NGOs and practitioners.",
+    "Private AI knowledge systems, Drupal, Moodle LMS, WordPress, and Symfony / PHP 8 engineering, plus ongoing technical retainers via Sandcastle Holdings.",
+  alternates: {
+    canonical: "https://alexseif.com/services",
+  },
   openGraph: {
-    title: "Services & Engagement Models | Alex Seif & Sandcastle Holdings",
+    title: "Services & Engagement Models | Alex Seif",
     description:
       "Direct hire leadership or corporate B2B engineering through Sandcastle Holdings LLC (CR #62661 / Tax ID: 783-874-197).",
     url: "https://alexseif.com/services",

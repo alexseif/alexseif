@@ -3,11 +3,11 @@ import path from "path";
 import { Metadata } from "next";
 
 export const metadata: Metadata = {
-  title: "Alex Seif | Software Architect & Full-Stack Developer - Resume",
+  title: "Software Architect & Full-Stack Resume",
   description:
-    "Resume of Alex Seif, Software Architect & Full-Stack Developer specializing in high-concurrency PHP/Symfony, Drupal, WordPress, PostgreSQL/PostGIS, and zero-downtime database optimization.",
+    "Resume of Alex Seif, Software Architect specializing in PHP/Symfony, Drupal, Moodle LMS, WordPress, PostgreSQL/PostGIS, and Private AI systems.",
   alternates: {
-    canonical: "/resume",
+    canonical: "https://alexseif.com/resume",
   },
 };
 

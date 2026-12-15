@@ -19,13 +19,16 @@ import { BrevoButton } from "@/components/home/BrevoButton";
 import type { Metadata } from "next";
 
 export const metadata: Metadata = {
-  title: "Train an AI as One of Your Own Staff | Private AI Knowledge Systems",
+  title: "Private AI Knowledge & Proposal Systems",
   description:
-    "Train an AI as one of your own staff. Save senior staff days searching old folders, draft donor EOIs and proposals in minutes, and onboard new staff and interns in hours with exact citations and zero public data training.",
+    "Train a private AI on your organization's archives. Draft donor EOIs in minutes and onboard new staff in hours with exact citations and EU privacy.",
+  alternates: {
+    canonical: "https://alexseif.com/ai-systems",
+  },
   openGraph: {
-    title: "Train an AI as One of Your Own Staff | Private AI Systems | Alex Seif",
+    title: "Private AI Knowledge & Proposal Systems | Alex Seif",
     description:
-      "Private AI knowledge and proposal systems built for consulting firms and NGOs: days-to-minutes archive research, hours-to-onboard new staff, multilingual EN/AR/FR, inline citations, and EU hosting.",
+      "Train a private AI on your organization's archives. Draft donor EOIs in minutes and onboard new staff in hours with exact citations and EU privacy.",
     url: "https://alexseif.com/ai-systems",
   },
 };

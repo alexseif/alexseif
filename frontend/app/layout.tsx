@@ -38,7 +38,7 @@ export const metadata: Metadata = {
     template: '%s | Alex Seif',
   },
   description:
-    'Software Architect, Technical Partner, and Founder of Sandcastle Holdings. Train an AI as one of your own staff, build Drupal, Moodle LMS, WordPress, and Symfony platforms, and run fast, headache-free sites for NGOs and practitioners.',
+    'Software Architect and Founder of Sandcastle Holdings. Private AI knowledge systems, Drupal, Moodle, WordPress, and Symfony engineering for NGOs and teams.',
   keywords: [
     'Alex Seif',
     'Sandcastle Holdings',
@@ -57,9 +57,6 @@ export const metadata: Metadata = {
   ],
   authors: [{ name: 'Alex Seif', url: 'https://alexseif.com' }],
   creator: 'Alex Seif',
-  alternates: {
-    canonical: '/',
-  },
   openGraph: {
     type: 'website',
     locale: 'en_US',
@@ -67,7 +64,7 @@ export const metadata: Metadata = {
     siteName: 'Alex Seif | Sandcastle Holdings',
     title: 'Alex Seif | Solving Difficult Problems Since 2004',
     description:
-      'Software Architect, Technical Partner, and Founder of Sandcastle Holdings. Private AI RAG systems, PHP/Symfony & WordPress FSE engineering, and long-term technical stewardship.',
+      'Software Architect and Founder of Sandcastle Holdings. Private AI knowledge systems, Drupal, Moodle, WordPress, and Symfony engineering for NGOs and teams.',
   },
   twitter: {
     card: 'summary_large_image',

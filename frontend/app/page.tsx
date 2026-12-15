@@ -1,3 +1,4 @@
+import type { Metadata } from "next";
 import { getAllProjects, type ProjectData } from "@/lib/projects";
 import { SiteHeader } from "@/components/SiteHeader";
 import { HeroSection } from "@/components/home/HeroSection";
@@ -7,6 +8,12 @@ import { OpenSourceSection } from "@/components/home/OpenSourceSection";
 import { HowWeWorkSection } from "@/components/home/HowWeWorkSection";
 import { ContactSection } from "@/components/home/ContactSection";
 import { Footer } from "@/components/Footer";
+
+export const metadata: Metadata = {
+  alternates: {
+    canonical: "https://alexseif.com",
+  },
+};
 
 export const dynamic = "force-dynamic";
 

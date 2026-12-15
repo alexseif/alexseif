@@ -1,0 +1,44 @@
+# Alex Seif | Sandcastle Holdings LLC
+
+> Software Architect, Technical Partner, and Founder of Sandcastle Holdings LLC (CR #62661), solving difficult web, infrastructure, and private AI problems since 2004.
+
+## Core Services
+
+- **Private AI Knowledge & EOI/Proposal Systems (RAG)**: "Train an AI as one of your own staff" to save senior staff days searching archives, draft donor EOIs and proposals in minutes, and onboard new staff and interns in hours with inline source citations, `[GAP]` refusal protocol, multilingual EN/AR/FR support, and strict EU data privacy (zero public model training).
+- **Enterprise & Agency Architecture**: Production engineering across Drupal, Moodle (LMS), WordPress (FSE), Symfony / PHP 8, PostgreSQL / MySQL, and Linux / Nginx / Redis / Cloudflare infrastructure, plus embedded senior overflow for European and international digital agencies.
+- **Technical Partner for NGOs & Practitioners**: Accountable long-term stewardship covering online booking, smooth Stripe payments, automated Brevo CRM and newsletters, reliable multilingual EN/AR/FR publishing, mobile speed optimization, and domain/server security custody.
+
+## Key URLs
+
+- [Home](https://alexseif.com/): Overview of services, verified production work, open-source tools, and direct contact.
+- [Private AI Knowledge & Proposal Systems](https://alexseif.com/ai-systems): Private EU-hosted RAG deployments for consulting firms, NGOs, and bidding teams.
+- [Services & Engagement Models](https://alexseif.com/services): Corporate B2B and retainer engagements through Sandcastle Holdings LLC (CR #62661) and direct hire / fractional CTO leadership.
+- [Technical Partner for NGOs & Practitioners](https://alexseif.com/ngo-technical-partner): Ongoing booking, Stripe, Brevo, multilingual publishing, and web stewardship without agency bloat.
+- [Case Studies & Architectural Vault](https://alexseif.com/case-studies): Full archive of enterprise, institutional, and cultural engineering dossiers.
+- [Resume](https://alexseif.com/resume): Complete 20+ year software architecture curriculum vitae.
+
+## Verified Production Work
+
+- [Greek Community of Cairo (ekkairo.org)](https://ekkairo.org): Multilingual cultural institution portal modernized for daily staff publishing and GDPR compliance.
+- [Greek Community of Alexandria (ekalexandria.org)](https://ekalexandria.org): Historic institutional web archive and long-term technical stewardship.
+- [North South Consultants Exchange (nsce-inter.com)](https://nsce-inter.com): International development consultancy platform supporting UN, GIZ, and EU programs with a verified +11% mobile speed lift.
+- [Nancy Zein (nancyzein.com)](https://nancyzein.com): Self-owned London wellness practice with upfront Stripe booking, Google Calendar sync, Brevo automation, 98/100 mobile PageSpeed, and 130ms TTFB.
+- [Olivia Tawadros Coaching (oliviatawadroscoaching.com)](https://oliviatawadroscoaching.com): Self-owned coaching platform with Brevo newsletter automation and monthly technical custody.
+- [WordPress Optimize (wordpressoptimize.com)](https://wordpressoptimize.com): Performance engineering and Core Web Vitals optimization initiative.
+
+## Open Source (Sandcastle Holdings)
+
+- [Sandcastle Holdings GitHub](https://github.com/sandcastle-holdings): Public engineering repositories and WordPress / AI tooling.
+- [oh-my-agy](https://github.com/sandcastle-holdings/oh-my-agy): Engineering workflow and agent governance plugin.
+- [sandcastles-performance-pack](https://github.com/sandcastle-holdings/sandcastles-performance-pack): WordPress performance and asset optimization toolkit.
+- [sandcastles-schema-faq](https://github.com/sandcastle-holdings/sandcastles-schema-faq): Structured FAQ schema plugin for search and AI engines.
+- [sandcastles-skills](https://github.com/sandcastle-holdings/sandcastles-skills): Production engineering skill modules.
+
+## Contact & Corporate Entity
+
+- **Principal**: Alex Seif
+- **Company**: Sandcastle Holdings LLC (CR #62661)
+- **Email**: alex.seif@gmail.com
+- **Website**: https://alexseif.com
+- **GitHub**: https://github.com/alexseif | https://github.com/sandcastle-holdings
+- **LinkedIn**: https://linkedin.com/in/alexseif

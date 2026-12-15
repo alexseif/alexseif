@@ -5,11 +5,14 @@ import { Footer } from "@/components/Footer";
 import type { Metadata } from "next";
 
 export const metadata: Metadata = {
-  title: "Requirements Elicitation & Technical Architecture Consultation | Alex Seif",
+  title: "Requirements & Architecture Consultation",
   description:
-    "Eliminate software failure before writing a single line of code. A rigorous architectural consultation sprint that converts ambiguous business needs into build-ready engineering blueprints.",
+    "Architectural consultation sprint converting ambiguous business needs into build-ready schemas, API contracts, and system blueprints before coding.",
+  alternates: {
+    canonical: "https://alexseif.com/requirements-elicitation",
+  },
   openGraph: {
-    title: "Requirements Elicitation & Software Architecture Consultation",
+    title: "Requirements & Architecture Consultation | Alex Seif",
     description:
       "Turn ambiguous business goals into deterministic, battle-tested software blueprints before spending budget on development.",
     url: "https://alexseif.com/requirements-elicitation",
