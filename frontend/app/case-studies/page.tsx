@@ -3,6 +3,7 @@ import Link from "next/link";
 
 export const dynamic = "force-dynamic";
 import { ArrowLeft, Terminal, ArrowRight, ShieldCheck, Layers } from "lucide-react";
+import { SiteHeader } from "@/components/SiteHeader";
 import { Footer } from "@/components/Footer";
 import type { Metadata } from "next";
 
@@ -43,6 +44,7 @@ export default async function CaseStudiesIndex() {
         type="application/ld+json"
         dangerouslySetInnerHTML={{ __html: JSON.stringify(jsonLd) }}
       />
+      <SiteHeader />
       <main className="min-h-screen bg-background blueprint-grid selection:bg-primary/20 selection:text-primary">
         <div className="max-w-7xl mx-auto px-6 py-12 md:py-24">
           {/* Top Navigation */}

@@ -1,6 +1,7 @@
 import { getProjectBySlug } from "@/lib/projects";
 import Link from "next/link";
 import { ArrowLeft, Terminal, Server, Building2, Code2, ShieldAlert, Cpu, Briefcase } from "lucide-react";
+import { SiteHeader } from "@/components/SiteHeader";
 import { Footer } from "@/components/Footer";
 import Markdown from "react-markdown";
 import remarkGfm from "remark-gfm";
@@ -247,6 +248,7 @@ export default async function CaseStudyPage({
         type="application/ld+json"
         dangerouslySetInnerHTML={{ __html: JSON.stringify(jsonLd) }}
       />
+      <SiteHeader />
       <main className="min-h-screen bg-background blueprint-grid selection:bg-primary/20 selection:text-primary">
         <div className="max-w-7xl mx-auto px-6 py-12 md:py-24">
           {/* Top Navigation */}

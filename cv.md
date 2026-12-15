@@ -33,13 +33,17 @@ Proven track record taking web platforms from initial design through zero-downti
 
 ## Professional Experience
 
-### Lead Full-Stack Engineer & Architect
-**Contract Engagements | Institutional & Digital Platforms** | *January 2025 - Present*
+### Founder & Principal Software Architect
+**Sandcastle Holdings LLC | Institutional, NGO & Practitioner Platforms** | *January 2025 - Present*
 
+* **Private AI Knowledge & EOI/Proposal Systems (RAG):** Architected white-label, model-agnostic Private AI retrieval workflows tailored for consulting firms and NGOs, supporting multilingual English, Arabic, and French archives with inline source citations, strict `[GAP]` anti-hallucination refusals, workspace isolation, and GDPR-aligned EU VPS HTTPS deployment.
+* **Nancy Zein Platform Migration (nancyzein.com | 2026):** Migrated a London wellness practice from Wix to a self-hosted WordPress FSE platform on Nginx, PHP 8.2-FPM, MySQL 8.0, and Cloudflare with upfront Stripe booking, Google Calendar OAuth, Brevo SMTP, Nginx FastCGI caching, and 98/97 PageSpeed scores.
+* **Olivia Tawadros Coaching (oliviatawadroscoaching.com):** Engineered a custom block-based WordPress FSE theme with Brevo integration, Cloudflare and Simple Cloudflare Turnstile bot protection, and ongoing managed technical partnership.
+* **Greek Community of Cairo Modernization (ekkairo.org | 2026):** Modernized an enterprise community portal into a block-native WordPress FSE architecture on PHP 8.2. Developed an automated AST serialization parser to transform 4,870 legacy post builder entries into core Gutenberg blocks with zero data loss. Purged database autoload bloat and integrated Redis object caching, reducing TTFB below 200ms with zero cutover downtime.
+* **Greek Community of Alexandria Modernization (ekalexandria.org | 2026):** Modernized a 15-year WordPress portal into a lightweight Full Site Editing block theme on PHP 8.2 with full GDPR compliance. Engineered an AST shortcode migration pipeline, automated 15 years of legacy newsletter date parsing, and configured Nginx reverse proxy media streaming.
 * **barincairo.com (2026):** Architected a decoupled Web GIS platform utilizing React 19, Python 3.12 FastAPI, and PostgreSQL/PostGIS. Implemented PostGIS GiST spatial indexing (SRID 4326) and sub-second GeoJSON bounding-box queries for dense vector map streaming. Engineered a multi-stage ingestion pipeline with spatial proximity deduplication (ST_DWithin < 15m), achieving 0% entity duplication across scraper harvest runs.
-* **Greek Community of Cairo Modernization (2026):** Modernized an enterprise community portal into a block-native WordPress FSE architecture on PHP 8.2. Developed an automated AST serialization parser to transform 4,870 legacy post builder entries into core Gutenberg blocks with zero data loss. Purged database autoload bloat and integrated Redis object caching, reducing TTFB below 200ms with zero cutover downtime.
-* **Greek Community of Alexandria Modernization (2026):** Modernized a 15-year WordPress portal into a lightweight Full Site Editing block theme on PHP 8.2 with full GDPR compliance. Engineered an AST shortcode migration pipeline, automated 15 years of legacy newsletter date parsing, and configured Nginx reverse proxy media streaming.
-* **North South Consultants Exchange - NSCE (2025):** Modernized an institutional donor transparency platform for UN, GIZ, and EU development programs. Unified multilingual database records into a normalized WordPress ACF schema, built dual-tier spatial governorate filtering for Egypt, and optimized MySQL queries to increase organic search visibility to over 20,000 monthly impressions.
+* **North South Consultants Exchange - NSCE (nsce-inter.com | 2025):** Modernized an institutional donor transparency platform for UN, GIZ, and EU development programs. Unified multilingual database records into a normalized WordPress ACF schema, built dual-tier spatial governorate filtering for Egypt, and optimized MySQL queries to increase organic search visibility to over 20,000 monthly impressions.
+* **Open-Source Engineering (github.com/sandcastle-holdings):** Authored and published `oh-my-agy` (Antigravity Tab-Only OSC 0 title plugin), `sandcastles-performance-pack` (GPLv2 6-layer WordPress performance & hardening stack enforcer), `sandcastles-schema-faq` (WAI-ARIA Gutenberg FAQ block with server-side FAQPage JSON-LD), and `sandcastles-skills`.
 
 ### Integration Architect & Technical Lead
 **Meem Development (SEF Academy)** | *January 2024 - December 2024*

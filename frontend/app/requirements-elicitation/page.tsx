@@ -1,5 +1,6 @@
 import Link from "next/link";
 import { ArrowLeft, CheckCircle2, ShieldAlert, FileText, Cpu, Terminal, ArrowRight, MessageSquare, Mail } from "lucide-react";
+import { SiteHeader } from "@/components/SiteHeader";
 import { Footer } from "@/components/Footer";
 import type { Metadata } from "next";
 
@@ -38,6 +39,7 @@ export default function RequirementsElicitationPage() {
         type="application/ld+json"
         dangerouslySetInnerHTML={{ __html: JSON.stringify(jsonLd) }}
       />
+      <SiteHeader />
       <main className="min-h-screen bg-background blueprint-grid selection:bg-primary/20 selection:text-primary">
         <div className="max-w-6xl mx-auto px-6 py-12 md:py-24 space-y-20">
           {/* Navigation */}
