@@ -1,40 +1,89 @@
-import { getSelectedProjects } from "@/lib/projects";
+import { getAllProjects, type ProjectData } from "@/lib/projects";
+import { SiteHeader } from "@/components/SiteHeader";
 import { HeroSection } from "@/components/home/HeroSection";
-
-export const dynamic = "force-dynamic";
-import { StatCounterSection } from "@/components/home/StatCounterSection";
-import { WaysToWorkTogetherSection } from "@/components/home/WaysToWorkTogetherSection";
-import { CaseStudiesSection } from "@/components/home/CaseStudiesSection";
-import { SpecializedOfferingsSection } from "@/components/home/SpecializedOfferingsSection";
-import { FloatingActionDock } from "@/components/home/FloatingActionDock";
+import { ServicePillarsSection } from "@/components/home/ServicePillarsSection";
+import { VerifiedWorkSection } from "@/components/home/VerifiedWorkSection";
+import { OpenSourceSection } from "@/components/home/OpenSourceSection";
+import { HowWeWorkSection } from "@/components/home/HowWeWorkSection";
+import { ContactSection } from "@/components/home/ContactSection";
 import { Footer } from "@/components/Footer";
 
+export const dynamic = "force-dynamic";
+
+const FLAGSHIP_ENTERPRISE_SLUGS = [
+  "2021-saso",
+  "2009-wallety",
+  "2020-moi-egypt-traffic",
+  "2026-barincairo",
+];
+
+const LIVE_SHOWCASE_SLUGS = new Set([
+  "2026-ekkairo-modernization",
+  "2026-ekalexandria-modernization",
+  "2025-nsce",
+  "2026-nancyzein",
+]);
+
 export default async function HomePage() {
-  const allSelected = await getSelectedProjects();
-  // Randomly select 4 projects from the selected projects pool
-  const eliteProjects = [...allSelected].sort(() => 0.5 - Math.random()).slice(0, 4);
+  const allProjects = await getAllProjects();
+
+  const bySlug = new Map(allProjects.map((p) => [p.slug, p]));
+  const curatedFlagships = FLAGSHIP_ENTERPRISE_SLUGS.map((slug) =>
+    bySlug.get(slug)
+  ).filter((p): p is ProjectData => Boolean(p));
+
+  const enterpriseDossiers =
+    curatedFlagships.length >= 4
+      ? curatedFlagships.slice(0, 4)
+      : [
+          ...curatedFlagships,
+          ...allProjects
+            .filter(
+              (p) =>
+                p.selected &&
+                !LIVE_SHOWCASE_SLUGS.has(p.slug) &&
+                !curatedFlagships.some((c) => c.slug === p.slug)
+            )
+            .slice(0, 4 - curatedFlagships.length),
+        ];
 
   const jsonLd = {
     "@context": "https://schema.org",
-    "@type": "Person",
-    "name": "Alex Seif",
-    "jobTitle": "Software Architect | Full-Stack Developer",
-    "url": "https://alexseif.com",
-    "sameAs": [
-      "https://github.com/alexseif"
+    "@graph": [
+      {
+        "@type": "Person",
+        "@id": "https://alexseif.com/#alexseif",
+        name: "Alex Seif",
+        jobTitle:
+          "Software Architect, Technical Partner & Founder of Sandcastle Holdings",
+        url: "https://alexseif.com",
+        sameAs: [
+          "https://github.com/alexseif",
+          "https://github.com/sandcastle-holdings",
+          "https://linkedin.com/in/alexseif",
+        ],
+        knowsAbout: [
+          "Private AI Knowledge Systems (RAG)",
+          "EOI and Proposal Intelligence",
+          "Software Architecture",
+          "PHP 8 and Symfony",
+          "WordPress Full Site Editing (FSE)",
+          "Drupal Enterprise",
+          "Linux, Nginx, Redis, and Cloudflare",
+          "NGO Technical Partnership",
+          "GDPR-Aligned Infrastructure",
+        ],
+      },
+      {
+        "@type": "Organization",
+        "@id": "https://alexseif.com/#sandcastle-holdings",
+        name: "Sandcastle Holdings LLC",
+        identifier: "CR #62661",
+        taxID: "783-874-197",
+        url: "https://alexseif.com/services",
+        founder: { "@id": "https://alexseif.com/#alexseif" },
+      },
     ],
-    "knowsAbout": [
-      "Technical Webmastering & Asset Custody",
-      "Corporate B2B Engineering Operations",
-      "Deep-End Enterprise Infrastructures",
-      "Digital System Deployments",
-      "Legacy Monolith Decoupling",
-      "PHP/Symfony",
-      "Agentic AI Engineering",
-      "Deterministic RAG Pipelines",
-      "Enterprise AI Systems",
-      "Defensive Zero-Maintenance Engineering"
-    ]
   };
 
   return (
@@ -43,15 +92,19 @@ export default async function HomePage() {
         type="application/ld+json"
         dangerouslySetInnerHTML={{ __html: JSON.stringify(jsonLd) }}
       />
+      <SiteHeader />
       <main className="min-h-screen bg-background overflow-x-hidden blueprint-grid">
         <HeroSection />
-        <StatCounterSection />
-        <WaysToWorkTogetherSection />
-        <CaseStudiesSection eliteProjects={eliteProjects} />
-        <SpecializedOfferingsSection />
+        <ServicePillarsSection />
+        <VerifiedWorkSection
+          enterpriseDossiers={enterpriseDossiers}
+          totalDossierCount={allProjects.length}
+        />
+        <OpenSourceSection />
+        <HowWeWorkSection />
+        <ContactSection />
         <Footer />
       </main>
-      <FloatingActionDock />
     </>
   );
 }
