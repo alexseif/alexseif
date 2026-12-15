@@ -213,6 +213,8 @@ export default function RequirementsElicitationPage() {
             <div className="flex flex-wrap items-center justify-center gap-4 pt-4">
               <a
                 href="mailto:alex.seif@gmail.com?subject=Requirements%20Elicitation%20Consultation%20Inquiry"
+                target="_blank"
+                rel="noopener noreferrer"
                 className="inline-flex items-center gap-2 bg-primary text-primary-foreground hover:bg-primary/90 transition-all font-mono text-xs tracking-widest uppercase px-8 py-4 rounded-sm shadow-md group"
               >
                 <Mail className="h-4 w-4" />

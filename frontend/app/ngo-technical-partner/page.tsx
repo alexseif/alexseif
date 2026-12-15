@@ -17,16 +17,17 @@ import {
 } from "lucide-react";
 import { SiteHeader } from "@/components/SiteHeader";
 import { Footer } from "@/components/Footer";
+import { BrevoButton } from "@/components/home/BrevoButton";
 import type { Metadata } from "next";
 
 export const metadata: Metadata = {
   title: "Technical Partner for NGOs & Practitioners | Alex Seif",
   description:
-    "Ongoing technical retainers, WordPress FSE modernization, Stripe and Brevo integrations, GDPR compliance, and private AI EOI/proposal support for NGOs, cultural institutions, and practitioners.",
+    "Online booking that just works, smooth Stripe payments, automated Brevo CRM and newsletters, faster pages that turn visitors into bookings, reliable multilingual publishing (EN/AR/FR), and zero tech headaches.",
   openGraph: {
     title: "Technical Partner for NGOs & Practitioners | Alex Seif",
     description:
-      "One accountable senior architect for donor portals, practitioner platforms, Stripe/Brevo integrations, speed, and private AI proposal systems.",
+      "One accountable senior partner for booking, Stripe payments, Brevo newsletters, multilingual NGO portals, private AI, and zero tech headaches.",
     url: "https://alexseif.com/ngo-technical-partner",
   },
 };
@@ -36,7 +37,7 @@ export default function NGOPartnerPage() {
     "@context": "https://schema.org",
     "@type": "Service",
     name: "Technical Partner for NGOs & Independent Practitioners",
-    serviceType: "Technical Architecture & Ongoing Retainer",
+    serviceType: "Technical Partnership & Ongoing Retainer",
     provider: {
       "@type": "Person",
       name: "Alex Seif",
@@ -44,40 +45,48 @@ export default function NGOPartnerPage() {
       url: "https://alexseif.com",
     },
     description:
-      "Ongoing technical partnership for international NGOs, cultural institutions, and independent practitioners covering WordPress FSE, Stripe and Brevo integrations, GDPR compliance, and private AI EOI/proposal systems.",
+      "Ongoing technical partnership for international NGOs, cultural institutions, and independent practitioners covering online booking, Stripe payments, Brevo CRM and newsletters, multilingual publishing (EN/AR/FR), GDPR compliance, and private AI workflows.",
     areaServed: ["Netherlands", "Europe", "United Kingdom", "Middle East", "Worldwide"],
   };
 
   const overviewCards = [
     {
-      icon: Bot,
-      title: "Private AI EOI & Proposal Retrieval",
-      desc: "Turn years of past winning proposals, CVs, and donor guidelines into cited drafts across EN, AR, and FR without exposing sensitive files to public AI.",
+      icon: CreditCard,
+      title: "Online Booking & Smooth Stripe Payments",
+      desc: "Clients pick a slot, pay upfront via Stripe, and get instant calendar invites without manual back-and-forth or broken checkout links.",
     },
     {
       icon: FileCheck,
-      title: "Donor & Institutional Portals",
-      desc: "Clean, fast WordPress FSE and multilingual transparency portals aligned with UN, GIZ, and EU institutional reporting expectations.",
+      title: "Brevo Client CRM & Multilingual Publishing",
+      desc: "Automated client follow-ups, newsletters that reach the inbox, and reliable publishing across English, Arabic, and French.",
     },
     {
-      icon: CreditCard,
-      title: "Practitioner Platforms & Integrations",
-      desc: "Move off expensive, slow SaaS builders to self-hosted platforms with upfront Stripe booking, Brevo email/CRM, and fast mobile Core Web Vitals.",
+      icon: Bot,
+      title: "Train an AI as One of Your Own Staff",
+      desc: "Cut donor proposal research from days to minutes and onboard new staff or interns in hours with exact source citations and zero public data training.",
     },
     {
       icon: ShieldCheck,
-      title: "Retained Custody & Vendor Oversight",
-      desc: "Updates, backups, uptime, security hardening, and honest technical review of external agencies before you sign off on deliverables.",
+      title: "Zero Tech Headaches & Vendor Oversight",
+      desc: "Updates, backups, uptime, spam protection, and honest technical review of outside agencies before you sign off on their invoices.",
     },
   ];
 
   const liveProof = [
     {
+      name: "Nancy Zein",
+      domain: "nancyzein.com",
+      url: "https://nancyzein.com",
+      role: "Independent Wellness Practice · London, UK",
+      desc: "Moved off Wix to a fast, self-owned booking platform with upfront Stripe payments, automatic Google Calendar sync, automated Brevo client emails, and a verified 98/100 Mobile PageSpeed score.",
+      slug: "2026-nancyzein",
+    },
+    {
       name: "North South Consultants Exchange (NSCE)",
       domain: "nsce-inter.com",
       url: "https://nsce-inter.com",
       role: "International Development / UN, GIZ & EU Programs",
-      desc: "Normalized multilingual database records, built Egypt governorate filtering, and indexed MySQL queries for an institutional transparency platform.",
+      desc: "Unified multilingual program records for donors, added regional filtering across Egypt, and achieved a verified +11% mobile speed gain.",
       slug: "2025-nsce",
     },
     {
@@ -85,50 +94,61 @@ export default function NGOPartnerPage() {
       domain: "ekkairo.org / ekalexandria.org",
       url: "https://ekkairo.org",
       role: "Historic Cultural Institutions · 10+ Years Stewardship",
-      desc: "Modernized legacy institutional portals into lightweight, GDPR-compliant WordPress FSE themes on PHP 8.2 with Redis caching and sub-200ms TTFB.",
+      desc: "Modernized decades of multilingual archives into fast, GDPR-compliant community portals that staff can publish to daily without waiting on a developer.",
       slug: "2026-ekkairo-modernization",
-    },
-    {
-      name: "Nancy Zein",
-      domain: "nancyzein.com",
-      url: "https://nancyzein.com",
-      role: "Independent Wellness Practice · London, UK",
-      desc: "Migrated from Wix to self-hosted WordPress FSE with upfront Stripe booking, Google Calendar OAuth, Brevo SMTP, Nginx FastCGI cache, and 98/97 PageSpeed scores.",
-      slug: "2026-nancyzein",
     },
     {
       name: "Olivia Tawadros Coaching",
       domain: "oliviatawadroscoaching.com",
       url: "https://oliviatawadroscoaching.com",
       role: "Transformational Coaching Practice",
-      desc: "Custom block-based WordPress FSE theme integrated with Brevo, Cloudflare, and Turnstile bot defense under ongoing managed technical partnership.",
+      desc: "Fast, self-owned coaching platform integrated with Brevo newsletters, spam protection, and ongoing monthly technical custody.",
     },
   ];
 
   const deliverables = [
     {
-      title: "Private AI Proposal & Knowledge Base",
-      desc: "Dedicated EU-hosted RAG workspaces grounded in your past bids and CVs with inline source citations and [GAP] refusal controls.",
+      title: "Online Booking That Just Works",
+      desc: "Upfront Stripe payment, automatic calendar syncing, clear confirmation emails, and zero double-bookings.",
     },
     {
-      title: "Self-Hosted WordPress FSE Platforms",
-      desc: "Fast, page-builder-free WordPress Full Site Editing themes you actually own, engineered for clean editorial control and high PageSpeed scores.",
+      title: "Automated Client CRM & Newsletters (Brevo)",
+      desc: "Clean signup forms, reliable inbox delivery, automated onboarding messages, and spam defense built in.",
     },
     {
-      title: "Stripe, Brevo & Calendar Integrations",
-      desc: "Reliable upfront booking flows, transactional email delivery, CRM capture, and Turnstile spam protection without plugin bloat.",
+      title: "Faster Pages That Turn Visitors Into Bookings",
+      desc: "Lean, mobile-first sites built to load quickly on phones so visitors stay, read, and book instead of bouncing.",
     },
     {
-      title: "GDPR & Data Residency Hygiene",
-      desc: "Clear access governance, EU-aligned hosting options, encrypted off-site backups, and zero reliance on leaky third-party trackers.",
+      title: "Reliable Multilingual Publishing (EN/AR/FR)",
+      desc: "Publish updates, articles, and donor reports across English, Arabic (RTL), and French without breaking layouts.",
     },
     {
-      title: "Independent Vendor & Code Audits",
-      desc: "Objective review of external agency codebases, hosting bills, and milestone deliveries before your team approves invoices.",
+      title: "Private AI Trained on Your Own Work",
+      desc: "Draft EOIs and proposals in minutes and coach new staff in hours on private EU servers with exact source citations.",
     },
     {
-      title: "Predictable Monthly Stewardship",
-      desc: "One reachable principal engineer who understands your stack across multi-year grant cycles and practice growth.",
+      title: "Zero Tech Headaches & Full Ownership",
+      desc: "You own your domain, website, client list, and encrypted backups, backed by one reachable senior partner since 2004.",
+    },
+  ];
+
+  const outcomeHighlights = [
+    {
+      value: "98/100 Mobile",
+      label: "nancyzein.com verified mobile speed for higher booking conversion",
+    },
+    {
+      value: "+11% Faster",
+      label: "nsce-inter.com verified mobile speed gain for donor visitors",
+    },
+    {
+      value: "Days -> Minutes",
+      label: "Private AI proposal lookup & hours-to-onboard new staff",
+    },
+    {
+      value: "20+ Years",
+      label: "Accountable technical stewardship since 2004",
     },
   ];
 
@@ -163,10 +183,27 @@ export default function NGOPartnerPage() {
             </h1>
             <p className="text-foreground/80 text-base md:text-lg leading-relaxed max-w-3xl">
               Most NGOs and independent practices do not need a bloated digital
-              agency. They need one experienced architect who keeps platforms
-              fast, secure, and integrated cleanly with Stripe, Brevo, and
-              private AI workflows, and who is reachable when it matters.
+              agency or confusing technical jargon. You need online booking that
+              just works, smooth Stripe payments, automated Brevo newsletters,
+              faster loading pages that turn visitors into bookings, reliable
+              multilingual publishing (EN/AR/FR), and zero tech headaches.
             </p>
+          </section>
+
+          <section className="grid grid-cols-2 lg:grid-cols-4 gap-6 p-6 md:p-8 border border-primary/35 bg-card/75 rounded-sm">
+            {outcomeHighlights.map((item) => (
+              <div
+                key={item.value}
+                className="space-y-1 border-l border-primary/35 pl-4"
+              >
+                <p className="text-xl md:text-2xl font-sans font-normal text-foreground">
+                  {item.value}
+                </p>
+                <p className="text-xs text-foreground/75 leading-relaxed">
+                  {item.label}
+                </p>
+              </div>
+            ))}
           </section>
 
           <section className="space-y-8">
@@ -222,8 +259,8 @@ export default function NGOPartnerPage() {
                   Zero Platform Lock-In
                 </h3>
                 <p className="text-foreground/75 text-sm leading-relaxed">
-                  Clean, standards-based WordPress FSE and Linux stacks instead
-                  of brittle proprietary builders with rising SaaS fees.
+                  Clean, self-owned websites instead of slow rental builders
+                  with rising monthly fees and surprise feature paywalls.
                 </p>
               </div>
               <div className="space-y-2 border-l border-primary/35 pl-4">
@@ -237,11 +274,11 @@ export default function NGOPartnerPage() {
               </div>
               <div className="space-y-2 border-l border-primary/35 pl-4">
                 <h3 className="text-foreground font-sans text-sm font-semibold">
-                  Measured Speed & Security
+                  Fast, Safe & Backed Up Daily
                 </h3>
                 <p className="text-foreground/75 text-sm leading-relaxed">
-                  Nginx FastCGI caching, Redis, Cloudflare Turnstile, and
-                  automated encrypted backups included as baseline engineering.
+                  Pages that load quickly on mobile phones, automatic spam
+                  protection, and encrypted off-site backups handled for you.
                 </p>
               </div>
             </div>
@@ -338,20 +375,32 @@ export default function NGOPartnerPage() {
                 Discuss Your Platform or Program
               </h2>
               <p className="text-foreground/75 text-sm md:text-base leading-relaxed">
-                Whether you need a private AI proposal system, a clean WordPress
-                FSE migration with Stripe and Brevo, or a reliable monthly
-                technical partner, let us talk directly.
+                Whether you want smooth online booking with Stripe and Brevo, a
+                faster multilingual NGO site, or a private AI trained on your
+                own archives, let us talk directly.
               </p>
             </div>
 
             <div className="flex flex-wrap items-center justify-center gap-4 pt-2">
+              <BrevoButton
+                className="inline-flex items-center gap-2 bg-primary text-primary-foreground hover:bg-primary/90 transition-colors font-mono text-xs tracking-widest uppercase px-7 py-4 rounded-sm group cursor-pointer"
+                ariaLabel="Start a Conversation"
+                title="Start a Conversation"
+                fallbackHref="mailto:alex.seif@gmail.com?subject=Technical%20Partner%20Inquiry"
+              >
+                <MessageSquare className="h-4 w-4" />
+                <span>Start a Conversation</span>
+                <ArrowRight className="h-3.5 w-3.5 group-hover:translate-x-1 transition-transform" />
+              </BrevoButton>
+
               <a
                 href="mailto:alex.seif@gmail.com?subject=Technical%20Partner%20Inquiry"
-                className="inline-flex items-center gap-2 bg-primary text-primary-foreground hover:bg-primary/90 transition-colors font-mono text-xs tracking-widest uppercase px-7 py-4 rounded-sm group"
+                target="_blank"
+                rel="noopener noreferrer"
+                className="inline-flex items-center gap-2 bg-background border border-primary/35 text-foreground hover:border-primary transition-colors font-mono text-xs tracking-widest uppercase px-7 py-4 rounded-sm"
               >
-                <Mail className="h-4 w-4" />
+                <Mail className="h-4 w-4 text-primary" />
                 <span>Email Alex Seif</span>
-                <ArrowRight className="h-3.5 w-3.5 group-hover:translate-x-1 transition-transform" />
               </a>
 
               <a

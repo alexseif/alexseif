@@ -5,23 +5,24 @@ import Link from "next/link";
 import { motion } from "framer-motion";
 import { ArrowRight, ArrowUpRight, ShieldCheck } from "lucide-react";
 import { ARCHITECTURAL_EASE } from "@/components/motion/MotionPrimitives";
+import { openBrevo } from "./utils";
 
 const PROOF_POINTS = [
   {
     value: "Since 2004",
-    label: "20+ years hands-on web & systems engineering",
+    label: "20+ years delivering reliable web & software systems",
+  },
+  {
+    value: "98/100 Mobile",
+    label: "130ms TTFB on nancyzein.com & +11% mobile speed gain on nsce-inter.com",
+  },
+  {
+    value: "Days to Minutes",
+    label: "Private AI archive research & hours-to-onboard new staff",
   },
   {
     value: "52 Dossiers",
-    label: "Documented production platforms in the vault",
-  },
-  {
-    value: "10+ Years",
-    label: "Continuous stewardship of institutional portals",
-  },
-  {
-    value: "GDPR-First",
-    label: "Private AI & sovereign EU-ready deployments",
+    label: "Documented institutional, NGO & enterprise platforms",
   },
 ];
 
@@ -70,10 +71,9 @@ export const HeroSection = () => {
               <span className="text-foreground font-medium">
                 Sandcastle Holdings
               </span>
-              . Over two decades designing production PHP and WordPress
-              platforms, rescuing critical systems, and taking long-term
-              technical custody. Now also building private, GDPR-ready AI
-              knowledge and proposal systems for consulting firms and NGOs.
+              . Over two decades building Drupal, Moodle, WordPress, and Symfony
+              platforms, keeping NGO and practitioner sites fast and headache-free,
+              and helping teams train a private AI as one of their own staff.
             </motion.p>
 
             <motion.div
@@ -82,13 +82,19 @@ export const HeroSection = () => {
               transition={{ duration: 0.7, delay: 0.24, ease: ARCHITECTURAL_EASE }}
               className="flex flex-col sm:flex-row sm:items-center gap-4 pt-2"
             >
-              <a
-                href="#contact"
-                className="inline-flex items-center justify-center gap-2.5 bg-primary text-primary-foreground hover:bg-primary/90 transition-colors font-mono text-xs tracking-[0.16em] uppercase px-6 py-3.5 rounded-sm group"
+              <button
+                type="button"
+                onClick={(e) =>
+                  openBrevo(
+                    e,
+                    "mailto:alex.seif@gmail.com?subject=Start%20a%20Conversation"
+                  )
+                }
+                className="inline-flex items-center justify-center gap-2.5 bg-primary text-primary-foreground hover:bg-primary/90 transition-colors font-mono text-xs tracking-[0.16em] uppercase px-6 py-3.5 rounded-sm group cursor-pointer"
               >
                 <span>Start a Conversation</span>
                 <ArrowRight className="h-3.5 w-3.5 group-hover:translate-x-0.5 transition-transform" />
-              </a>
+              </button>
 
               <Link
                 href="/ai-systems"
@@ -123,29 +129,31 @@ export const HeroSection = () => {
             <ul className="space-y-4 text-sm text-foreground/80">
               <li className="space-y-1">
                 <p className="font-mono text-[11px] uppercase tracking-wider text-foreground">
-                  01 / Private AI (RAG)
+                  01 / Private AI Knowledge
                 </p>
                 <p className="text-xs leading-relaxed text-foreground/70">
-                  Private EOI & proposal knowledge engines in EN, AR, and FR
-                  with strict source citations and EU data residency.
+                  Train an AI as one of your own staff. Cut archive research
+                  from days to minutes and onboard new hires in hours with exact
+                  citations.
                 </p>
               </li>
               <li className="space-y-1 border-t border-border/40 pt-3">
                 <p className="font-mono text-[11px] uppercase tracking-wider text-foreground">
-                  02 / Architecture & Platforms
+                  02 / Enterprise & Agency Stack
                 </p>
                 <p className="text-xs leading-relaxed text-foreground/70">
-                  Symfony, WordPress FSE, Drupal, and Linux / Nginx / Redis /
-                  Cloudflare performance engineering.
+                  Drupal, Moodle (LMS / e-learning), WordPress, and Symfony /
+                  PHP 8 on hardened Linux, Nginx, and Cloudflare infrastructure.
                 </p>
               </li>
               <li className="space-y-1 border-t border-border/40 pt-3">
                 <p className="font-mono text-[11px] uppercase tracking-wider text-foreground">
-                  03 / Technical Partnership
+                  03 / Practitioners & NGOs
                 </p>
                 <p className="text-xs leading-relaxed text-foreground/70">
-                  Retained technical custody for international NGOs, cultural
-                  institutions, and independent practitioners.
+                  Online booking that just works, smooth Stripe payments, Brevo
+                  CRM & newsletters, multilingual publishing, and zero tech
+                  headaches.
                 </p>
               </li>
             </ul>

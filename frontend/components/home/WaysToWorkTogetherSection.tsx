@@ -169,7 +169,7 @@ export const WaysToWorkTogetherSection = () => {
                 <ul className="space-y-2.5 text-xs md:text-sm font-mono text-foreground">
                   <li className="flex items-start gap-2.5">
                     <CheckCircle2 className="h-4 w-4 text-primary shrink-0 mt-0.5" />
-                    <span>Bespoke Engineering: Symfony, Drupal, and enterprise WordPress systems</span>
+                    <span>Bespoke Engineering: Drupal, Moodle (LMS / e-learning), WordPress, and Symfony / PHP 8 systems</span>
                   </li>
                   <li className="flex items-start gap-2.5">
                     <CheckCircle2 className="h-4 w-4 text-primary shrink-0 mt-0.5" />
@@ -190,6 +190,8 @@ export const WaysToWorkTogetherSection = () => {
             <div className="pt-4 border-t border-border/40 flex flex-wrap items-center gap-4">
               <a
                 href="mailto:alex.seif@gmail.com?subject=Sandcastle%20Holdings%20B2B%20Inquiry"
+                target="_blank"
+                rel="noopener noreferrer"
                 className="inline-flex items-center gap-2 bg-primary/15 text-primary border border-primary/40 hover:bg-primary/25 transition-all font-mono text-xs tracking-wider uppercase px-5 py-3 rounded-sm shadow-sm"
               >
                 <Mail className="h-3.5 w-3.5" />

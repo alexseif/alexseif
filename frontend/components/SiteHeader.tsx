@@ -4,6 +4,7 @@ import React, { useState } from "react";
 import Link from "next/link";
 import { usePathname } from "next/navigation";
 import { Menu, X, ArrowUpRight } from "lucide-react";
+import { openBrevo } from "@/components/home/utils";
 
 const NAV_LINKS = [
   { href: "/#services", label: "Services" },
@@ -67,13 +68,19 @@ export function SiteHeader() {
         </nav>
 
         <div className="hidden md:flex items-center gap-3">
-          <Link
-            href="/#contact"
-            className="inline-flex items-center gap-1.5 bg-primary text-primary-foreground hover:bg-primary/90 transition-colors font-mono text-[11px] tracking-[0.14em] uppercase px-4 py-2 rounded-sm"
+          <button
+            type="button"
+            onClick={(e) =>
+              openBrevo(
+                e,
+                "mailto:alex.seif@gmail.com?subject=Start%20a%20Conversation"
+              )
+            }
+            className="inline-flex items-center gap-1.5 bg-primary text-primary-foreground hover:bg-primary/90 transition-colors font-mono text-[11px] tracking-[0.14em] uppercase px-4 py-2 rounded-sm cursor-pointer"
           >
             <span>Start a Conversation</span>
             <ArrowUpRight className="h-3.5 w-3.5" />
-          </Link>
+          </button>
         </div>
 
         <button
@@ -101,14 +108,20 @@ export function SiteHeader() {
               </Link>
             ))}
             <div className="pt-3 border-t border-border/50">
-              <Link
-                href="/#contact"
-                onClick={() => setMobileOpen(false)}
-                className="w-full inline-flex items-center justify-center gap-2 bg-primary text-primary-foreground hover:bg-primary/90 transition-colors font-mono text-xs tracking-[0.14em] uppercase px-4 py-3 rounded-sm"
+              <button
+                type="button"
+                onClick={(e) => {
+                  setMobileOpen(false);
+                  openBrevo(
+                    e,
+                    "mailto:alex.seif@gmail.com?subject=Start%20a%20Conversation"
+                  );
+                }}
+                className="w-full inline-flex items-center justify-center gap-2 bg-primary text-primary-foreground hover:bg-primary/90 transition-colors font-mono text-xs tracking-[0.14em] uppercase px-4 py-3 rounded-sm cursor-pointer"
               >
                 <span>Start a Conversation</span>
                 <ArrowUpRight className="h-3.5 w-3.5" />
-              </Link>
+              </button>
             </div>
           </nav>
         </div>

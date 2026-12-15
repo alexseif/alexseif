@@ -49,8 +49,8 @@ const LIVE_PLATFORMS: LivePlatform[] = [
     category: "International NGO / Development",
     year: "2025",
     summary:
-      "Modernized an institutional transparency portal supporting UN, GIZ, and EU development programs. Normalized multilingual records, added Egypt governorate filtering, and indexed MySQL queries.",
-    stack: ["WordPress ACF", "Multilingual", "MySQL Indexing", "Donor Portal"],
+      "Modernized an institutional transparency portal supporting UN, GIZ, and EU development programs. Normalized multilingual records, added Egypt governorate filtering, and delivered a +11% mobile speed gain.",
+    stack: ["Multilingual", "+11% Mobile Speed", "Donor Portal", "WordPress"],
     dossierSlug: "2025-nsce",
   },
   {
@@ -60,8 +60,8 @@ const LIVE_PLATFORMS: LivePlatform[] = [
     category: "Practitioner Platform · UK",
     year: "2026",
     summary:
-      "Migrated a London wellness practice off Wix to self-hosted WordPress FSE with upfront Stripe booking, Google Calendar OAuth, Brevo SMTP, Nginx FastCGI cache, and 98/97 PageSpeed scores.",
-    stack: ["WordPress FSE", "Stripe", "Brevo", "Nginx FastCGI"],
+      "Moved a London wellness practice off Wix to a fast, self-owned booking platform with smooth upfront Stripe payments, automatic Google Calendar sync, automated Brevo client emails, 98/100 Mobile PageSpeed, and 130ms TTFB.",
+    stack: ["98/100 Mobile", "130ms TTFB", "Stripe Booking", "Brevo CRM"],
     dossierSlug: "2026-nancyzein",
   },
   {
@@ -71,8 +71,8 @@ const LIVE_PLATFORMS: LivePlatform[] = [
     category: "Practitioner Platform",
     year: "Ongoing",
     summary:
-      "Custom block-based WordPress FSE theme for transformational coaching, backed by Brevo integration, Cloudflare and Turnstile bot protection, and continuous managed technical partnership.",
-    stack: ["WordPress FSE", "Brevo", "Cloudflare", "Managed Retainer"],
+      "Fast, self-owned website for a transformational coaching practice with automated Brevo client newsletters, reliable spam defense, and continuous managed technical partnership with zero tech headaches.",
+    stack: ["Brevo CRM", "Cloudflare", "Managed Retainer", "Zero Tech Headaches"],
   },
 ];
 

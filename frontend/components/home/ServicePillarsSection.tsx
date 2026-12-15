@@ -18,55 +18,82 @@ const PILLARS = [
     index: "01",
     eyebrow: "Sandcastle Holdings · Featured",
     icon: Database,
-    title: "Private AI Knowledge & EOI/Proposal Systems (RAG)",
+    title: "Train an AI as one of your own staff.",
     summary:
-      "Built for consulting firms and NGOs that assemble recurring Expressions of Interest, donor proposals, and technical bids from years of internal CVs, past wins, and guidelines.",
+      "Give your consulting firm or NGO a private AI trained on your own past proposals, project folders, CVs, and reports. Keep every file confidential on EU servers with zero public data training.",
     highlights: [
-      "Multilingual retrieval across English, Arabic, and French documents",
-      "Verifiable inline source citations with strict [GAP] refusal against hallucinations",
-      "Model-agnostic architecture deployed on private EU infrastructure for GDPR compliance",
-      "Workspace isolation so sensitive bids and client records never leak to public models",
+      "Save senior staff days of digging through old project folders and scattered reports",
+      "Draft donor EOIs and technical proposals in minutes instead of days across EN, AR, and FR",
+      "Onboard and coach new staff and interns in hours using a private model trained on your real work",
+      "Exact inline source citations and strict [GAP] flags so nothing is ever invented",
     ],
-    tags: ["Private RAG", "EN / AR / FR", "Source Citations", "GDPR-Ready"],
-    ctaLabel: "Explore Private AI Architecture",
+    tags: ["Private AI", "EN / AR / FR", "Source Citations", "Zero Data Leakage"],
+    ctaLabel: "See How Private AI Works",
     ctaHref: "/ai-systems",
     featured: true,
   },
   {
     index: "02",
-    eyebrow: "Core Engineering",
+    eyebrow: "Enterprise & Agency Architecture",
     icon: Server,
-    title: "Software Architecture & Enterprise Systems",
+    title: "Drupal, Moodle, WordPress & Symfony Architecture",
     summary:
-      "Hands-on system design and production modernization for platforms that cannot afford downtime, slow queries, or brittle agency handoffs.",
+      "Multi-CMS, e-learning (LMS), and custom PHP 8 engineering for institutions, NGOs, and European agencies that need fast, reliable platforms without brittle handoffs.",
     highlights: [
-      "PHP 8 / Symfony backends, decoupled APIs, and normalized relational databases",
-      "Block-native WordPress Full Site Editing (FSE) and VIP-grade custom platforms",
-      "Zero-downtime legacy migrations, AST content transformations, and Drupal Enterprise",
-      "Linux, Nginx FastCGI, Redis object caching, and Cloudflare edge hardening",
+      "Drupal Enterprise, Moodle (LMS / e-learning), WordPress, and Symfony / PHP 8 systems",
+      "Zero-downtime legacy migrations, complex data modeling, and clean API integrations",
+      "Linux, Nginx, and Cloudflare infrastructure hardened for traffic spikes and security",
+      "Direct principal-level execution for agencies, universities, and public-sector teams",
     ],
-    tags: ["PHP / Symfony", "WordPress FSE", "Nginx / Redis", "Cloudflare"],
+    tags: ["Drupal", "Moodle LMS", "WordPress", "Symfony / PHP 8", "Linux / Nginx / Cloudflare"],
     ctaLabel: "View Services & Engagement Models",
     ctaHref: "/services",
     featured: false,
   },
   {
     index: "03",
-    eyebrow: "Ongoing Retainers",
+    eyebrow: "Practitioners & NGOs",
     icon: Landmark,
-    title: "Technical Partner for NGOs & Practitioners",
+    title: "Technical Partner for Practitioners & NGOs",
     summary:
-      "One accountable senior engineer who knows your system, handles integrations cleanly, and keeps your platform fast, secure, and under your ownership.",
+      "Skip the agency bloat and broken plugins. Get one accountable senior partner who keeps your bookings, payments, emails, and multilingual site running smoothly.",
     highlights: [
-      "Ongoing retainers covering updates, encrypted backups, uptime, and asset custody",
-      "Clean payment, CRM, and booking integrations including Stripe and Brevo",
-      "Donor transparency portals, multilingual publishing, and Core Web Vitals speed",
-      "Independent technical review of third-party agencies and vendor deliverables",
+      "Online booking that just works with smooth Stripe payments and automatic calendar sync",
+      "Automated client CRM and newsletters (Brevo) that stay out of spam folders",
+      "Faster loading pages that keep mobile visitors engaged and turn visits into bookings",
+      "Reliable multilingual publishing (EN/AR/FR), backups, and zero tech headaches",
     ],
-    tags: ["NGO Portals", "Practitioners", "Stripe & Brevo", "Retainers"],
+    tags: ["Online Booking", "Stripe & Brevo", "Multilingual EN/AR/FR", "Zero Tech Headaches"],
     ctaLabel: "Explore Technical Partnership",
     ctaHref: "/ngo-technical-partner",
     featured: false,
+  },
+];
+
+const OUTCOME_STATS = [
+  {
+    metric: "98/100 Mobile",
+    context: "nancyzein.com · 130ms TTFB",
+    detail:
+      "Faster page loads reduce mobile bounce rates and help turn more visitors into confirmed bookings.",
+  },
+  {
+    metric: "+11% Mobile Speed",
+    context: "nsce-inter.com · Donor Portal",
+    detail:
+      "Measurable mobile performance lift across multilingual international development records.",
+  },
+  {
+    metric: "Days -> Minutes",
+    context: "Private AI Knowledge Benchmark",
+    detail:
+      "Cut internal archive lookup from days to minutes and onboard new staff and interns in hours.",
+  },
+  {
+    metric: "20+ Years",
+    context: "Since 2004 · 52 Archived Dossiers",
+    detail:
+      "Proven delivery across NGOs, universities, independent practices, and national systems.",
   },
 ];
 
@@ -174,6 +201,36 @@ export function ServicePillarsSection() {
             );
           })}
         </StaggerContainer>
+
+        {/* Grounded Outcome & Conversion Stats Strip */}
+        <Reveal className="border border-primary/35 bg-card/75 rounded-sm p-6 md:p-8 space-y-6">
+          <div className="flex flex-col sm:flex-row sm:items-center justify-between gap-2 border-b border-border/50 pb-4">
+            <span className="text-[11px] font-mono tracking-[0.22em] uppercase text-primary">
+              Verified Client Metrics & Operational Outcomes
+            </span>
+            <span className="text-[11px] font-mono text-foreground/60">
+              Real production numbers · Zero inflated claims
+            </span>
+          </div>
+          <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-6">
+            {OUTCOME_STATS.map((stat) => (
+              <div
+                key={stat.metric}
+                className="space-y-1.5 border-l border-primary/35 pl-4"
+              >
+                <p className="text-xl md:text-2xl font-sans font-normal text-foreground tracking-tight">
+                  {stat.metric}
+                </p>
+                <p className="text-[11px] font-mono uppercase tracking-wider text-primary">
+                  {stat.context}
+                </p>
+                <p className="text-xs text-foreground/75 leading-relaxed">
+                  {stat.detail}
+                </p>
+              </div>
+            ))}
+          </div>
+        </Reveal>
       </div>
     </section>
   );

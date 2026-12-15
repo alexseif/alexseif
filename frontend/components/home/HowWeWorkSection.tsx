@@ -107,9 +107,10 @@ export function HowWeWorkSection() {
                     Contract via Sandcastle Holdings LLC
                   </h4>
                   <p className="text-sm text-foreground/75 leading-relaxed">
-                    For consulting firms, NGOs, and independent practices
-                    needing private AI deployments, WordPress/Symfony builds, or
-                    SLA-backed technical partnership.
+                    For consulting firms, NGOs, educational institutions,
+                    European agencies, and independent practices needing private
+                    AI setups, Drupal / Moodle / WordPress / Symfony builds, or
+                    reliable monthly technical partnership.
                   </p>
                 </div>
 
@@ -117,21 +118,22 @@ export function HowWeWorkSection() {
                   <li className="flex items-start gap-2.5">
                     <CheckCircle2 className="h-4 w-4 text-primary shrink-0 mt-0.5" />
                     <span>
-                      Private AI Knowledge & EOI/Proposal RAG setups on EU
-                      infrastructure
+                      Private AI trained on your own archives for rapid EOI
+                      drafting and fast staff onboarding on EU servers
                     </span>
                   </li>
                   <li className="flex items-start gap-2.5">
                     <CheckCircle2 className="h-4 w-4 text-primary shrink-0 mt-0.5" />
                     <span>
-                      Custom WordPress FSE, Symfony, and Drupal platform builds
+                      Drupal, Moodle (LMS / e-learning), WordPress, and Symfony
+                      / PHP 8 builds on Linux, Nginx, and Cloudflare
                     </span>
                   </li>
                   <li className="flex items-start gap-2.5">
                     <CheckCircle2 className="h-4 w-4 text-primary shrink-0 mt-0.5" />
                     <span>
-                      Monthly technical retainers, hosting custody, and vendor
-                      oversight
+                      Monthly technical retainers, booking & Stripe/Brevo
+                      workflows, backups, and vendor oversight
                     </span>
                   </li>
                 </ul>
@@ -184,8 +186,8 @@ export function HowWeWorkSection() {
                   <li className="flex items-start gap-2.5">
                     <CheckCircle2 className="h-4 w-4 text-primary shrink-0 mt-0.5" />
                     <span>
-                      Architecture ownership across PHP 8, Symfony, TypeScript,
-                      Python, and SQL
+                      Architecture ownership across PHP 8, Symfony, Drupal,
+                      Moodle LMS, WordPress, TypeScript, Python, and SQL
                     </span>
                   </li>
                   <li className="flex items-start gap-2.5">
@@ -208,6 +210,8 @@ export function HowWeWorkSection() {
               <div className="flex flex-wrap items-center gap-3 pt-4 border-t border-border/40">
                 <a
                   href="mailto:alex.seif@gmail.com?subject=Software%20Architect%20Role%20Inquiry"
+                  target="_blank"
+                  rel="noopener noreferrer"
                   className="inline-flex items-center gap-2 border border-primary/45 bg-primary/10 text-primary hover:bg-primary/20 transition-colors font-mono text-xs uppercase tracking-[0.14em] px-5 py-3 rounded-sm"
                 >
                   <span>Discuss a Role</span>

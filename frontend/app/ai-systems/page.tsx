@@ -15,16 +15,17 @@ import {
 } from "lucide-react";
 import { SiteHeader } from "@/components/SiteHeader";
 import { Footer } from "@/components/Footer";
+import { BrevoButton } from "@/components/home/BrevoButton";
 import type { Metadata } from "next";
 
 export const metadata: Metadata = {
-  title: "Private AI Knowledge & EOI/Proposal Systems (RAG) | Sandcastle Holdings",
+  title: "Train an AI as One of Your Own Staff | Private AI Knowledge Systems",
   description:
-    "Model-agnostic, GDPR-aligned Private AI Knowledge and EOI/Proposal RAG systems by Sandcastle Holdings. Multilingual EN/AR/FR retrieval, strict source citations, and zero public model leakage.",
+    "Train an AI as one of your own staff. Save senior staff days searching old folders, draft donor EOIs and proposals in minutes, and onboard new staff and interns in hours with exact citations and zero public data training.",
   openGraph: {
-    title: "Private AI Knowledge & EOI/Proposal Systems (RAG) | Alex Seif",
+    title: "Train an AI as One of Your Own Staff | Private AI Systems | Alex Seif",
     description:
-      "Private AI retrieval and EOI/proposal intelligence built for consulting firms and NGOs: multilingual EN/AR/FR, inline citations, [GAP] refusal against hallucinations, and EU deployment.",
+      "Private AI knowledge and proposal systems built for consulting firms and NGOs: days-to-minutes archive research, hours-to-onboard new staff, multilingual EN/AR/FR, inline citations, and EU hosting.",
     url: "https://alexseif.com/ai-systems",
   },
 };
@@ -75,31 +76,50 @@ export default function AISystemsPage() {
   const capabilities = [
     {
       icon: Database,
-      badge: "Core System",
-      title: "Private EOI & Proposal Intelligence (RAG)",
-      desc: "Query your organization's historical CVs, past winning proposals, project sheets, and donor guidelines in one private workspace. Built to offload repetitive bid assembly so business development teams meet tight donor deadlines reliably.",
-      tags: ["EOI & Proposals", "CV & Past-Win Retrieval", "Private Workspaces"],
+      badge: "Core Outcome",
+      title: "Draft Donor EOIs & Proposals in Minutes",
+      desc: "Stop losing senior staff for days digging through old project folders, CVs, and donor reports. Ask in plain language and assemble cited EOI and proposal drafts in minutes from your organization's real work.",
+      tags: ["Days to Minutes", "EOI & Proposals", "CV & Past-Win Lookup"],
     },
     {
       icon: ShieldCheck,
-      badge: "Anti-Hallucination",
-      title: "Strict Source Citations & [GAP] Refusals",
-      desc: "Every generated paragraph cites its exact source document. When your internal archive does not contain an answer or credential, the system explicitly outputs a [GAP] notice instead of fabricating facts.",
-      tags: ["Inline Citations", "[GAP] Refusal Protocol", "Audit Trail"],
+      badge: "Team Coaching",
+      title: "Onboard & Coach New Staff and Interns in Hours",
+      desc: "Turn institutional memory into a private colleague. New hires and interns can ask questions about past projects, internal processes, and donor guidelines, getting accurate, cited answers in hours instead of shadowing seniors for weeks.",
+      tags: ["Hours to Onboard", "Staff Coaching", "Inline Citations", "[GAP] Refusal"],
     },
     {
       icon: Languages,
       badge: "Multilingual",
-      title: "English, Arabic & French Document Synthesis",
-      desc: "Ingests mixed-language PDFs, Word documents, and institutional guidelines across EN, AR, and FR, allowing teams to query archives in one language and draft aligned outputs cleanly.",
+      title: "English, Arabic & French Archive Synthesis",
+      desc: "Works across mixed-language PDFs, Word documents, and project reports in EN, AR, and FR. Query your archive in one language and draft aligned outputs with exact source references.",
       tags: ["English", "Arabic (RTL)", "French", "Cross-Lingual Search"],
     },
     {
       icon: Cpu,
-      badge: "Sovereign Infrastructure",
-      title: "Model-Agnostic & GDPR-Aligned EU Hosting",
-      desc: "Deployed on dedicated EU VPS infrastructure over HTTPS with workspace-level access controls. Swap underlying LLM providers (Claude, Gemini, Mistral EU, or self-hosted Ollama) without rebuilding your knowledge base.",
-      tags: ["EU VPS HTTPS", "Claude / Gemini / Mistral / Ollama", "Workspace Isolation"],
+      badge: "Total Privacy",
+      title: "Zero Public Data Training & Private EU Hosting",
+      desc: "Deployed on dedicated EU servers over HTTPS with strict workspace isolation. Your CVs, donor budgets, and bids never train public AI models, and you can switch underlying AI models anytime without lock-in.",
+      tags: ["Private EU Hosting", "Zero Public Training", "Model-Agnostic", "Workspace Isolation"],
+    },
+  ];
+
+  const operationalBenchmarks = [
+    {
+      value: "Days -> Minutes",
+      label: "Archive research & donor EOI drafting",
+    },
+    {
+      value: "Hours",
+      label: "To onboard & coach new staff and interns",
+    },
+    {
+      value: "100% Cited",
+      label: "Exact source files + [GAP] refusal protocol",
+    },
+    {
+      value: "Zero Leakage",
+      label: "Private EU hosting, never trains public AI",
     },
   ];
 
@@ -167,21 +187,32 @@ export default function AISystemsPage() {
               </span>
             </div>
             <h1 className="text-3xl md:text-5xl font-sans font-light tracking-tight text-foreground leading-tight">
-              Private AI Knowledge & EOI/Proposal Systems
+              Train an AI as one of your own staff.
             </h1>
             <p className="text-foreground/80 text-base md:text-lg leading-relaxed max-w-3xl">
-              White-label, model-agnostic Retrieval-Augmented Generation (RAG)
-              built for consulting firms and international NGOs. Assemble
-              grounded Expressions of Interest and technical proposals across
-              English, Arabic, and French with verifiable source citations and
-              GDPR-aligned EU hosting.
+              Save senior staff days of digging through old project folders and
+              reports. Draft donor EOIs and proposals in minutes instead of
+              days, and onboard and coach new staff and interns in hours using a
+              private AI already trained on your organization&apos;s real work,
+              with exact source citations and zero public data training.
             </p>
             <div className="flex flex-wrap gap-4 pt-2">
+              <BrevoButton
+                className="inline-flex items-center gap-2 bg-primary text-primary-foreground hover:bg-primary/90 transition-colors font-mono text-xs uppercase tracking-[0.16em] px-6 py-3.5 rounded-sm cursor-pointer"
+                ariaLabel="Start a Conversation about Private AI"
+                title="Start a Conversation"
+                fallbackHref="mailto:alex.seif@gmail.com?subject=Private%20AI%20%26%20EOI%20RAG%20Demo%20Request"
+              >
+                <MessageSquare className="h-4 w-4" />
+                <span>Start a Conversation</span>
+              </BrevoButton>
               <a
                 href="mailto:alex.seif@gmail.com?subject=Private%20AI%20%26%20EOI%20RAG%20Demo%20Request"
-                className="inline-flex items-center gap-2 bg-primary text-primary-foreground hover:bg-primary/90 transition-colors font-mono text-xs uppercase tracking-[0.16em] px-6 py-3.5 rounded-sm"
+                target="_blank"
+                rel="noopener noreferrer"
+                className="inline-flex items-center gap-2 border border-border/80 bg-card/70 text-foreground hover:border-primary/50 hover:text-primary transition-colors font-mono text-xs uppercase tracking-[0.16em] px-6 py-3.5 rounded-sm"
               >
-                <Mail className="h-4 w-4" />
+                <Mail className="h-4 w-4 text-primary" />
                 <span>Request a Private Demo</span>
               </a>
               <a
@@ -194,6 +225,22 @@ export default function AISystemsPage() {
                 <span>WhatsApp Direct</span>
               </a>
             </div>
+          </section>
+
+          <section className="grid grid-cols-2 lg:grid-cols-4 gap-6 p-6 md:p-8 border border-primary/35 bg-card/75 rounded-sm">
+            {operationalBenchmarks.map((item) => (
+              <div
+                key={item.value}
+                className="space-y-1 border-l border-primary/35 pl-4"
+              >
+                <p className="text-xl md:text-2xl font-sans font-normal text-foreground">
+                  {item.value}
+                </p>
+                <p className="text-xs text-foreground/75 leading-relaxed">
+                  {item.label}
+                </p>
+              </div>
+            ))}
           </section>
 
           <section className="space-y-10">
@@ -353,6 +400,8 @@ export default function AISystemsPage() {
             <div className="flex flex-wrap items-center justify-center gap-4 pt-2">
               <a
                 href="mailto:alex.seif@gmail.com?subject=Private%20AI%20%26%20EOI%20RAG%20Consultation"
+                target="_blank"
+                rel="noopener noreferrer"
                 className="inline-flex items-center gap-2 bg-primary text-primary-foreground hover:bg-primary/90 transition-colors font-mono text-xs tracking-widest uppercase px-7 py-4 rounded-sm group"
               >
                 <Mail className="h-4 w-4" />

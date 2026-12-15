@@ -213,7 +213,12 @@ export default function ResumePage() {
             <div className="flex flex-wrap items-center gap-x-3 gap-y-1 text-xs md:text-sm text-gray-600 font-medium">
               {header.email && (
                 <>
-                  <a href={`mailto:${header.email}`} className="hover:text-black transition-colors">
+                  <a
+                    href={`mailto:${header.email}`}
+                    target="_blank"
+                    rel="noopener noreferrer"
+                    className="hover:text-black transition-colors"
+                  >
                     {header.email}
                   </a>
                   <span>•</span>

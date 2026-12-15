@@ -34,11 +34,15 @@ NODE_OPTIONS="--max-old-space-size=1024" npm run build
 
 # Sync standalone artifacts and static assets
 echo "📦 Syncing Standalone Distribution and Assets..."
+rm -rf .standalone
 mkdir -p .standalone
 if [ -d ".next/standalone/frontend" ]; then
-  cp -r .next/standalone/frontend/* .standalone/
+  cp -a .next/standalone/frontend/. .standalone/
+  if [ -d ".next/standalone/node_modules" ]; then
+    cp -an .next/standalone/node_modules .standalone/ 2>/dev/null || true
+  fi
 elif [ -d ".next/standalone" ]; then
-  cp -r .next/standalone/* .standalone/
+  cp -a .next/standalone/. .standalone/
 fi
 mkdir -p .standalone/.next
 cp -r .next/static .standalone/.next/

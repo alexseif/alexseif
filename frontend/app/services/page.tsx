@@ -23,7 +23,7 @@ import type { Metadata } from "next";
 export const metadata: Metadata = {
   title: "Services & Engagement Models | Alex Seif & Sandcastle Holdings",
   description:
-    "Private AI Knowledge and EOI/Proposal RAG systems, PHP/Symfony and WordPress FSE architecture, and technical partnership retainers through Sandcastle Holdings LLC or direct hire.",
+    "Train an AI as one of your own staff, build Drupal, Moodle LMS, WordPress, and Symfony / PHP 8 platforms, or engage a hands-on technical partner for NGOs and practitioners.",
   openGraph: {
     title: "Services & Engagement Models | Alex Seif & Sandcastle Holdings",
     description:
@@ -61,7 +61,7 @@ export default function ServicesPage() {
         name: "Private AI, Software Architecture & Technical Partnership",
         provider: { "@id": "https://alexseif.com/#sandcastle-holdings" },
         description:
-          "Private AI Knowledge and EOI/Proposal RAG systems, PHP/Symfony and WordPress FSE engineering, Linux/Nginx/Redis/Cloudflare optimization, and managed technical retainers.",
+          "Private AI Knowledge and EOI/Proposal systems, Drupal, Moodle (LMS / e-learning), WordPress, and Symfony / PHP 8 engineering, Linux/Nginx/Cloudflare infrastructure, and managed technical retainers for NGOs and practitioners.",
         areaServed: ["Netherlands", "Europe", "United Kingdom", "Middle East", "Worldwide"],
       },
     ],
@@ -70,26 +70,26 @@ export default function ServicesPage() {
   const sandcastleOfferings = [
     {
       icon: Database,
-      title: "Private AI Knowledge & EOI/Proposal Systems (RAG)",
-      desc: "Multilingual (EN/AR/FR) proposal and knowledge retrieval with strict inline citations, [GAP] refusals, model-agnostic routing, and GDPR-aligned EU VPS hosting.",
+      title: "Train an AI as One of Your Own Staff",
+      desc: "Save senior staff days searching old folders, draft multilingual (EN/AR/FR) EOIs and proposals in minutes, and onboard new staff and interns in hours with exact source citations and zero public data training.",
       href: "/ai-systems",
     },
     {
       icon: Code2,
-      title: "PHP / Symfony & WordPress FSE Engineering",
-      desc: "Clean custom backends, block-native WordPress Full Site Editing platforms, Drupal Enterprise portals, and zero-downtime migrations off legacy builders or Wix.",
+      title: "Drupal, Moodle LMS, WordPress & Symfony / PHP 8",
+      desc: "Full multi-CMS, e-learning (Moodle LMS), and custom PHP 8 / Symfony engineering for NGOs, universities, institutions, and European digital agencies.",
       href: "/case-studies",
     },
     {
       icon: Server,
-      title: "Linux, Nginx, Redis & Cloudflare Infrastructure",
-      desc: "FastCGI caching, Redis object caching, Cloudflare edge hardening, database indexing, off-site encrypted backups, and sub-second TTFB tuning.",
+      title: "Linux, Nginx & Cloudflare Infrastructure",
+      desc: "Hardened servers, edge security, database indexing, off-site encrypted backups, and verified speed gains (98/100 mobile on nancyzein.com, +11% mobile on nsce-inter.com).",
       href: "/case-studies",
     },
     {
       icon: Landmark,
-      title: "Technical Partner for NGOs & Practitioners",
-      desc: "Dedicated retainers covering Stripe and Brevo integrations, donor transparency portals, security patching, and independent review of external vendors.",
+      title: "Technical Partner for Practitioners & NGOs",
+      desc: "Online booking that just works, smooth Stripe payments, automated client CRM & newsletters (Brevo), faster pages that lift bookings, reliable multilingual publishing (EN/AR/FR), and zero tech headaches.",
       href: "/ngo-technical-partner",
     },
     {
@@ -201,6 +201,8 @@ export default function ServicesPage() {
             <div className="flex flex-wrap items-center gap-4 pt-4 border-t border-border/40">
               <a
                 href="mailto:alex.seif@gmail.com?subject=Sandcastle%20Holdings%20B2B%20Consultation"
+                target="_blank"
+                rel="noopener noreferrer"
                 className="inline-flex items-center gap-2 bg-primary text-primary-foreground hover:bg-primary/90 transition-colors font-mono text-xs tracking-widest uppercase px-6 py-3.5 rounded-sm"
               >
                 <Mail className="h-4 w-4" />
@@ -250,7 +252,10 @@ export default function ServicesPage() {
                   </li>
                   <li className="flex items-center gap-2.5">
                     <CheckCircle2 className="h-4 w-4 text-primary shrink-0" />
-                    <span>Lead Backend Engineer (PHP 8 / Symfony / Python)</span>
+                    <span>
+                      Lead Backend & CMS/LMS Architect (Symfony / Drupal /
+                      Moodle / WordPress / Python)
+                    </span>
                   </li>
                   <li className="flex items-center gap-2.5">
                     <CheckCircle2 className="h-4 w-4 text-primary shrink-0" />
@@ -297,6 +302,8 @@ export default function ServicesPage() {
             <div className="flex flex-wrap items-center gap-4 pt-4 border-t border-border/40">
               <a
                 href="mailto:alex.seif@gmail.com?subject=Software%20Architect%20Role%20Inquiry"
+                target="_blank"
+                rel="noopener noreferrer"
                 className="inline-flex items-center gap-2 bg-primary text-primary-foreground hover:bg-primary/90 transition-colors font-mono text-xs tracking-widest uppercase px-6 py-3.5 rounded-sm"
               >
                 <Mail className="h-4 w-4" />

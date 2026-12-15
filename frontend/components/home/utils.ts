@@ -17,7 +17,10 @@ export const openBrevo = (
       contactEl.scrollIntoView({ behavior: "smooth" });
       return false;
     }
-    window.location.href = fallbackHref;
+    const opened = window.open(fallbackHref, "_blank", "noopener,noreferrer");
+    if (!opened) {
+      window.location.href = fallbackHref;
+    }
   }
   return false;
 };

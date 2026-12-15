@@ -1,6 +1,6 @@
 # Eskandar (Alex) Seif
 **Senior FullStack Engineer | Software Architect**  
-*Specialization: High-Concurrency Web Platforms | Modern PHP (Symfony / Drupal / WordPress) | React / Python FastAPI | Database Architecture*
+*Specialization: High-Concurrency Web Platforms | Modern PHP (Symfony / Drupal / Moodle LMS / WordPress) | React / Python FastAPI | Database Architecture*
 
 * **Location:** Cairo, Egypt (Available for Immediate Remote / B2B Contract | Open to Relocation)
 * **Email:** alex.seif@gmail.com
@@ -13,7 +13,7 @@
 
 ## Professional Summary
 
-Senior FullStack Engineer and Software Architect with over 20 years of hands-on experience building the web in fintech, hospitality, and eCommerce. Pragmatic delivery across modern PHP (Symfony, Drupal Enterprise, WordPress FSE/ACF, Moodle), TypeScript and React, Python (FastAPI), and relational database architecture (MySQL, PostgreSQL/PostGIS).
+Senior FullStack Engineer and Software Architect with over 20 years of hands-on experience building the web in fintech, hospitality, education, NGOs, and eCommerce. Pragmatic delivery across modern PHP (Symfony, Drupal, Moodle LMS / e-learning, WordPress), TypeScript and React, Python (FastAPI), and relational database architecture (MySQL, PostgreSQL/PostGIS) on Linux, Nginx, and Cloudflare.
 
 Proven track record taking web platforms from initial design through zero-downtime production delivery, including high-concurrency transactional routing engines, payment gateways, nationwide public sector platforms, and decoupled web applications. Focuses on clean software architecture, 3NF schema normalization, deterministic CI/CD automation, and GDPR/PCI-DSS compliance.
 
@@ -22,11 +22,11 @@ Proven track record taking web platforms from initial design through zero-downti
 ## Technical Stack & Architecture Competencies
 
 * **Architecture & System Design:** Distributed Systems, Decoupled Architecture, High-Concurrency Routing, Transactional State Machines, Domain-Driven Design (DDD), REST & OpenAPI Contract Synchronization.
-* **PHP Ecosystem:** Symfony Framework, Drupal Enterprise (Core, 8/9/10), WordPress (Full Site Editing, ACF Pro, Gutenberg Block API, Multisite), Moodle LMS, Custom MVC Frameworks, PHP 8.x OOP.
+* **PHP, CMS & LMS Ecosystem:** Symfony Framework, Drupal Enterprise (Core, 8/9/10), Moodle (LMS / e-learning), WordPress (Full Site Editing, ACF Pro, Gutenberg Block API, Multisite), Custom MVC Frameworks, PHP 8.x OOP.
 * **Full-Stack & Frontend:** TypeScript, React (React 19, Hooks), JavaScript (ES6+), Node.js, TailwindCSS, Vite, HTML5, CSS3 / SCSS.
 * **Python & Geospatial:** Python 3.12, FastAPI, PostgreSQL 15+, PostGIS 3.3+ (Spatial Indexing, SRID 4326, GeoJSON, Viewport Vector Streaming).
 * **Database & Data Layer Optimization:** MySQL / MariaDB (Master-Slave Replication, Query Optimization, 3NF Normalization, Star Schema Views, Indexed Views), Redis (Object Caching).
-* **DevOps, Cloud & Infrastructure:** Docker / Docker Compose, Linux Administration (Debian, CentOS, Oracle Linux), Nginx (Reverse Proxy, Caching), AWS (EC2, ELB, S3, CloudFront), CI/CD (GitHub Actions), Air-Gapped Intranet Deployment, Bash Automation.
+* **DevOps, Cloud & Infrastructure:** Docker / Docker Compose, Linux Administration (Debian, CentOS, Oracle Linux), Nginx (Reverse Proxy, FastCGI Caching), Cloudflare (Edge Security, Turnstile), AWS (EC2, ELB, S3, CloudFront), CI/CD (GitHub Actions), Air-Gapped Intranet Deployment, Bash Automation.
 * **Security & Regulatory Compliance:** GDPR Compliance, PCI DSS Architecture, SAML 2.0 / Keycloak SSO Federation, SAMA Standards, Role-Based Access Control (RBAC).
 
 ---
@@ -36,13 +36,13 @@ Proven track record taking web platforms from initial design through zero-downti
 ### Founder & Principal Software Architect
 **Sandcastle Holdings LLC | Institutional, NGO & Practitioner Platforms** | *January 2025 - Present*
 
-* **Private AI Knowledge & EOI/Proposal Systems (RAG):** Architected white-label, model-agnostic Private AI retrieval workflows tailored for consulting firms and NGOs, supporting multilingual English, Arabic, and French archives with inline source citations, strict `[GAP]` anti-hallucination refusals, workspace isolation, and GDPR-aligned EU VPS HTTPS deployment.
-* **Nancy Zein Platform Migration (nancyzein.com | 2026):** Migrated a London wellness practice from Wix to a self-hosted WordPress FSE platform on Nginx, PHP 8.2-FPM, MySQL 8.0, and Cloudflare with upfront Stripe booking, Google Calendar OAuth, Brevo SMTP, Nginx FastCGI caching, and 98/97 PageSpeed scores.
+* **Private AI Knowledge & EOI/Proposal Systems (RAG):** Architected white-label, model-agnostic Private AI retrieval workflows ("Train an AI as one of your own staff") tailored for consulting firms and NGOs, cutting internal archive research from days to minutes, onboarding new staff and interns in hours, and drafting multilingual English, Arabic, and French EOIs/proposals with inline source citations, strict `[GAP]` anti-hallucination refusals, workspace isolation, and GDPR-aligned EU VPS HTTPS deployment.
+* **Nancy Zein Platform Migration (nancyzein.com | 2026):** Migrated a London wellness practice from Wix to a self-hosted WordPress platform on Nginx, PHP 8.2-FPM, MySQL 8.0, and Cloudflare with upfront Stripe booking, Google Calendar OAuth, Brevo SMTP, Nginx FastCGI caching, achieving 98/100 Mobile PageSpeed and 130ms TTFB.
 * **Olivia Tawadros Coaching (oliviatawadroscoaching.com):** Engineered a custom block-based WordPress FSE theme with Brevo integration, Cloudflare and Simple Cloudflare Turnstile bot protection, and ongoing managed technical partnership.
 * **Greek Community of Cairo Modernization (ekkairo.org | 2026):** Modernized an enterprise community portal into a block-native WordPress FSE architecture on PHP 8.2. Developed an automated AST serialization parser to transform 4,870 legacy post builder entries into core Gutenberg blocks with zero data loss. Purged database autoload bloat and integrated Redis object caching, reducing TTFB below 200ms with zero cutover downtime.
 * **Greek Community of Alexandria Modernization (ekalexandria.org | 2026):** Modernized a 15-year WordPress portal into a lightweight Full Site Editing block theme on PHP 8.2 with full GDPR compliance. Engineered an AST shortcode migration pipeline, automated 15 years of legacy newsletter date parsing, and configured Nginx reverse proxy media streaming.
 * **barincairo.com (2026):** Architected a decoupled Web GIS platform utilizing React 19, Python 3.12 FastAPI, and PostgreSQL/PostGIS. Implemented PostGIS GiST spatial indexing (SRID 4326) and sub-second GeoJSON bounding-box queries for dense vector map streaming. Engineered a multi-stage ingestion pipeline with spatial proximity deduplication (ST_DWithin < 15m), achieving 0% entity duplication across scraper harvest runs.
-* **North South Consultants Exchange - NSCE (nsce-inter.com | 2025):** Modernized an institutional donor transparency platform for UN, GIZ, and EU development programs. Unified multilingual database records into a normalized WordPress ACF schema, built dual-tier spatial governorate filtering for Egypt, and optimized MySQL queries to increase organic search visibility to over 20,000 monthly impressions.
+* **North South Consultants Exchange - NSCE (nsce-inter.com | 2025):** Modernized an institutional donor transparency platform for UN, GIZ, and EU development programs. Unified multilingual database records into a normalized WordPress ACF schema, built dual-tier spatial governorate filtering for Egypt, achieved a +11% mobile speed gain, and optimized MySQL queries to increase organic search visibility to over 20,000 monthly impressions.
 * **Open-Source Engineering (github.com/sandcastle-holdings):** Authored and published `oh-my-agy` (Antigravity Tab-Only OSC 0 title plugin), `sandcastles-performance-pack` (GPLv2 6-layer WordPress performance & hardening stack enforcer), `sandcastles-schema-faq` (WAI-ARIA Gutenberg FAQ block with server-side FAQPage JSON-LD), and `sandcastles-skills`.
 
 ### Integration Architect & Technical Lead

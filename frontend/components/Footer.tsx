@@ -72,6 +72,8 @@ export function Footer() {
                 <li>
                   <a
                     href="mailto:alex.seif@gmail.com"
+                    target="_blank"
+                    rel="noopener noreferrer"
                     className="hover:text-primary transition-colors"
                   >
                     alex.seif@gmail.com

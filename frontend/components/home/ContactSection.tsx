@@ -5,19 +5,19 @@ import { Reveal } from "@/components/motion/MotionPrimitives";
 
 const INQUIRY_TOPICS = [
   {
-    label: "Private AI / EOI RAG Demo",
+    label: "Train a Private AI Staff Member",
     subject: "Private%20AI%20Knowledge%20%26%20EOI%20RAG%20Inquiry",
-    note: "Consulting firms & NGOs looking for multilingual EN/AR/FR proposal systems",
+    note: "Consulting firms & NGOs cutting archive research from days to minutes and onboarding staff in hours",
   },
   {
-    label: "Architecture & Platform Build",
+    label: "Enterprise & Agency Architecture",
     subject: "Software%20Architecture%20%26%20Platform%20Inquiry",
-    note: "PHP/Symfony, WordPress FSE, legacy modernization, or performance recovery",
+    note: "Drupal, Moodle (LMS / e-learning), WordPress, and Symfony / PHP 8 on Linux, Nginx, and Cloudflare",
   },
   {
-    label: "Ongoing Technical Partner",
+    label: "Practitioner & NGO Technical Partner",
     subject: "Technical%20Partnership%20%26%20Retainer%20Inquiry",
-    note: "NGOs and practitioners seeking retainers, Stripe/Brevo, and steady custody",
+    note: "Online booking, smooth Stripe payments, Brevo CRM & newsletters, multilingual publishing, zero tech headaches",
   },
 ];
 
@@ -49,6 +49,8 @@ export function ContactSection() {
             <div className="flex flex-wrap items-center gap-4 pt-2">
               <a
                 href="mailto:alex.seif@gmail.com?subject=Project%20or%20Architecture%20Inquiry"
+                target="_blank"
+                rel="noopener noreferrer"
                 className="inline-flex items-center gap-2.5 bg-primary text-primary-foreground hover:bg-primary/90 transition-colors font-mono text-xs uppercase tracking-[0.16em] px-6 py-3.5 rounded-sm"
               >
                 <Mail className="h-4 w-4" />
@@ -93,6 +95,8 @@ export function ContactSection() {
                 <a
                   key={topic.label}
                   href={`mailto:alex.seif@gmail.com?subject=${topic.subject}`}
+                  target="_blank"
+                  rel="noopener noreferrer"
                   className="group block p-4 border border-border/60 bg-background/70 hover:border-primary/50 rounded-sm transition-colors space-y-1"
                 >
                   <div className="flex items-center justify-between gap-2">
