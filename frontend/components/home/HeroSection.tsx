@@ -97,10 +97,10 @@ export const HeroSection = () => {
               </button>
 
               <Link
-                href="/ai-systems"
+                href="/private-ai"
                 className="inline-flex items-center justify-center gap-2 bg-card/80 text-foreground hover:text-primary hover:border-primary/50 border border-border/80 transition-colors font-mono text-xs tracking-[0.16em] uppercase px-6 py-3.5 rounded-sm group"
               >
-                <span>Private AI & RAG Systems</span>
+                <span>Private AI Solutions</span>
                 <ArrowUpRight className="h-3.5 w-3.5 text-primary" />
               </Link>
 

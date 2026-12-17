@@ -73,9 +73,9 @@ export default function ServicesPage() {
   const sandcastleOfferings = [
     {
       icon: Database,
-      title: "Train an AI as One of Your Own Staff",
-      desc: "Save senior staff days searching old folders, draft multilingual (EN/AR/FR) EOIs and proposals in minutes, and onboard new staff and interns in hours with exact source citations and zero public data training.",
-      href: "/ai-systems",
+      title: "Private AI: Train an AI as One of Your Own Staff",
+      desc: "Save senior staff days searching multilingual archives with zero folder rewriting, draft verified EOIs and proposals in minutes, and onboard new staff and interns in hours using citation-locked RAG, MCP, and GDPR-aligned EU privacy.",
+      href: "/private-ai",
     },
     {
       icon: Code2,

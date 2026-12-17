@@ -8,7 +8,7 @@ import { openBrevo } from "@/components/home/utils";
 
 const NAV_LINKS = [
   { href: "/#services", label: "Services" },
-  { href: "/ai-systems", label: "Private AI" },
+  { href: "/private-ai", label: "Private AI" },
   { href: "/case-studies", label: "Work" },
   { href: "/#open-source", label: "Open Source" },
   { href: "/resume", label: "CV" },

@@ -104,10 +104,10 @@ export const SpecializedOfferingsSection = () => {
 
               <div>
                 <Link
-                  href="/ai-systems"
+                  href="/private-ai"
                   className="inline-flex items-center gap-2 bg-primary/10 text-primary border border-primary/40 hover:bg-primary/20 transition-all font-mono text-xs tracking-widest uppercase px-6 py-3.5 rounded-sm shadow-sm group"
                 >
-                  Explore AI Systems
+                  Explore Private AI
                   <ArrowRight className="h-4 w-4 group-hover:translate-x-1 transition-transform" />
                 </Link>
               </div>

@@ -21,6 +21,11 @@ const nextConfig = {
         destination: '/php-emergency-patch',
         permanent: false,
       },
+      {
+        source: '/ai-systems',
+        destination: '/private-ai',
+        permanent: true,
+      },
     ];
   },
 };

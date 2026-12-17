@@ -37,8 +37,8 @@ export function Footer() {
               </p>
               <ul className="space-y-2.5 text-foreground/75">
                 <li>
-                  <Link href="/ai-systems" className="hover:text-primary transition-colors">
-                    Private AI & RAG
+                  <Link href="/private-ai" className="hover:text-primary transition-colors">
+                    Private AI
                   </Link>
                 </li>
                 <li>

@@ -22,14 +22,14 @@ const PILLARS = [
     summary:
       "Give your consulting firm or NGO a private AI trained on your own past proposals, project folders, CVs, and reports. Keep every file confidential on EU servers with zero public data training.",
     highlights: [
-      "Save senior staff days of digging through old project folders and scattered reports",
-      "Draft donor EOIs and technical proposals in minutes instead of days across EN, AR, and FR",
+      "Save senior staff days of digging through old project folders with zero rewriting",
+      "Draft verified EOIs and proposals in minutes across your multilingual archives",
       "Onboard and coach new staff and interns in hours using a private model trained on your real work",
-      "Exact inline source citations and strict [GAP] flags so nothing is ever invented",
+      "Citation-locked RAG & MCP with 4/4 empirical recall and explicit [GAP] refusals",
     ],
-    tags: ["Private AI", "EN / AR / FR", "Source Citations", "Zero Data Leakage"],
-    ctaLabel: "See How Private AI Works",
-    ctaHref: "/ai-systems",
+    tags: ["Private AI", "Multilingual", "Citation-Locked RAG & MCP", "GDPR-Aligned EU"],
+    ctaLabel: "Explore Private AI",
+    ctaHref: "/private-ai",
     featured: true,
   },
   {

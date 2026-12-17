@@ -4,14 +4,14 @@
 
 ## Core Services
 
-- **Private AI Knowledge & EOI/Proposal Systems (RAG)**: "Train an AI as one of your own staff" to save senior staff days searching archives, draft donor EOIs and proposals in minutes, and onboard new staff and interns in hours with inline source citations, `[GAP]` refusal protocol, multilingual EN/AR/FR support, and strict EU data privacy (zero public model training).
+- **Private AI Knowledge & EOI/Proposal Systems (RAG & MCP)**: "Train an AI as one of your own staff" to save senior staff days searching archives, draft verified EOIs and proposals in minutes, and onboard new staff and interns in hours across multilingual archives with zero folder rewriting, inline `[Source]` citations, `[GAP]` refusals, model-agnostic / backend-agnostic MCP wiring, and GDPR-aligned EU privacy (zero public model training).
 - **Enterprise & Agency Architecture**: Production engineering across Drupal, Moodle (LMS), WordPress (FSE), Symfony / PHP 8, PostgreSQL / MySQL, and Linux / Nginx / Redis / Cloudflare infrastructure, plus embedded senior overflow for European and international digital agencies.
 - **Technical Partner for NGOs & Practitioners**: Accountable long-term stewardship covering online booking, smooth Stripe payments, automated Brevo CRM and newsletters, reliable multilingual EN/AR/FR publishing, mobile speed optimization, and domain/server security custody.
 
 ## Key URLs
 
 - [Home](https://alexseif.com/): Overview of services, verified production work, open-source tools, and direct contact.
-- [Private AI Knowledge & Proposal Systems](https://alexseif.com/ai-systems): Private EU-hosted RAG deployments for consulting firms, NGOs, and bidding teams.
+- [Private AI Solutions](https://alexseif.com/private-ai): Citation-locked multilingual Private AI (RAG & MCP) deployments with 4/4 empirical recall, swappable private cores, and GDPR-aligned EU residency.
 - [Services & Engagement Models](https://alexseif.com/services): Corporate B2B and retainer engagements through Sandcastle Holdings LLC (CR #62661) and direct hire / fractional CTO leadership.
 - [Technical Partner for NGOs & Practitioners](https://alexseif.com/ngo-technical-partner): Ongoing booking, Stripe, Brevo, multilingual publishing, and web stewardship without agency bloat.
 - [Case Studies & Architectural Vault](https://alexseif.com/case-studies): Full archive of enterprise, institutional, and cultural engineering dossiers.
