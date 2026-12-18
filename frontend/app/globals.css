@@ -234,3 +234,28 @@ html.lenis.lenis-smooth {
   animation-play-state: paused;
 }
 
+/* Subtle festive fairy light breathing animation */
+@keyframes christmas-twinkle {
+  0%, 100% {
+    opacity: 0.45;
+    transform: scale(0.92);
+  }
+  50% {
+    opacity: 1;
+    transform: scale(1.06);
+  }
+}
+
+.christmas-bulb {
+  animation-name: christmas-twinkle;
+  animation-timing-function: ease-in-out;
+  animation-iteration-count: infinite;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .christmas-bulb {
+    animation: none;
+    opacity: 0.85;
+  }
+}
+
