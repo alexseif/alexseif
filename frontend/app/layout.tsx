@@ -4,6 +4,8 @@ import localFont from 'next/font/local'
 import Script from 'next/script'
 import { NavigationProgressBar } from '@/components/NavigationProgressBar'
 import { BlueprintBackdrop } from '@/components/BlueprintBackdrop'
+import { ChristmasProvider } from '@/components/christmas/ChristmasProvider'
+import { SnowfallBackdrop } from '@/components/christmas/SnowfallBackdrop'
 import { SmoothScrollProvider } from '@/components/SmoothScrollProvider'
 import { MotionProvider } from '@/components/motion/MotionPrimitives'
 import './globals.css'
@@ -105,23 +107,26 @@ j=d.createElement(s),dl=l!='dataLayer'?'&l='+l:'';j.async=true;j.src=
         {/* End Google Tag Manager */}
       </head>
       <body className={`${_amiri.variable} ${_inter.variable} font-sans antialiased`}>
-        <BlueprintBackdrop />
-        <NavigationProgressBar />
-        {/* Google Tag Manager (noscript) */}
-        <noscript>
-          <iframe
-            src="https://www.googletagmanager.com/ns.html?id=GTM-K5BKGDM"
-            height="0"
-            width="0"
-            style={{ display: "none", visibility: "hidden" }}
-          ></iframe>
-        </noscript>
-        {/* End Google Tag Manager (noscript) */}
-        <MotionProvider>
-          <SmoothScrollProvider>
-            <div className="relative z-10">{children}</div>
-          </SmoothScrollProvider>
-        </MotionProvider>
+        <ChristmasProvider>
+          <BlueprintBackdrop />
+          <SnowfallBackdrop />
+          <NavigationProgressBar />
+          {/* Google Tag Manager (noscript) */}
+          <noscript>
+            <iframe
+              src="https://www.googletagmanager.com/ns.html?id=GTM-K5BKGDM"
+              height="0"
+              width="0"
+              style={{ display: "none", visibility: "hidden" }}
+            ></iframe>
+          </noscript>
+          {/* End Google Tag Manager (noscript) */}
+          <MotionProvider>
+            <SmoothScrollProvider>
+              <div className="relative z-10">{children}</div>
+            </SmoothScrollProvider>
+          </MotionProvider>
+        </ChristmasProvider>
 
         {/* Schema.org JSON-LD */}
         <Script id="schema-org" type="application/ld+json" strategy="afterInteractive">

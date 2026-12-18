@@ -5,6 +5,8 @@ import Link from "next/link";
 import { usePathname } from "next/navigation";
 import { Menu, X, ArrowUpRight } from "lucide-react";
 import { openBrevo } from "@/components/home/utils";
+import { ChristmasToggle } from "@/components/christmas/ChristmasToggle";
+import { HeaderFairyLights } from "@/components/christmas/HeaderFairyLights";
 
 const NAV_LINKS = [
   { href: "/#services", label: "Services" },
@@ -68,6 +70,7 @@ export function SiteHeader() {
         </nav>
 
         <div className="hidden md:flex items-center gap-3">
+          <ChristmasToggle />
           <button
             type="button"
             onClick={(e) =>
@@ -83,16 +86,21 @@ export function SiteHeader() {
           </button>
         </div>
 
-        <button
-          type="button"
-          onClick={() => setMobileOpen((prev) => !prev)}
-          className="md:hidden inline-flex items-center justify-center h-9 w-9 border border-border/70 rounded-sm text-foreground hover:text-primary hover:border-primary/50 transition-colors"
-          aria-label={mobileOpen ? "Close menu" : "Open menu"}
-          aria-expanded={mobileOpen}
-        >
-          {mobileOpen ? <X className="h-4 w-4" /> : <Menu className="h-4 w-4" />}
-        </button>
+        <div className="md:hidden flex items-center gap-2">
+          <ChristmasToggle />
+          <button
+            type="button"
+            onClick={() => setMobileOpen((prev) => !prev)}
+            className="inline-flex items-center justify-center h-9 w-9 border border-border/70 rounded-sm text-foreground hover:text-primary hover:border-primary/50 transition-colors"
+            aria-label={mobileOpen ? "Close menu" : "Open menu"}
+            aria-expanded={mobileOpen}
+          >
+            {mobileOpen ? <X className="h-4 w-4" /> : <Menu className="h-4 w-4" />}
+          </button>
+        </div>
       </div>
+
+      <HeaderFairyLights />
 
       {mobileOpen && (
         <div className="md:hidden border-t border-border/60 bg-background/95 backdrop-blur-md px-6 py-5">

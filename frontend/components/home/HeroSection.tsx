@@ -3,8 +3,9 @@
 import React from "react";
 import Link from "next/link";
 import { motion } from "framer-motion";
-import { ArrowRight, ArrowUpRight, ShieldCheck } from "lucide-react";
+import { ArrowRight, ArrowUpRight, ShieldCheck, Snowflake } from "lucide-react";
 import { ARCHITECTURAL_EASE } from "@/components/motion/MotionPrimitives";
+import { useChristmas } from "@/components/christmas/ChristmasProvider";
 import { openBrevo } from "./utils";
 
 const PROOF_POINTS = [
@@ -27,6 +28,8 @@ const PROOF_POINTS = [
 ];
 
 export const HeroSection = () => {
+  const { isActive: christmasActive } = useChristmas();
+
   return (
     <section className="relative pt-16 pb-20 md:pt-24 md:pb-28 px-6 border-b border-border/50">
       <div className="max-w-6xl mx-auto">
@@ -49,6 +52,12 @@ export const HeroSection = () => {
               <span className="text-[11px] md:text-xs font-mono tracking-[0.22em] uppercase text-foreground/70">
                 Alex Seif · Software Architect · Founder, Sandcastle Holdings
               </span>
+              {christmasActive && (
+                <span className="inline-flex items-center gap-1.5 px-2.5 py-1 rounded-sm border border-primary/40 bg-primary/10 text-[10px] font-mono tracking-[0.16em] uppercase text-primary">
+                  <Snowflake className="h-3 w-3 shrink-0" aria-hidden="true" />
+                  <span>Season&apos;s Greetings</span>
+                </span>
+              )}
             </motion.div>
 
             <motion.h1
