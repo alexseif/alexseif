@@ -8,10 +8,12 @@ use EasyCorp\Bundle\EasyAdminBundle\Controller\AbstractCrudController;
 use EasyCorp\Bundle\EasyAdminBundle\Field\ArrayField;
 use EasyCorp\Bundle\EasyAdminBundle\Field\AssociationField;
 use EasyCorp\Bundle\EasyAdminBundle\Field\IdField;
+use EasyCorp\Bundle\EasyAdminBundle\Field\ImageField;
 use EasyCorp\Bundle\EasyAdminBundle\Field\IntegerField;
 use EasyCorp\Bundle\EasyAdminBundle\Field\SlugField;
 use EasyCorp\Bundle\EasyAdminBundle\Field\TextField;
 use EasyCorp\Bundle\EasyAdminBundle\Field\UrlField;
+use Symfony\Component\Validator\Constraints\File;
 
 class ClientCrudController extends AbstractCrudController
 {
@@ -32,6 +34,16 @@ class ClientCrudController extends AbstractCrudController
     public function configureFields(string $pageName): iterable
     {
         yield IdField::new('id')->hideOnForm();
+        yield ImageField::new('logo', 'Logo')
+            ->setBasePath('/uploads/logos')
+            ->setUploadDir('public/uploads/logos')
+            ->setUploadedFileNamePattern('[slug]-[timestamp].[extension]')
+            ->setFileConstraints(new File(
+                maxSize: '2M',
+                mimeTypes: ['image/svg+xml', 'image/png', 'image/webp', 'image/jpeg'],
+            ))
+            ->mimeTypes('.svg,.png,.webp,.jpg,.jpeg')
+            ->setRequired(false);
         yield TextField::new('name', 'Company / Experience');
         yield SlugField::new('slug')->setTargetFieldName('name');
         yield TextField::new('client_type', 'Organization Type')->hideOnIndex();

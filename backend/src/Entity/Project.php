@@ -42,6 +42,10 @@ class Project
     #[Groups(['project:read', 'client:read'])]
     private ?string $industry = null;
 
+    #[ORM\Column(length: 255, nullable: true)]
+    #[Groups(['project:read', 'client:read'])]
+    private ?string $logo = null;
+
     #[ORM\Column]
     #[Groups(['project:read', 'client:read'])]
     private ?int $year = null;
@@ -171,6 +175,18 @@ class Project
     public function setIndustry(?string $industry): static
     {
         $this->industry = $industry;
+
+        return $this;
+    }
+
+    public function getLogo(): ?string
+    {
+        return $this->logo;
+    }
+
+    public function setLogo(?string $logo): static
+    {
+        $this->logo = $logo;
 
         return $this;
     }

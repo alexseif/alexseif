@@ -41,6 +41,10 @@ class Client
 
     #[ORM\Column(length: 255, nullable: true)]
     #[Groups(['project:read', 'client:read'])]
+    private ?string $logo = null;
+
+    #[ORM\Column(length: 255, nullable: true)]
+    #[Groups(['project:read', 'client:read'])]
     private ?string $primary_role = null;
 
     #[ORM\Column(nullable: true)]
@@ -152,6 +156,18 @@ class Client
     public function setWebsite(?string $website): static
     {
         $this->website = $website;
+
+        return $this;
+    }
+
+    public function getLogo(): ?string
+    {
+        return $this->logo;
+    }
+
+    public function setLogo(?string $logo): static
+    {
+        $this->logo = $logo;
 
         return $this;
     }
