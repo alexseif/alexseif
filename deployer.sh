@@ -16,6 +16,12 @@ php bin/console doctrine:migrations:migrate --no-interaction
 php bin/console assets:install public --no-interaction
 php bin/console cache:clear
 
+# Ensure entity logo upload directory is readable by Nginx and writable by PHP-FPM
+mkdir -p public/uploads/logos
+chgrp -R www-data public/uploads/logos 2>/dev/null || true
+chmod -R a+rX public/uploads/logos 2>/dev/null || true
+chmod 2775 public/uploads/logos 2>/dev/null || true
+
 # --- FRONTEND ---
 echo "🏗️ Building Frontend on Server..."
 cd "$PROJECT_ROOT/frontend"
@@ -55,5 +61,12 @@ cd "$PROJECT_ROOT"
 pkill -f "next-server" || true
 pm2 restart alexseif-frontend --update-env 2>/dev/null || pm2 startOrReload ecosystem.config.cjs --update-env 2>/dev/null || true
 pm2 save 2>/dev/null || true
+
+# Verify Frontend and Backend Logo Delivery
+echo "🩺 Verifying Frontend and Logo Assets..."
+sleep 2
+curl -sf http://127.0.0.1:3000/ > /dev/null && echo "✅ Frontend responding on port 3000." || echo "⚠️ Warning: Frontend did not respond on port 3000 yet."
+logo_code=$(curl -sk -o /dev/null -w "%{http_code}" https://api.alexseif.com/uploads/logos/saso.svg || true)
+echo "🖼️ Backend logo asset check (/uploads/logos/saso.svg): HTTP $logo_code"
 
 echo "✅ Deployment Successful. The machine is serving the story."
