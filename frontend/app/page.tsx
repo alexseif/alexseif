@@ -1,9 +1,17 @@
 import type { Metadata } from "next";
-import { getAllProjects, type ProjectData } from "@/lib/projects";
+import {
+  getAllProjects,
+  getAllClients,
+  resolveLogoUrl,
+  type ProjectData,
+} from "@/lib/projects";
 import { SiteHeader } from "@/components/SiteHeader";
 import { HeroSection } from "@/components/home/HeroSection";
 import { ServicePillarsSection } from "@/components/home/ServicePillarsSection";
-import { VerifiedWorkSection } from "@/components/home/VerifiedWorkSection";
+import {
+  VerifiedWorkSection,
+  type TrustLogoItem,
+} from "@/components/home/VerifiedWorkSection";
 import { OpenSourceSection } from "@/components/home/OpenSourceSection";
 import { HowWeWorkSection } from "@/components/home/HowWeWorkSection";
 import { ContactSection } from "@/components/home/ContactSection";
@@ -31,8 +39,15 @@ const LIVE_SHOWCASE_SLUGS = new Set([
   "2026-nancyzein",
 ]);
 
+function cleanEntityLabel(raw: string): string {
+  return raw.replace(/\s*\(via [^)]+\)\s*/gi, "").trim();
+}
+
 export default async function HomePage() {
-  const allProjects = await getAllProjects();
+  const [allProjects, allClients] = await Promise.all([
+    getAllProjects(),
+    getAllClients(),
+  ]);
 
   const bySlug = new Map(allProjects.map((p) => [p.slug, p]));
   const curatedFlagships = FLAGSHIP_ENTERPRISE_SLUGS.map((slug) =>
@@ -53,6 +68,48 @@ export default async function HomePage() {
             )
             .slice(0, 4 - curatedFlagships.length),
         ];
+
+  const logoBySlug: Record<string, string> = {};
+  for (const project of allProjects) {
+    if (project.logo) {
+      logoBySlug[project.slug] = project.logo;
+    }
+  }
+
+  const seenLogos = new Set<string>();
+  const trustLogos: TrustLogoItem[] = [];
+
+  for (const project of allProjects) {
+    if (!project.logo || seenLogos.has(project.logo)) continue;
+    seenLogos.add(project.logo);
+    trustLogos.push({
+      name: cleanEntityLabel(project.client_name || project.title),
+      logo: project.logo,
+      href: `/case-studies/${project.slug}`,
+    });
+  }
+
+  const oliviaLogo = resolveLogoUrl("oliviatawadros.png");
+  if (oliviaLogo && !seenLogos.has(oliviaLogo)) {
+    seenLogos.add(oliviaLogo);
+    trustLogos.push({
+      name: "Olivia Tawadros Coaching",
+      logo: oliviaLogo,
+      href: "https://oliviatawadroscoaching.com",
+      external: true,
+    });
+  }
+
+  for (const client of allClients) {
+    if (!client.logo || seenLogos.has(client.logo)) continue;
+    seenLogos.add(client.logo);
+    trustLogos.push({
+      name: client.name,
+      logo: client.logo,
+      href: client.website || "/case-studies",
+      external: Boolean(client.website),
+    });
+  }
 
   const jsonLd = {
     "@context": "https://schema.org",
@@ -107,6 +164,9 @@ export default async function HomePage() {
         <VerifiedWorkSection
           enterpriseDossiers={enterpriseDossiers}
           totalDossierCount={allProjects.length}
+          trustLogos={trustLogos}
+          logoBySlug={logoBySlug}
+          oliviaLogo={oliviaLogo}
         />
         <OpenSourceSection />
         <HowWeWorkSection />

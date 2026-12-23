@@ -2,11 +2,19 @@ import React from "react";
 import Link from "next/link";
 import { ArrowRight, ArrowUpRight, Globe, Layers } from "lucide-react";
 import type { ProjectData } from "@/lib/projects";
+import { EntityLogo } from "@/components/EntityLogo";
 import {
   Reveal,
   StaggerContainer,
   StaggerItem,
 } from "@/components/motion/MotionPrimitives";
+
+export interface TrustLogoItem {
+  name: string;
+  logo: string;
+  href?: string;
+  external?: boolean;
+}
 
 interface LivePlatform {
   name: string;
@@ -79,9 +87,15 @@ const LIVE_PLATFORMS: LivePlatform[] = [
 export function VerifiedWorkSection({
   enterpriseDossiers,
   totalDossierCount,
+  trustLogos = [],
+  logoBySlug = {},
+  oliviaLogo,
 }: {
   enterpriseDossiers: ProjectData[];
   totalDossierCount: number;
+  trustLogos?: TrustLogoItem[];
+  logoBySlug?: Record<string, string>;
+  oliviaLogo?: string;
 }) {
   return (
     <section
@@ -89,6 +103,65 @@ export function VerifiedWorkSection({
       className="py-24 md:py-32 px-6 border-b border-border/50 bg-card/10"
     >
       <div className="max-w-6xl mx-auto space-y-20">
+        {/* Verified Entity Trust Bar */}
+        {trustLogos.length > 0 && (
+          <Reveal className="space-y-5 pb-12 border-b border-border/50">
+            <div className="flex flex-col sm:flex-row sm:items-center justify-between gap-2">
+              <p className="text-[11px] font-mono uppercase tracking-[0.28em] text-primary">
+                Institutions, Ministries & Partners
+              </p>
+              <span className="text-[11px] font-mono text-foreground/55">
+                Selected organizations engineered directly or via partner agencies
+              </span>
+            </div>
+
+            <div className="grid grid-cols-2 sm:grid-cols-4 md:grid-cols-5 lg:grid-cols-7 gap-3">
+              {trustLogos.map((item) => {
+                const content = (
+                  <div
+                    title={item.name}
+                    className="group flex flex-col items-center justify-center gap-2 p-3 border border-border/60 bg-background/70 rounded-sm hover:border-primary/45 transition-colors h-full"
+                  >
+                    <EntityLogo
+                      src={item.logo}
+                      alt={item.name}
+                      size="md"
+                      muted
+                      className="border-transparent"
+                    />
+                    <span className="text-[10px] font-mono text-foreground/60 group-hover:text-foreground/90 text-center line-clamp-1 transition-colors">
+                      {item.name}
+                    </span>
+                  </div>
+                );
+
+                if (item.href && item.external) {
+                  return (
+                    <a
+                      key={item.logo}
+                      href={item.href}
+                      target="_blank"
+                      rel="noopener noreferrer"
+                    >
+                      {content}
+                    </a>
+                  );
+                }
+
+                if (item.href) {
+                  return (
+                    <Link key={item.logo} href={item.href}>
+                      {content}
+                    </Link>
+                  );
+                }
+
+                return <div key={item.logo}>{content}</div>;
+              })}
+            </div>
+          </Reveal>
+        )}
+
         {/* Live Platforms */}
         <div className="space-y-12">
           <Reveal className="grid grid-cols-1 lg:grid-cols-12 gap-6 items-end">
@@ -116,10 +189,13 @@ export function VerifiedWorkSection({
             {LIVE_PLATFORMS.map((item, idx) => {
               const colSpan =
                 idx < 3 ? "lg:col-span-2" : "lg:col-span-3";
+              const cardLogo = item.dossierSlug
+                ? logoBySlug[item.dossierSlug]
+                : oliviaLogo;
 
               return (
                 <StaggerItem key={item.domain} className={`flex ${colSpan}`}>
-                  <article className="w-full p-7 border border-border/70 bg-background/85 rounded-sm flex flex-col justify-between space-y-6 hover:border-primary/45 transition-colors">
+                  <article className="group w-full p-7 border border-border/70 bg-background/85 rounded-sm flex flex-col justify-between space-y-6 hover:border-primary/45 transition-colors">
                     <div className="space-y-4">
                       <div className="flex items-center justify-between gap-3">
                         <span className="text-[11px] font-mono uppercase tracking-wider text-primary">
@@ -130,20 +206,29 @@ export function VerifiedWorkSection({
                         </span>
                       </div>
 
-                      <div className="space-y-1.5">
-                        <h3 className="text-lg md:text-xl font-sans font-light text-foreground">
-                          {item.name}
-                        </h3>
-                        <a
-                          href={item.url}
-                          target="_blank"
-                          rel="noopener noreferrer"
-                          className="inline-flex items-center gap-1.5 text-xs font-mono text-primary hover:underline underline-offset-4"
-                        >
-                          <Globe className="h-3 w-3" />
-                          <span>{item.domain}</span>
-                          <ArrowUpRight className="h-3 w-3" />
-                        </a>
+                      <div className="flex items-start justify-between gap-4">
+                        <div className="space-y-1.5 min-w-0">
+                          <h3 className="text-lg md:text-xl font-sans font-light text-foreground">
+                            {item.name}
+                          </h3>
+                          <a
+                            href={item.url}
+                            target="_blank"
+                            rel="noopener noreferrer"
+                            className="inline-flex items-center gap-1.5 text-xs font-mono text-primary hover:underline underline-offset-4"
+                          >
+                            <Globe className="h-3 w-3" />
+                            <span>{item.domain}</span>
+                            <ArrowUpRight className="h-3 w-3" />
+                          </a>
+                        </div>
+                        {cardLogo && (
+                          <EntityLogo
+                            src={cardLogo}
+                            alt={`${item.name} logo`}
+                            size="sm"
+                          />
+                        )}
                       </div>
 
                       <p className="text-sm text-foreground/75 leading-relaxed">
@@ -222,7 +307,15 @@ export function VerifiedWorkSection({
                     </span>
                   </div>
 
-                  <div className="md:col-span-4">
+                  <div className="md:col-span-4 flex items-center gap-3.5">
+                    {project.logo && (
+                      <EntityLogo
+                        src={project.logo}
+                        alt={`${project.client_name || project.title} logo`}
+                        size="sm"
+                        muted
+                      />
+                    )}
                     <h4 className="text-base md:text-lg font-sans font-normal text-foreground group-hover:text-primary transition-colors">
                       {project.title}
                     </h4>

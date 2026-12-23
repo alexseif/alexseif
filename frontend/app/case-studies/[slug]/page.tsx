@@ -3,6 +3,7 @@ import Link from "next/link";
 import { ArrowLeft, Terminal, Server, Building2, Code2, ShieldAlert, Cpu, Briefcase } from "lucide-react";
 import { SiteHeader } from "@/components/SiteHeader";
 import { Footer } from "@/components/Footer";
+import { EntityLogo } from "@/components/EntityLogo";
 import Markdown from "react-markdown";
 import remarkGfm from "remark-gfm";
 import { notFound } from "next/navigation";
@@ -288,6 +289,15 @@ export default async function CaseStudyPage({
                       Engineering Dossier
                     </span>
                   </div>
+                  {project.logo && (
+                    <div className="pt-1">
+                      <EntityLogo
+                        src={project.logo}
+                        alt={`${project.client_name || project.title} logo`}
+                        size="lg"
+                      />
+                    </div>
+                  )}
                   <h1 className="text-3xl md:text-4xl font-sans font-light tracking-wide text-foreground">
                     {project.title}
                   </h1>

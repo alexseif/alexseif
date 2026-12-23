@@ -5,6 +5,7 @@ export const dynamic = "force-dynamic";
 import { ArrowLeft, Terminal, ArrowRight, ShieldCheck, Layers } from "lucide-react";
 import { SiteHeader } from "@/components/SiteHeader";
 import { Footer } from "@/components/Footer";
+import { EntityLogo } from "@/components/EntityLogo";
 import type { Metadata } from "next";
 
 export const metadata: Metadata = {
@@ -114,9 +115,19 @@ export default async function CaseStudiesIndex() {
                             <ArrowRight className="h-4 w-4 text-foreground group-hover:text-primary group-hover:translate-x-1 transition-all mr-6" />
                           </div>
 
-                          <h3 className="text-foreground text-2xl font-sans font-light tracking-wide group-hover:text-primary transition-colors">
-                            {project.title}
-                          </h3>
+                          <div className="flex items-start justify-between gap-4">
+                            <h3 className="text-foreground text-2xl font-sans font-light tracking-wide group-hover:text-primary transition-colors">
+                              {project.title}
+                            </h3>
+                            {project.logo && (
+                              <EntityLogo
+                                src={project.logo}
+                                alt={`${project.client_name || project.title} logo`}
+                                size="sm"
+                                muted
+                              />
+                            )}
+                          </div>
 
                           {project.project_role && (
                             <p className="text-xs font-mono text-primary tracking-wide uppercase">
@@ -184,9 +195,19 @@ export default async function CaseStudiesIndex() {
                             </div>
                             <ArrowRight className="h-4 w-4 text-foreground group-hover:text-primary group-hover:translate-x-1 transition-all" />
                           </div>
-                          <h3 className="text-foreground text-xl font-sans font-light tracking-wide group-hover:text-primary transition-colors">
-                            {project.title}
-                          </h3>
+                          <div className="flex items-start justify-between gap-3">
+                            <h3 className="text-foreground text-xl font-sans font-light tracking-wide group-hover:text-primary transition-colors">
+                              {project.title}
+                            </h3>
+                            {project.logo && (
+                              <EntityLogo
+                                src={project.logo}
+                                alt={`${project.client_name || project.title} logo`}
+                                size="sm"
+                                muted
+                              />
+                            )}
+                          </div>
                           <p className="text-foreground text-sm leading-relaxed line-clamp-3">
                             {project.subtitle}
                           </p>
