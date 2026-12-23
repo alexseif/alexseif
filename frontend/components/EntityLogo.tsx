@@ -1,7 +1,7 @@
 import React from "react";
 import { cn } from "@/lib/utils";
 
-const LIGHT_PLATE_FILES = ["nsce.png"];
+const LIGHT_PLATE_FILES = ["nsce.png", "packingrep.svg"];
 
 function needsLightPlate(src: string): boolean {
   const lower = src.toLowerCase();
