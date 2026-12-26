@@ -1,0 +1,22 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 200 200" width="200" height="200" role="img" aria-label="WordPress Optimize logo">
+  <defs>
+    <linearGradient id="wpopt-grad" gradientUnits="userSpaceOnUse" x1="20" y1="60" x2="185" y2="135">
+      <stop offset="0%" stop-color="#0D3B99" />
+      <stop offset="48%" stop-color="#0B5F8A" />
+      <stop offset="100%" stop-color="#14B866" />
+    </linearGradient>
+    <clipPath id="wpopt-circle-clip">
+      <circle cx="100" cy="100" r="95.5" />
+    </clipPath>
+  </defs>
+  <g clip-path="url(#wpopt-circle-clip)" fill="none" stroke="url(#wpopt-grad)" stroke-width="11" stroke-linejoin="miter" stroke-miterlimit="10">
+    <!-- Leftmost small chevron -->
+    <path d="M -6 66 L 28 100 L -6 134" />
+    <!-- Outer ring joined with second chevron -->
+    <path d="M 19 56 A 90 90 0 1 1 19 144 L 63 100 Z" />
+    <!-- Third chevron -->
+    <path d="M 41 44 L 97 100 L 41 156" />
+    <!-- Inner ring joined with leading chevron -->
+    <path d="M 68 41 A 66 66 0 1 1 68 159 L 131 100 Z" />
+  </g>
+</svg>
