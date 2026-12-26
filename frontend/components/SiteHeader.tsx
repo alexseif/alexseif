@@ -11,8 +11,8 @@ import { HeaderFairyLights } from "@/components/christmas/HeaderFairyLights";
 const NAV_LINKS = [
   { href: "/#services", label: "Services" },
   { href: "/private-ai", label: "Private AI" },
+  { href: "/technical-partner", label: "Partner" },
   { href: "/case-studies", label: "Work" },
-  { href: "/#open-source", label: "Open Source" },
   { href: "/resume", label: "CV" },
 ];
 
@@ -50,7 +50,6 @@ export function SiteHeader() {
           {NAV_LINKS.map((item) => {
             const isActive =
               item.href !== "/#services" &&
-              item.href !== "/#open-source" &&
               pathname?.startsWith(item.href);
 
             return (
@@ -81,7 +80,7 @@ export function SiteHeader() {
             }
             className="inline-flex items-center gap-1.5 bg-primary text-primary-foreground hover:bg-primary/90 transition-colors font-mono text-[11px] tracking-[0.14em] uppercase px-4 py-2 rounded-sm cursor-pointer"
           >
-            <span>Start a Conversation</span>
+            <span>Let&apos;s Talk</span>
             <ArrowUpRight className="h-3.5 w-3.5" />
           </button>
         </div>
@@ -127,7 +126,7 @@ export function SiteHeader() {
                 }}
                 className="w-full inline-flex items-center justify-center gap-2 bg-primary text-primary-foreground hover:bg-primary/90 transition-colors font-mono text-xs tracking-[0.14em] uppercase px-4 py-3 rounded-sm cursor-pointer"
               >
-                <span>Start a Conversation</span>
+                <span>Let&apos;s Talk</span>
                 <ArrowUpRight className="h-3.5 w-3.5" />
               </button>
             </div>

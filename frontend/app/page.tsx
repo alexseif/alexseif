@@ -7,11 +7,12 @@ import {
 } from "@/lib/projects";
 import { SiteHeader } from "@/components/SiteHeader";
 import { HeroSection } from "@/components/home/HeroSection";
-import { ServicePillarsSection } from "@/components/home/ServicePillarsSection";
 import {
-  VerifiedWorkSection,
+  ClientLogosSection,
   type TrustLogoItem,
-} from "@/components/home/VerifiedWorkSection";
+} from "@/components/home/ClientLogosSection";
+import { ServicePillarsSection } from "@/components/home/ServicePillarsSection";
+import { VerifiedWorkSection } from "@/components/home/VerifiedWorkSection";
 import { OpenSourceSection } from "@/components/home/OpenSourceSection";
 import { HowWeWorkSection } from "@/components/home/HowWeWorkSection";
 import { ContactSection } from "@/components/home/ContactSection";
@@ -37,6 +38,7 @@ const LIVE_SHOWCASE_SLUGS = new Set([
   "2026-ekalexandria-modernization",
   "2025-nsce",
   "2026-nancyzein",
+  "2026-wordpress-optimize",
 ]);
 
 function cleanEntityLabel(raw: string): string {
@@ -160,11 +162,11 @@ export default async function HomePage() {
       <SiteHeader />
       <main className="min-h-screen bg-background overflow-x-hidden blueprint-grid">
         <HeroSection />
+        <ClientLogosSection trustLogos={trustLogos} />
         <ServicePillarsSection />
         <VerifiedWorkSection
           enterpriseDossiers={enterpriseDossiers}
           totalDossierCount={allProjects.length}
-          trustLogos={trustLogos}
           logoBySlug={logoBySlug}
           oliviaLogo={oliviaLogo}
         />

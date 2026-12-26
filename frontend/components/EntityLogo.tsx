@@ -1,7 +1,7 @@
 import React from "react";
 import { cn } from "@/lib/utils";
 
-const LIGHT_PLATE_FILES = ["nsce.png", "packingrep.svg"];
+const LIGHT_PLATE_FILES = ["nsce.png", "packingrep.svg", "wordpressoptimize.svg"];
 
 function needsLightPlate(src: string): boolean {
   const lower = src.toLowerCase();
@@ -11,12 +11,12 @@ function needsLightPlate(src: string): boolean {
 interface EntityLogoProps {
   src?: string;
   alt: string;
-  size?: "sm" | "md" | "lg";
+  size?: "sm" | "md" | "lg" | "xl";
   muted?: boolean;
   className?: string;
 }
 
-const SIZE_CLASSES: Record<"sm" | "md" | "lg", { frame: string; img: string }> = {
+const SIZE_CLASSES: Record<"sm" | "md" | "lg" | "xl", { frame: string; img: string }> = {
   sm: {
     frame: "h-10 w-16 px-2 py-1.5",
     img: "max-h-7 max-w-full",
@@ -28,6 +28,10 @@ const SIZE_CLASSES: Record<"sm" | "md" | "lg", { frame: string; img: string }> =
   lg: {
     frame: "h-16 w-32 px-3 py-2.5",
     img: "max-h-11 max-w-full",
+  },
+  xl: {
+    frame: "h-20 w-40 px-4 py-3",
+    img: "max-h-14 max-w-full",
   },
 };
 

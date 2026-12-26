@@ -5,19 +5,19 @@ import { Reveal } from "@/components/motion/MotionPrimitives";
 
 const INQUIRY_TOPICS = [
   {
-    label: "Train a Private AI Staff Member",
-    subject: "Private%20AI%20Knowledge%20%26%20EOI%20RAG%20Inquiry",
-    note: "Consulting firms & NGOs cutting archive research from days to minutes and onboarding staff in hours",
+    label: "Private AI for Your Team",
+    subject: "Private%20AI%20for%20My%20Team",
+    note: "Turn your past projects, reports, and files into a private AI assistant your staff can trust",
   },
   {
-    label: "Enterprise & Agency Architecture",
-    subject: "Software%20Architecture%20%26%20Platform%20Inquiry",
-    note: "Drupal, Moodle (LMS / e-learning), WordPress, and Symfony / PHP 8 on Linux, Nginx, and Cloudflare",
+    label: "Websites & Custom Systems",
+    subject: "Website%20or%20Custom%20System%20Inquiry",
+    note: "Fast websites, booking engines, and custom platforms built to last",
   },
   {
-    label: "Practitioner & NGO Technical Partner",
-    subject: "Technical%20Partnership%20%26%20Retainer%20Inquiry",
-    note: "Online booking, smooth Stripe payments, Brevo CRM & newsletters, multilingual publishing, zero tech headaches",
+    label: "Ongoing Technical Partner",
+    subject: "Ongoing%20Technical%20Partner%20Inquiry",
+    note: "One reliable person looking after your site, bookings, payments, and newsletters every month",
   },
 ];
 
@@ -31,24 +31,22 @@ export function ContactSection() {
         <Reveal className="border border-primary/40 bg-card/85 rounded-sm p-8 md:p-14 grid grid-cols-1 lg:grid-cols-12 gap-10 items-start">
           <div className="lg:col-span-7 space-y-6">
             <div className="space-y-3">
-              <p className="text-primary text-xs font-mono tracking-[0.3em] uppercase">
-                05 // Start a Conversation
+              <p className="text-primary text-xs font-mono tracking-[0.26em] uppercase">
+                Let&apos;s Talk
               </p>
               <h2 className="text-3xl md:text-4xl font-sans font-light tracking-tight text-foreground leading-tight">
-                Tell me the problem. I will tell you honestly how I would solve
-                it.
+                Tell me what you need. I will give you an honest plan.
               </h2>
             </div>
 
             <p className="text-sm md:text-base text-foreground/75 leading-relaxed max-w-xl">
-              Skip the multi-page intake form. Send a short note describing your
-              system, deadline, or question. Every message goes directly to Alex
-              Seif.
+              Skip the long contact forms. Send a quick message about your site,
+              idea, or problem, and it comes straight to Alex Seif.
             </p>
 
             <div className="flex flex-wrap items-center gap-4 pt-2">
               <a
-                href="mailto:alex.seif@gmail.com?subject=Project%20or%20Architecture%20Inquiry"
+                href="mailto:alex.seif@gmail.com?subject=Project%20or%20Technical%20Partner%20Inquiry"
                 target="_blank"
                 rel="noopener noreferrer"
                 className="inline-flex items-center gap-2.5 bg-primary text-primary-foreground hover:bg-primary/90 transition-colors font-mono text-xs uppercase tracking-[0.16em] px-6 py-3.5 rounded-sm"

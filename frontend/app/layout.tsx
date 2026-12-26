@@ -36,11 +36,11 @@ const _inter = localFont({
 export const metadata: Metadata = {
   metadataBase: new URL('https://alexseif.com'),
   title: {
-    default: 'Alex Seif | Solving Difficult Problems Since 2004',
+    default: 'Alex Seif | Websites, Custom Systems & Private AI',
     template: '%s | Alex Seif',
   },
   description:
-    'Software Architect and Founder of Sandcastle Holdings. Private AI knowledge systems, Drupal, Moodle, WordPress, and Symfony engineering for NGOs and teams.',
+    'Fast websites, custom platforms, and private AI trained on your own files. Work directly with a long-term technical partner through Sandcastle Holdings.',
   keywords: [
     'Alex Seif',
     'Sandcastle Holdings',
@@ -52,6 +52,7 @@ export const metadata: Metadata = {
     'Moodle LMS',
     'PHP Symfony Architect',
     'WordPress Engineering',
+    'Ongoing Technical Partner',
     'NGO Technical Partner',
     'Linux Nginx Cloudflare',
     'Technical Retainer',
@@ -64,15 +65,15 @@ export const metadata: Metadata = {
     locale: 'en_US',
     url: 'https://alexseif.com',
     siteName: 'Alex Seif | Sandcastle Holdings',
-    title: 'Alex Seif | Solving Difficult Problems Since 2004',
+    title: 'Alex Seif | Built for What Comes Next',
     description:
-      'Software Architect and Founder of Sandcastle Holdings. Private AI knowledge systems, Drupal, Moodle, WordPress, and Symfony engineering for NGOs and teams.',
+      'Fast websites, custom platforms, and private AI trained on your own files. Work directly with a long-term technical partner.',
   },
   twitter: {
     card: 'summary_large_image',
-    title: 'Alex Seif | Solving Difficult Problems Since 2004',
+    title: 'Alex Seif | Built for What Comes Next',
     description:
-      'Private AI knowledge and EOI/proposal systems, enterprise PHP/WordPress architecture, and technical partnership for NGOs and practitioners.',
+      'Fast websites, custom platforms, and private AI trained on your own files. Direct, long-term technical partnership.',
   },
   icons: {
     icon: [

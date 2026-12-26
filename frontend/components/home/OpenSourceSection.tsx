@@ -50,9 +50,9 @@ export function OpenSourceSection() {
       <div className="max-w-6xl mx-auto space-y-12">
         <Reveal className="flex flex-col md:flex-row md:items-end justify-between gap-6">
           <div className="space-y-3 max-w-2xl">
-            <div className="flex items-center gap-2 text-primary font-mono text-xs tracking-[0.3em] uppercase">
+            <div className="flex items-center gap-2 text-primary font-mono text-xs tracking-[0.26em] uppercase">
               <Code2 className="h-3.5 w-3.5" />
-              <span>03 // Open Source · Sandcastle Holdings</span>
+              <span>Open Source · Sandcastle Holdings</span>
             </div>
             <h2 className="text-3xl md:text-4xl font-sans font-light tracking-tight text-foreground">
               Public code you can inspect before we speak.

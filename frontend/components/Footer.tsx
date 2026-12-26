@@ -22,8 +22,8 @@ export function Footer() {
             </div>
             <p className="text-sm text-foreground/70 leading-relaxed max-w-sm">
               Software Architect, Technical Partner, and Founder of Sandcastle
-              Holdings LLC. Solving difficult web, infrastructure, and private
-              AI problems since 2004.
+              Holdings LLC. Fast websites, custom platforms, and private AI
+              built for what comes next.
             </p>
             <p className="text-[11px] font-mono text-foreground/50">
               Sandcastle Holdings LLC | CR #62661 | Tax ID: 783-874-197
@@ -44,6 +44,11 @@ export function Footer() {
                 <li>
                   <Link href="/services" className="hover:text-primary transition-colors">
                     Services & Pathways
+                  </Link>
+                </li>
+                <li>
+                  <Link href="/technical-partner" className="hover:text-primary transition-colors">
+                    Technical Partner
                   </Link>
                 </li>
                 <li>
