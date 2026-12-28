@@ -1,0 +1,10 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 188 48" width="188" height="48" role="img" aria-label="Sandcastle Private AI">
+  <!-- Option A Architectural Navy pill for dark sidebars and headers -->
+  <rect x="0" y="0" width="188" height="48" rx="8" fill="#1B3A5C"/>
+  <!-- Architectural monogram mark -->
+  <path d="M14 36V14h6v6h4v-6h4v6h4v-6h6v22H14z" fill="#FFFFFF"/>
+  <rect x="22" y="25" width="8" height="11" rx="1" fill="#1B3A5C"/>
+  <!-- Compact two-line stacked product wordmark -->
+  <text x="54" y="21" font-family="'Inter 28pt', Inter, -apple-system, BlinkMacSystemFont, 'Segoe UI', sans-serif" font-size="21.5" font-weight="bold" letter-spacing="-0.4" fill="#FFFFFF">Sandcastle</text>
+  <text x="54" y="42" font-family="'Inter 24pt Medium', 'Inter 24pt', Inter, -apple-system, BlinkMacSystemFont, 'Segoe UI', sans-serif" font-size="16.5" font-weight="500" letter-spacing="0.2" fill="#CBD5E1">Private AI</text>
+</svg>

@@ -10,9 +10,10 @@
 - [x] Verify Doctrine migration, local API, `tsc`, `npm run build`, SSR HTTP 200, and zero em dashes
 - [x] Document internal spec, plan, and todo in `ai-work/`
 
-## Batch 2 (Upcoming)
-- [ ] Restart `alexseif-frontend.service` and review Batch 1 visually on `http://alexseif.local/`
+## Batch 2 (In Progress)
+- [x] Redesign `/private-ai` into a plain-English hub with stacked `Sandcastle / Private AI` logo and add dedicated `/private-ai/ngo-eoi` and `/private-ai/law-firms` vertical subpages registered in `sitemap.ts`
+- [ ] Restart `alexseif-frontend.service` and review Batch 1 + Private AI pages visually on `http://alexseif.local/`
 - [ ] Design and build Beat 4 hover-screenshot project carousel (attractive lead image -> full website screenshot on hover)
-- [ ] Audit inner pages (`/services`, `/private-ai`, `/case-studies`, `/resume`) for plain English and visual pacing
+- [ ] Audit remaining inner pages (`/services`, `/case-studies`, `/resume`) for plain English and visual pacing
 - [ ] Fix Google Search Console `403` indexing alert and bump `vite` (`>= 8.3.7`, CVE-2026-140097)
 - [ ] Push `master` and deploy to production (`deployer.sh` + `doctrine:migrations:migrate`)
