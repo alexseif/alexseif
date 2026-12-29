@@ -18,6 +18,9 @@ import { SiteHeader } from "@/components/SiteHeader";
 import { Footer } from "@/components/Footer";
 import { BrevoButton } from "@/components/home/BrevoButton";
 import { PrivateAiHeaderBar } from "@/components/private-ai/PrivateAiHeaderBar";
+import { PrivateAiStoryDiagram } from "@/components/private-ai/PrivateAiStoryDiagram";
+import { PublicVsPrivateComparison } from "@/components/private-ai/PrivateAiVisualProof";
+import { GdprBadge } from "@/components/private-ai/GdprBadge";
 import {
   Hairline,
   Reveal,
@@ -259,6 +262,14 @@ export default function PrivateAIPage() {
             </Reveal>
           </section>
 
+          {/* INTERACTIVE ANIMATED STORY DIAGRAM */}
+          <PrivateAiStoryDiagram
+            defaultScenario="general"
+            allowScenarioSwitch
+          />
+
+          <Hairline className="h-px bg-border/60 w-full" />
+
           {/* TWO VERTICAL PATHWAYS */}
           <section id="verticals" className="space-y-12 scroll-mt-24">
             <Reveal className="space-y-3 max-w-2xl">
@@ -334,6 +345,11 @@ export default function PrivateAIPage() {
               })}
             </StaggerContainer>
           </section>
+
+          <Hairline className="h-px bg-border/60 w-full" />
+
+          {/* PUBLIC AI VS PRIVATE AI VISUAL PROOF */}
+          <PublicVsPrivateComparison />
 
           <Hairline className="h-px bg-border/60 w-full" />
 
@@ -436,6 +452,10 @@ export default function PrivateAIPage() {
                 );
               })}
             </StaggerContainer>
+
+            <div className="pt-2">
+              <GdprBadge className="w-full" />
+            </div>
           </section>
 
           <Hairline className="h-px bg-border/60 w-full" />
