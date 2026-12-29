@@ -1,9 +1,7 @@
 "use client";
 
 import React from "react";
-import { motion } from "framer-motion";
 import { ArrowRight, Snowflake } from "lucide-react";
-import { ARCHITECTURAL_EASE } from "@/components/motion/MotionPrimitives";
 import { useChristmas } from "@/components/christmas/ChristmasProvider";
 import { openBrevo } from "./utils";
 
@@ -14,12 +12,7 @@ export const HeroSection = () => {
     <section className="relative pt-24 pb-28 md:pt-36 md:pb-40 px-6 border-b border-border/50">
       <div className="max-w-6xl mx-auto">
         <div className="max-w-3xl space-y-9">
-          <motion.div
-            initial={{ opacity: 0, y: 12 }}
-            animate={{ opacity: 1, y: 0 }}
-            transition={{ duration: 0.65, ease: ARCHITECTURAL_EASE }}
-            className="flex flex-wrap items-center gap-x-4 gap-y-2"
-          >
+          <div className="flex flex-wrap items-center gap-x-4 gap-y-2">
             <span
               className="font-serif text-xl md:text-2xl text-primary leading-none"
               style={{ fontFamily: "var(--font-arabic)", fontWeight: 700 }}
@@ -37,35 +30,20 @@ export const HeroSection = () => {
                 <span>Season&apos;s Greetings</span>
               </span>
             )}
-          </motion.div>
+          </div>
 
-          <motion.h1
-            initial={{ opacity: 0, y: 16 }}
-            animate={{ opacity: 1, y: 0 }}
-            transition={{ duration: 0.75, delay: 0.08, ease: ARCHITECTURAL_EASE }}
-            className="text-4xl sm:text-5xl md:text-6xl lg:text-[4.5rem] font-sans font-light tracking-tight text-foreground leading-[1.06]"
-          >
+          <h1 className="text-4xl sm:text-5xl md:text-6xl lg:text-[4.5rem] font-sans font-light tracking-tight text-foreground leading-[1.06]">
             Built for{" "}
             <span className="text-primary font-normal">what comes next.</span>
-          </motion.h1>
+          </h1>
 
-          <motion.p
-            initial={{ opacity: 0, y: 14 }}
-            animate={{ opacity: 1, y: 0 }}
-            transition={{ duration: 0.75, delay: 0.16, ease: ARCHITECTURAL_EASE }}
-            className="text-lg md:text-xl text-foreground/80 leading-relaxed max-w-2xl font-sans font-light"
-          >
+          <p className="text-lg md:text-xl text-foreground/80 leading-relaxed max-w-2xl font-sans font-light">
             Fast websites, custom platforms, and private AI trained on your own
             files. Work directly with a long-term technical partner, from first
             idea through years of growth.
-          </motion.p>
+          </p>
 
-          <motion.div
-            initial={{ opacity: 0, y: 12 }}
-            animate={{ opacity: 1, y: 0 }}
-            transition={{ duration: 0.7, delay: 0.24, ease: ARCHITECTURAL_EASE }}
-            className="flex flex-wrap items-center gap-6 pt-3"
-          >
+          <div className="flex flex-wrap items-center gap-6 pt-3">
             <button
               type="button"
               onClick={(e) =>
@@ -86,7 +64,7 @@ export const HeroSection = () => {
             >
               <span>See My Work</span>
             </a>
-          </motion.div>
+          </div>
         </div>
       </div>
     </section>

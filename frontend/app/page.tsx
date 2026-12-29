@@ -24,7 +24,7 @@ export const metadata: Metadata = {
   },
 };
 
-export const dynamic = "force-dynamic";
+export const revalidate = 300;
 
 const FLAGSHIP_ENTERPRISE_SLUGS = [
   "2021-saso",
