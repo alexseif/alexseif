@@ -6,7 +6,7 @@
 
 ---
 
-- [ ] **Task 1: Core Web Vitals, Amiri `.woff2` Subsetting, Homepage ISR & Security Headers (Subagent 1)**
+- [x] **Task 1: Core Web Vitals, Amiri `.woff2` Subsetting, Homepage ISR & Security Headers (Subagent 1)**
   - **Pre-requisites:** Option A approved by user.
   - **Scope:**
     - Generate `frontend/public/fonts/Amiri_Regular.woff2` and `Amiri_Bold.woff2` preserving full Arabic script glyphs.
@@ -15,7 +15,7 @@
     - Add security headers (`HSTS`, `X-Content-Type-Options`, `X-Frame-Options`, `Referrer-Policy`, `Permissions-Policy`) in `frontend/next.config.mjs`.
   - **Validation Steps:** Verify `.woff2` sizes (< 120 KB total), zero em dashes, clean TypeScript check, atomic commit.
 
-- [ ] **Task 2: OG Preview Images, SSR Root JSON-LD, AI Crawler `robots.ts`, `llms.txt` & `llms-full.txt` (Subagent 2)**
+- [x] **Task 2: OG Preview Images, SSR Root JSON-LD, AI Crawler `robots.ts`, `llms.txt` & `llms-full.txt` (Subagent 2)**
   - **Pre-requisites:** Option A approved by user.
   - **Scope:**
     - Generate `frontend/public/og/og-default.png`, `og-private-ai.png`, `og-private-ai-ngo.png`, `og-private-ai-law.png` (`1200x630`).
@@ -24,14 +24,14 @@
     - Rewrite `frontend/public/llms.txt` and create `frontend/public/llms-full.txt`.
   - **Validation Steps:** Verify PNG dimensions (`1200x630`), valid JSON-LD, zero em dashes, clean TypeScript check, atomic commit.
 
-- [ ] **Task 3: Private AI SERP Metadata, Hero LCP Fix, Compact FAQs, `BreadcrumbList` & `FAQPage` Schema (Subagent 3)**
+- [x] **Task 3: Private AI SERP Metadata, Hero LCP Fix, Compact FAQs, `BreadcrumbList` & `FAQPage` Schema (Subagent 3)**
   - **Pre-requisites:** Option A approved by user.
   - **Scope:**
     - Create `frontend/components/private-ai/PrivateAiFaqSection.tsx` (collapsed native `<details>` blueprint accordion).
     - Update `frontend/app/private-ai/page.tsx`, `ngo-eoi/page.tsx`, and `law-firms/page.tsx`: remove hero `<Reveal>` `opacity: 0`, trim title (`<= 60` chars) & description (`145 to 155` chars), wire page-specific OG images, and add `BreadcrumbList` + `FAQPage` JSON-LD + compact collapsed FAQs.
   - **Validation Steps:** Verify title/description lengths, valid `@graph` JSON-LD, zero em dashes, zero pricing, clean TypeScript check, atomic commit.
 
-- [ ] **Task 4: Production Build, Local Reload & Full Empirical SEO / GEO / CWV Verification**
+- [x] **Task 4: Production Build, Local Reload & Full Empirical SEO / GEO / CWV Verification**
   - **Pre-requisites:** Tasks 1, 2, and 3 committed cleanly.
   - **Scope:**
     - Run `cd frontend && npx tsc --noEmit && npm run build`, sync `.standalone`, restart `alexseif-frontend.service`.
