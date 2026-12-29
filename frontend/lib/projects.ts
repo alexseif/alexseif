@@ -102,7 +102,7 @@ export const fetchProjectsFromApi = cache(async (): Promise<ProjectData[]> => {
       headers: {
         Accept: "application/json",
       },
-      cache: "no-store",
+      next: { revalidate: 300 },
     });
 
     if (!res.ok) {
@@ -126,7 +126,7 @@ export const getProjectBySlug = cache(async (slug: string): Promise<ProjectData>
   const realSlug = slug.replace(/\.(md|yaml)$/, "");
   const res = await fetch(`${API_BASE}/api/projects/${realSlug}`, {
     headers: { Accept: "application/json" },
-    cache: "no-store",
+    next: { revalidate: 300 },
   });
 
   if (!res.ok) {
@@ -167,7 +167,7 @@ export const fetchClientsFromApi = cache(async (): Promise<ClientData[]> => {
       headers: {
         Accept: "application/json",
       },
-      cache: "no-store",
+      next: { revalidate: 300 },
     });
 
     if (!res.ok) {
