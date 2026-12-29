@@ -32,6 +32,7 @@ export const metadata: Metadata = {
     description:
       "Direct hire leadership or corporate B2B engineering through Sandcastle Holdings LLC (CR #62661 / Tax ID: 783-874-197).",
     url: "https://alexseif.com/services",
+    images: [{ url: "/og/og-default.png", width: 1200, height: 630, alt: "Alex Seif | Sandcastle Holdings" }],
   },
 };
 

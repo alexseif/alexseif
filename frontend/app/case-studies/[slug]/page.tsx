@@ -42,6 +42,7 @@ export async function generateMetadata({
         title: `${project.title} | Case Study | Alex Seif`,
         description,
         url: `https://alexseif.com/case-studies/${slug}`,
+        images: [{ url: "/og/og-default.png", width: 1200, height: 630, alt: `${project.title} | Alex Seif` }],
       },
     };
   } catch (e) {

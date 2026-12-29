@@ -31,6 +31,7 @@ export const metadata: Metadata = {
     description:
       "Critical RCE vulnerabilities affect PHP 5.4+ under default configurations. Get rapid runtime triage, hotpatching, and zero-downtime upgrade planning without breaking production.",
     url: "https://alexseif.com/php-emergency-patch",
+    images: [{ url: "/og/og-default.png", width: 1200, height: 630, alt: "Alex Seif | Sandcastle Holdings" }],
   },
 };
 

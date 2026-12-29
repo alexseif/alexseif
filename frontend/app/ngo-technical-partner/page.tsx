@@ -32,6 +32,7 @@ export const metadata: Metadata = {
     description:
       "One accountable senior partner for booking, Stripe payments, Brevo newsletters, multilingual NGO portals, private AI, and zero tech headaches.",
     url: "https://alexseif.com/ngo-technical-partner",
+    images: [{ url: "/og/og-default.png", width: 1200, height: 630, alt: "Alex Seif | Sandcastle Holdings" }],
   },
 };
 

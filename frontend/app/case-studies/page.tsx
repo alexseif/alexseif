@@ -19,6 +19,7 @@ export const metadata: Metadata = {
     title: "Case Studies & Architectural Vault | Alex Seif",
     description: "Explore the full architectural vault, systems topologies, and engineering dossiers.",
     url: "https://alexseif.com/case-studies",
+    images: [{ url: "/og/og-default.png", width: 1200, height: 630, alt: "Alex Seif | Sandcastle Holdings" }],
   },
 };
 

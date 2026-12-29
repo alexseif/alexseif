@@ -32,6 +32,7 @@ export const metadata: Metadata = {
     description:
       "Monthly technical partnership for businesses, independent practitioners, law firms, and NGOs. No agencies, no chasing freelancers, no broken updates.",
     url: "https://alexseif.com/technical-partner",
+    images: [{ url: "/og/og-default.png", width: 1200, height: 630, alt: "Alex Seif | Sandcastle Holdings" }],
   },
 };
 

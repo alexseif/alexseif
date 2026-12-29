@@ -16,6 +16,7 @@ export const metadata: Metadata = {
     description:
       "Turn ambiguous business goals into deterministic, battle-tested software blueprints before spending budget on development.",
     url: "https://alexseif.com/requirements-elicitation",
+    images: [{ url: "/og/og-default.png", width: 1200, height: 630, alt: "Alex Seif | Sandcastle Holdings" }],
   },
 };
 
