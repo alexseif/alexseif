@@ -20,6 +20,9 @@ import { SiteHeader } from "@/components/SiteHeader";
 import { Footer } from "@/components/Footer";
 import { BrevoButton } from "@/components/home/BrevoButton";
 import { PrivateAiHeaderBar } from "@/components/private-ai/PrivateAiHeaderBar";
+import { PrivateAiStoryDiagram } from "@/components/private-ai/PrivateAiStoryDiagram";
+import { WorkflowContrastStrip } from "@/components/private-ai/PrivateAiVisualProof";
+import { GdprBadge } from "@/components/private-ai/GdprBadge";
 import {
   Hairline,
   Reveal,
@@ -208,6 +211,19 @@ export default function NgoEoiPrivateAiPage() {
             </Reveal>
           </section>
 
+          {/* INTERACTIVE ANIMATED STORY DIAGRAM (NGO / EOI SCENARIO) */}
+          <PrivateAiStoryDiagram
+            defaultScenario="ngo"
+            allowScenarioSwitch={false}
+          />
+
+          <Hairline className="h-px bg-border/60 w-full" />
+
+          {/* BEFORE VS AFTER EOI WORKFLOW VISUAL */}
+          <WorkflowContrastStrip variant="ngo" />
+
+          <Hairline className="h-px bg-border/60 w-full" />
+
           {/* CORE PAIN POINTS SOLVED */}
           <section className="space-y-12">
             <Reveal className="space-y-3 max-w-2xl">
@@ -303,6 +319,10 @@ export default function NgoEoiPrivateAiPage() {
                 </div>
               ))}
             </div>
+
+            <div className="pt-4 border-t border-border/45">
+              <GdprBadge compact className="w-full" />
+            </div>
           </section>
 
           {/* STAGE A READINESS AUDIT CTA */}
@@ -320,9 +340,10 @@ export default function NgoEoiPrivateAiPage() {
                   Audit.
                 </h2>
                 <p className="text-foreground/75 text-base leading-relaxed">
-                  We test retrieval, exact [Document, Page] citations, and
-                  honest refusal on a small sample of your own EOIs and CVs
-                  before you commit to a full rollout.
+                  We prove retrieval, exact [Document, Page] citations, and
+                  honest refusal using a zero-anxiety Shadow &amp; Reproduce
+                  check on 2 to 3 of your own past EOIs, with zero email inbox
+                  scanning or broad drive access required before you commit.
                 </p>
               </div>
 
