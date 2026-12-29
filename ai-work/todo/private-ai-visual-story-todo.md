@@ -6,7 +6,7 @@
 
 ---
 
-- [ ] **Task 1: Build `PrivateAiStoryDiagram.tsx` (Shared Scenario-Driven Animated Diagram)**
+- [x] **Task 1: Build `PrivateAiStoryDiagram.tsx` (Shared Scenario-Driven Animated Diagram)**
   - **Pre-requisites:** Plan approved by user.
   - **Scope:**
     - Create `frontend/components/private-ai/PrivateAiStoryDiagram.tsx` (`"use client"`).
@@ -20,7 +20,7 @@
     - Verify zero em dashes in `PrivateAiStoryDiagram.tsx`.
     - Commit task atomically.
 
-- [ ] **Task 2: Build `PrivateAiVisualProof.tsx` (Public vs. Private Proof & Workflow Contrast Strips)**
+- [x] **Task 2: Build `PrivateAiVisualProof.tsx` (Public vs. Private Proof & Workflow Contrast Strips)**
   - **Pre-requisites:** Plan approved by user (can run after Task 1).
   - **Scope:**
     - Create `frontend/components/private-ai/PrivateAiVisualProof.tsx`.
@@ -32,7 +32,7 @@
     - Verify zero em dashes and zero pricing language in `PrivateAiVisualProof.tsx`.
     - Commit task atomically.
 
-- [ ] **Task 3: Integrate Visual Story & Restored `GdprBadge` on `/private-ai` Hub**
+- [x] **Task 3: Integrate Visual Story & Restored `GdprBadge` on `/private-ai` Hub**
   - **Pre-requisites:** Task 1 and Task 2 completed.
   - **Scope:**
     - Update `frontend/app/private-ai/page.tsx` to embed `<PrivateAiStoryDiagram defaultScenario="general" allowScenarioSwitch />`, `<PublicVsPrivateComparison />`, and `<GdprBadge />` in the privacy section.
@@ -42,7 +42,7 @@
     - Verify zero em dashes and valid JSON-LD in `frontend/app/private-ai/page.tsx`.
     - Commit task atomically.
 
-- [ ] **Task 4: Integrate Visual Story & Restored `GdprBadge` on `/private-ai/ngo-eoi`**
+- [x] **Task 4: Integrate Visual Story & Restored `GdprBadge` on `/private-ai/ngo-eoi`**
   - **Pre-requisites:** Task 1 and Task 2 completed.
   - **Scope:**
     - Update `frontend/app/private-ai/ngo-eoi/page.tsx` to embed `<PrivateAiStoryDiagram defaultScenario="ngo" allowScenarioSwitch={false} />`, `<WorkflowContrastStrip variant="ngo" />`, and `<GdprBadge compact />`.
@@ -52,7 +52,7 @@
     - Verify zero em dashes and intact metadata/JSON-LD in `frontend/app/private-ai/ngo-eoi/page.tsx`.
     - Commit task atomically.
 
-- [ ] **Task 5: Integrate Visual Story & Restored `GdprBadge` on `/private-ai/law-firms` and Remove Unused `ArchitecturePipeline.tsx`**
+- [x] **Task 5: Integrate Visual Story & Restored `GdprBadge` on `/private-ai/law-firms` and Remove Unused `ArchitecturePipeline.tsx`**
   - **Pre-requisites:** Task 1 and Task 2 completed.
   - **Scope:**
     - Update `frontend/app/private-ai/law-firms/page.tsx` to embed `<PrivateAiStoryDiagram defaultScenario="law" allowScenarioSwitch={false} />`, `<WorkflowContrastStrip variant="law" />`, and `<GdprBadge compact />`.
@@ -63,7 +63,7 @@
     - Verify zero em dashes and intact metadata/JSON-LD in `frontend/app/private-ai/law-firms/page.tsx`.
     - Commit task atomically.
 
-- [ ] **Task 6: Production Build, Local Runtime Reload & Live Browser Verification**
+- [x] **Task 6: Production Build, Local Runtime Reload & Live Browser Verification**
   - **Pre-requisites:** Tasks 1 through 5 completed and committed.
   - **Scope:**
     - Run `cd frontend && npm run build`.
