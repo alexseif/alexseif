@@ -20,6 +20,9 @@ import { SiteHeader } from "@/components/SiteHeader";
 import { Footer } from "@/components/Footer";
 import { BrevoButton } from "@/components/home/BrevoButton";
 import { PrivateAiHeaderBar } from "@/components/private-ai/PrivateAiHeaderBar";
+import { PrivateAiStoryDiagram } from "@/components/private-ai/PrivateAiStoryDiagram";
+import { WorkflowContrastStrip } from "@/components/private-ai/PrivateAiVisualProof";
+import { GdprBadge } from "@/components/private-ai/GdprBadge";
 import {
   Hairline,
   Reveal,
@@ -208,6 +211,19 @@ export default function LawFirmsPrivateAiPage() {
             </Reveal>
           </section>
 
+          {/* INTERACTIVE ANIMATED STORY DIAGRAM (LAW & ARBITRATION SCENARIO) */}
+          <PrivateAiStoryDiagram
+            defaultScenario="law"
+            allowScenarioSwitch={false}
+          />
+
+          <Hairline className="h-px bg-border/60 w-full" />
+
+          {/* BEFORE VS AFTER CASE BUNDLE WORKFLOW VISUAL */}
+          <WorkflowContrastStrip variant="law" />
+
+          <Hairline className="h-px bg-border/60 w-full" />
+
           {/* CORE PAIN POINTS SOLVED */}
           <section className="space-y-12">
             <Reveal className="space-y-3 max-w-2xl">
@@ -313,6 +329,10 @@ export default function LawFirmsPrivateAiPage() {
                   <span>{line}</span>
                 </div>
               ))}
+            </div>
+
+            <div className="pt-4 border-t border-border/45">
+              <GdprBadge compact className="w-full" />
             </div>
           </section>
 
