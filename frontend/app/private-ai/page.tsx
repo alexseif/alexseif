@@ -59,7 +59,7 @@ const VERTICAL_PATHWAYS = [
     summary:
       "Turn years of past project folders, completion reports, and multilingual expert CVs into verified Expressions of Interest and donor proposals in minutes instead of days.",
     highlights: [
-      "Search English, Arabic, and French project archives without renaming folders",
+      "Search multilingual project archives (such as English, Arabic, and French) without renaming folders",
       "Match staff and expert CVs against donor Terms of Reference with exact citations",
       "Keep business development folders isolated from executive pricing and payroll files",
     ],
