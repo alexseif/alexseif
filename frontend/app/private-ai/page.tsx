@@ -22,31 +22,47 @@ import { PrivateAiStoryDiagram } from "@/components/private-ai/PrivateAiStoryDia
 import { PublicVsPrivateComparison } from "@/components/private-ai/PrivateAiVisualProof";
 import { GdprBadge } from "@/components/private-ai/GdprBadge";
 import {
+  PrivateAiFaqSection,
+  type PrivateAiFaqItem,
+} from "@/components/private-ai/PrivateAiFaqSection";
+import {
   Hairline,
   Reveal,
   StaggerContainer,
   StaggerItem,
 } from "@/components/motion/MotionPrimitives";
 
+const PAGE_TITLE = "Sandcastle Private AI | Private Files, Never Leaked";
 const PAGE_DESCRIPTION =
-  "Private AI trained on your own files and never leaked. Search years of archives with exact document and page citations, honest refusal when facts are missing, and EU or on-premise deployment.";
+  "Private AI trained on your own files and never leaked. Search archives with exact page citations, strict refusal, and EU or air-gapped office hosting.";
 
 export const metadata: Metadata = {
-  title: "Sandcastle Private AI | Private AI Trained on Your Own Files",
+  title: {
+    absolute: PAGE_TITLE,
+  },
   description: PAGE_DESCRIPTION,
   alternates: {
     canonical: "https://alexseif.com/private-ai",
   },
   openGraph: {
-    title: "Sandcastle Private AI | Private AI Trained on Your Own Files",
+    title: PAGE_TITLE,
     description: PAGE_DESCRIPTION,
     url: "https://alexseif.com/private-ai",
     type: "website",
+    images: [
+      {
+        url: "/og/og-private-ai.png",
+        width: 1200,
+        height: 630,
+        alt: "Sandcastle Private AI",
+      },
+    ],
   },
   twitter: {
     card: "summary_large_image",
-    title: "Sandcastle Private AI | Private AI Trained on Your Own Files",
+    title: PAGE_TITLE,
     description: PAGE_DESCRIPTION,
+    images: ["/og/og-private-ai.png"],
   },
 };
 
@@ -164,56 +180,124 @@ const ENGAGEMENT_STAGES = [
   },
 ];
 
+const HUB_FAQS: PrivateAiFaqItem[] = [
+  {
+    question:
+      "How is Sandcastle Private AI different from public ChatGPT or Claude?",
+    answer:
+      "Public consumer AI tools route prompts to shared multi-tenant servers and frequently guess when a document is missing. Sandcastle Private AI indexes only your own private archive, grounds every answer in verbatim [Document, Page] citations, refuses to fabricate missing facts, and never trains public models on your data.",
+  },
+  {
+    question:
+      "Where do our files live (Air-Gapped Office Box vs. Dedicated EU Server vs. MCP)?",
+    answer:
+      "You choose the tier that fits your confidentiality rules: Tier 01 runs on a 100% air-gapped box physically inside your office with zero outbound internet packets; Tier 02 runs on a dedicated single-tenant European server with encrypted storage and role-isolated workspaces; Tier 03 connects your private index into commercial zero-training Claude, Gemini, or ChatGPT accounts via Model Context Protocol (MCP).",
+  },
+  {
+    question:
+      "Does Sandcastle Private AI comply with GDPR, the EU AI Act, and Egypt's PDPL (Law No. 151 of 2020)?",
+    answer:
+      "The architecture is designed around GDPR data minimization, EU/EFTA residency, EU AI Act transparency and human-oversight principles, and Egypt's Personal Data Protection Law (Law No. 151 of 2020) through local custody, encrypted storage, workspace isolation, and zero public model training. On-premise air-gapped deployments keep every byte strictly inside your jurisdiction.",
+  },
+  {
+    question:
+      "What happens when a document or fact is missing from our archive?",
+    answer:
+      "Instead of inventing a date, clause, or project reference, the assistant stops and states plainly that the requested information is not present in the indexed documents. Every response either cites a verified source file and page number or returns an explicit refusal.",
+  },
+  {
+    question:
+      "Is Sandcastle Private AI affiliated with open-source Python packages named sandcastle-ai?",
+    answer:
+      "No. Sandcastle Private AI is not affiliated with any open-source Python package named sandcastle-ai. It is a dedicated private institutional knowledge deployment service delivered by Sandcastle Holdings LLC (CR #62661, UNGM #1324157), founded by Software Architect Alex Seif.",
+  },
+];
+
 export default function PrivateAIPage() {
   const jsonLd = {
     "@context": "https://schema.org",
-    "@type": "Service",
-    name: "Sandcastle Private AI",
-    alternateName: "Private AI Trained on Your Own Files",
-    serviceType: "Private AI Knowledge & Document Retrieval Systems",
-    url: "https://alexseif.com/private-ai",
-    provider: {
-      "@type": "Organization",
-      "@id": "https://alexseif.com/#sandcastle-holdings",
-      name: "Sandcastle Holdings LLC",
-      legalName: "Sandcastle Holdings LLC",
-      alternateName: "شركة ساند كاسلز هولدنج ش.ذ.م.م",
-      identifier: "CR #62661",
-      taxID: "783-874-197",
-      url: "https://alexseif.com/private-ai",
-      founder: {
-        "@type": "Person",
-        "@id": "https://alexseif.com/#alexseif",
-        name: "Alex Seif",
-        jobTitle: "Founder & Software Architect",
-        url: "https://alexseif.com",
+    "@graph": [
+      {
+        "@type": "Service",
+        "@id": "https://alexseif.com/private-ai#service",
+        name: "Sandcastle Private AI",
+        alternateName: "Private AI Trained on Your Own Files",
+        serviceType: "Private AI Knowledge & Document Retrieval Systems",
+        url: "https://alexseif.com/private-ai",
+        provider: {
+          "@type": "Organization",
+          "@id": "https://alexseif.com/#sandcastle-holdings",
+          name: "Sandcastle Holdings LLC",
+          legalName: "Sandcastle Holdings LLC",
+          alternateName: "شركة ساند كاسلز هولدنج ش.ذ.م.م",
+          identifier: "CR #62661",
+          taxID: "783-874-197",
+          url: "https://alexseif.com/private-ai",
+          founder: {
+            "@type": "Person",
+            "@id": "https://alexseif.com/#alexseif",
+            name: "Alex Seif",
+            jobTitle: "Founder & Software Architect",
+            url: "https://alexseif.com",
+          },
+        },
+        description: PAGE_DESCRIPTION,
+        areaServed: [
+          "European Union",
+          "Netherlands",
+          "United Kingdom",
+          "Egypt",
+          "Middle East",
+          "Worldwide",
+        ],
+        hasOfferCatalog: {
+          "@type": "OfferCatalog",
+          name: "Sandcastle Private AI Verticals",
+          itemListElement: [
+            {
+              "@type": "Offer",
+              name: "Private AI for Consultancies & NGOs (EOIs & Proposals)",
+              url: "https://alexseif.com/private-ai/ngo-eoi",
+            },
+            {
+              "@type": "Offer",
+              name: "Private AI for Law Firms & Arbitration Practices",
+              url: "https://alexseif.com/private-ai/law-firms",
+            },
+          ],
+        },
       },
-    },
-    description: PAGE_DESCRIPTION,
-    areaServed: [
-      "European Union",
-      "Netherlands",
-      "United Kingdom",
-      "Egypt",
-      "Middle East",
-      "Worldwide",
+      {
+        "@type": "BreadcrumbList",
+        "@id": "https://alexseif.com/private-ai#breadcrumb",
+        itemListElement: [
+          {
+            "@type": "ListItem",
+            position: 1,
+            name: "Home",
+            item: "https://alexseif.com",
+          },
+          {
+            "@type": "ListItem",
+            position: 2,
+            name: "Private AI",
+            item: "https://alexseif.com/private-ai",
+          },
+        ],
+      },
+      {
+        "@type": "FAQPage",
+        "@id": "https://alexseif.com/private-ai#faq",
+        mainEntity: HUB_FAQS.map((faq) => ({
+          "@type": "Question",
+          name: faq.question,
+          acceptedAnswer: {
+            "@type": "Answer",
+            text: faq.answer,
+          },
+        })),
+      },
     ],
-    hasOfferCatalog: {
-      "@type": "OfferCatalog",
-      name: "Sandcastle Private AI Verticals",
-      itemListElement: [
-        {
-          "@type": "Offer",
-          name: "Private AI for Consultancies & NGOs (EOIs & Proposals)",
-          url: "https://alexseif.com/private-ai/ngo-eoi",
-        },
-        {
-          "@type": "Offer",
-          name: "Private AI for Law Firms & Arbitration Practices",
-          url: "https://alexseif.com/private-ai/law-firms",
-        },
-      ],
-    },
   };
 
   return (
@@ -229,7 +313,7 @@ export default function PrivateAIPage() {
           <section className="space-y-10 border-b border-border/50 pb-20">
             <PrivateAiHeaderBar />
 
-            <Reveal className="space-y-7 max-w-3xl">
+            <div className="space-y-7 max-w-3xl">
               <h1 className="text-4xl sm:text-5xl md:text-6xl font-sans font-light tracking-tight text-foreground leading-[1.08]">
                 Private AI trained on your own files.{" "}
                 <span className="text-primary font-normal">Never leaked.</span>
@@ -259,7 +343,7 @@ export default function PrivateAIPage() {
                   <span>Contact Directly</span>
                 </Link>
               </div>
-            </Reveal>
+            </div>
           </section>
 
           {/* INTERACTIVE ANIMATED STORY DIAGRAM */}
@@ -490,6 +574,15 @@ export default function PrivateAIPage() {
               ))}
             </div>
           </section>
+
+          <Hairline className="h-px bg-border/60 w-full" />
+
+          {/* COMPACT FAQ */}
+          <PrivateAiFaqSection
+            eyebrow="Common Questions"
+            heading="Direct answers on privacy, hosting, and accuracy."
+            items={HUB_FAQS}
+          />
 
           {/* CLOSING DEMO CTA */}
           <Reveal>

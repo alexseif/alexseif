@@ -24,31 +24,45 @@ import { PrivateAiStoryDiagram } from "@/components/private-ai/PrivateAiStoryDia
 import { WorkflowContrastStrip } from "@/components/private-ai/PrivateAiVisualProof";
 import { GdprBadge } from "@/components/private-ai/GdprBadge";
 import {
+  PrivateAiFaqSection,
+  type PrivateAiFaqItem,
+} from "@/components/private-ai/PrivateAiFaqSection";
+import {
   Hairline,
   Reveal,
   StaggerContainer,
   StaggerItem,
 } from "@/components/motion/MotionPrimitives";
 
+const PAGE_TITLE = "Private AI for NGOs & EOI Proposals";
 const PAGE_DESCRIPTION =
-  "Private AI for development consultancies, engineering firms, and NGOs bidding on UN, GIZ, EU, AfDB, and donor tenders. Extract verified project references, match multilingual CVs, and draft cited EOIs safely.";
+  "Private AI for NGOs and consultancies bidding on UN, GIZ, EU, and AfDB tenders. Match EN/AR/FR CVs and draft cited EOIs on private EU or office servers.";
 
 export const metadata: Metadata = {
-  title: "Private AI for Consultancies & NGOs (EOIs & Proposals)",
+  title: PAGE_TITLE,
   description: PAGE_DESCRIPTION,
   alternates: {
     canonical: "https://alexseif.com/private-ai/ngo-eoi",
   },
   openGraph: {
-    title: "Private AI for Consultancies & NGOs (EOIs & Proposals) | Alex Seif",
+    title: `${PAGE_TITLE} | Alex Seif`,
     description: PAGE_DESCRIPTION,
     url: "https://alexseif.com/private-ai/ngo-eoi",
     type: "website",
+    images: [
+      {
+        url: "/og/og-private-ai-ngo.png",
+        width: 1200,
+        height: 630,
+        alt: "Private AI for Consultancies & NGOs (EOIs & Proposals)",
+      },
+    ],
   },
   twitter: {
     card: "summary_large_image",
-    title: "Private AI for Consultancies & NGOs (EOIs & Proposals) | Alex Seif",
+    title: `${PAGE_TITLE} | Alex Seif`,
     description: PAGE_DESCRIPTION,
+    images: ["/og/og-private-ai-ngo.png"],
   },
 };
 
@@ -118,44 +132,111 @@ const DEPLOYMENT_ASSURANCES = [
   "Contractual zero public model training with full organizational ownership of your indexed archive.",
 ];
 
+const NGO_FAQS: PrivateAiFaqItem[] = [
+  {
+    question:
+      "How does it help draft UN, GIZ, EU, and AfDB Expressions of Interest (EOIs)?",
+    answer:
+      "It searches your completed project reports, past EOIs, and completion certificates by sector, country, donor, and timeframe, then drafts structured capability sections where every project fact carries an exact [Document, Page] citation. Budgets and timelines stay tied to their original source files without cross-project mixing.",
+  },
+  {
+    question:
+      "Can it match expert CVs across English, Arabic, and French folders?",
+    answer:
+      "Yes. Your bidding team can query staff and consultant CVs across English, Arabic, and French in a single question against donor Terms of Reference criteria. You do not need to rename legacy folders or reformat existing PDFs and Word files before indexing.",
+  },
+  {
+    question:
+      "How does deployment protect donor confidentiality under GDPR and Egypt's PDPL?",
+    answer:
+      "Archives run either on a dedicated single-tenant European server aligned with GDPR residency rules or on a 100% on-premise office server aligned with Egypt's PDPL (Law No. 151 of 2020). Business development folders remain strictly isolated from restricted pricing, payroll, and executive workspaces, and zero data trains public models.",
+  },
+  {
+    question: "How does the Stage A Shadow & Reproduce Readiness Audit work?",
+    answer:
+      "Stage A requires zero email inbox scanning and zero broad cloud drive access. You share 2 to 3 past EOIs and a small sample of source documents, and we prove retrieval accuracy, exact [Document, Page] citations, and honest missing-credential refusal live before you commit to full rollout.",
+  },
+];
+
 export default function NgoEoiPrivateAiPage() {
   const jsonLd = {
     "@context": "https://schema.org",
-    "@type": "Service",
-    name: "Sandcastle Private AI for Consultancies & NGOs (EOIs & Proposals)",
-    serviceType:
-      "Private AI EOI Drafting, Multilingual CV Matching & Donor Archive Search",
-    url: "https://alexseif.com/private-ai/ngo-eoi",
-    provider: {
-      "@type": "Organization",
-      "@id": "https://alexseif.com/#sandcastle-holdings",
-      name: "Sandcastle Holdings LLC",
-      alternateName: "شركة ساند كاسلز هولدنج ش.ذ.م.م",
-      identifier: "CR #62661",
-      taxID: "783-874-197",
-      url: "https://alexseif.com/private-ai",
-      founder: {
-        "@type": "Person",
-        "@id": "https://alexseif.com/#alexseif",
-        name: "Alex Seif",
-        jobTitle: "Founder & Software Architect",
-        url: "https://alexseif.com",
+    "@graph": [
+      {
+        "@type": "Service",
+        "@id": "https://alexseif.com/private-ai/ngo-eoi#service",
+        name: "Sandcastle Private AI for Consultancies & NGOs (EOIs & Proposals)",
+        serviceType:
+          "Private AI EOI Drafting, Multilingual CV Matching & Donor Archive Search",
+        url: "https://alexseif.com/private-ai/ngo-eoi",
+        provider: {
+          "@type": "Organization",
+          "@id": "https://alexseif.com/#sandcastle-holdings",
+          name: "Sandcastle Holdings LLC",
+          alternateName: "شركة ساند كاسلز هولدنج ش.ذ.م.م",
+          identifier: "CR #62661",
+          taxID: "783-874-197",
+          url: "https://alexseif.com/private-ai",
+          founder: {
+            "@type": "Person",
+            "@id": "https://alexseif.com/#alexseif",
+            name: "Alex Seif",
+            jobTitle: "Founder & Software Architect",
+            url: "https://alexseif.com",
+          },
+        },
+        audience: {
+          "@type": "Audience",
+          audienceType:
+            "Development Consultancies, Engineering Firms, and International NGOs",
+        },
+        description: PAGE_DESCRIPTION,
+        areaServed: [
+          "European Union",
+          "Netherlands",
+          "United Kingdom",
+          "Egypt",
+          "Middle East",
+          "Africa",
+          "Worldwide",
+        ],
       },
-    },
-    audience: {
-      "@type": "Audience",
-      audienceType:
-        "Development Consultancies, Engineering Firms, and International NGOs",
-    },
-    description: PAGE_DESCRIPTION,
-    areaServed: [
-      "European Union",
-      "Netherlands",
-      "United Kingdom",
-      "Egypt",
-      "Middle East",
-      "Africa",
-      "Worldwide",
+      {
+        "@type": "BreadcrumbList",
+        "@id": "https://alexseif.com/private-ai/ngo-eoi#breadcrumb",
+        itemListElement: [
+          {
+            "@type": "ListItem",
+            position: 1,
+            name: "Home",
+            item: "https://alexseif.com",
+          },
+          {
+            "@type": "ListItem",
+            position: 2,
+            name: "Private AI",
+            item: "https://alexseif.com/private-ai",
+          },
+          {
+            "@type": "ListItem",
+            position: 3,
+            name: "Consultancies & NGOs",
+            item: "https://alexseif.com/private-ai/ngo-eoi",
+          },
+        ],
+      },
+      {
+        "@type": "FAQPage",
+        "@id": "https://alexseif.com/private-ai/ngo-eoi#faq",
+        mainEntity: NGO_FAQS.map((faq) => ({
+          "@type": "Question",
+          name: faq.question,
+          acceptedAnswer: {
+            "@type": "Answer",
+            text: faq.answer,
+          },
+        })),
+      },
     ],
   };
 
@@ -172,7 +253,7 @@ export default function NgoEoiPrivateAiPage() {
           <section className="space-y-10 border-b border-border/50 pb-20">
             <PrivateAiHeaderBar verticalLabel="Consultancies & NGOs" />
 
-            <Reveal className="space-y-7 max-w-3xl">
+            <div className="space-y-7 max-w-3xl">
               <p className="text-primary text-xs font-mono tracking-[0.24em] uppercase">
                 UN · GIZ · EU · AfDB · USAID & International Donor Bids
               </p>
@@ -208,7 +289,7 @@ export default function NgoEoiPrivateAiPage() {
                   <span>Compare All Privacy Tiers</span>
                 </Link>
               </div>
-            </Reveal>
+            </div>
           </section>
 
           {/* INTERACTIVE ANIMATED STORY DIAGRAM (NGO / EOI SCENARIO) */}
@@ -324,6 +405,15 @@ export default function NgoEoiPrivateAiPage() {
               <GdprBadge compact className="w-full" />
             </div>
           </section>
+
+          <Hairline className="h-px bg-border/60 w-full" />
+
+          {/* COMPACT FAQ */}
+          <PrivateAiFaqSection
+            eyebrow="Common Questions"
+            heading="Direct answers for bidding and proposal teams."
+            items={NGO_FAQS}
+          />
 
           {/* STAGE A READINESS AUDIT CTA */}
           <Reveal>

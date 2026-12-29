@@ -24,31 +24,45 @@ import { PrivateAiStoryDiagram } from "@/components/private-ai/PrivateAiStoryDia
 import { WorkflowContrastStrip } from "@/components/private-ai/PrivateAiVisualProof";
 import { GdprBadge } from "@/components/private-ai/GdprBadge";
 import {
+  PrivateAiFaqSection,
+  type PrivateAiFaqItem,
+} from "@/components/private-ai/PrivateAiFaqSection";
+import {
   Hairline,
   Reveal,
   StaggerContainer,
   StaggerItem,
 } from "@/components/motion/MotionPrimitives";
 
+const PAGE_TITLE = "Private AI for Law Firms & Arbitration";
 const PAGE_DESCRIPTION =
-  "Private AI for law firms, criminal and cassation practices, and international arbitration teams (ICC, ICSID, CRCICA, LCIA). Cross-check timelines, retrieve Arabic, English, and French rules with verbatim page citations, and deploy on an air-gapped office box.";
+  "Air-gapped private AI for law firms and arbitration (CRCICA, ICC, ICSID, LCIA). Search AR/EN/FR case bundles with verbatim citations and PDPL alignment.";
 
 export const metadata: Metadata = {
-  title: "Private AI for Law Firms & Arbitration Practices",
+  title: PAGE_TITLE,
   description: PAGE_DESCRIPTION,
   alternates: {
     canonical: "https://alexseif.com/private-ai/law-firms",
   },
   openGraph: {
-    title: "Private AI for Law Firms & Arbitration Practices | Alex Seif",
+    title: `${PAGE_TITLE} | Alex Seif`,
     description: PAGE_DESCRIPTION,
     url: "https://alexseif.com/private-ai/law-firms",
     type: "website",
+    images: [
+      {
+        url: "/og/og-private-ai-law.png",
+        width: 1200,
+        height: 630,
+        alt: "Private AI for Law Firms & Arbitration Practices",
+      },
+    ],
   },
   twitter: {
     card: "summary_large_image",
-    title: "Private AI for Law Firms & Arbitration Practices | Alex Seif",
+    title: `${PAGE_TITLE} | Alex Seif`,
     description: PAGE_DESCRIPTION,
+    images: ["/og/og-private-ai-law.png"],
   },
 };
 
@@ -118,43 +132,111 @@ const AIRGAP_POINTS = [
   "Zero public model training, zero third-party data retention, and complete firm custody of hardware, files, and backups.",
 ];
 
+const LAW_FAQS: PrivateAiFaqItem[] = [
+  {
+    question:
+      "How does Sandcastle Private AI protect bar privilege and Egypt's PDPL (Law No. 151 of 2020)?",
+    answer:
+      "Client files, investigation records, and partner memos are never uploaded to public consumer AI tools or shared multi-tenant clouds. Deployments enforce matter-level workspace isolation, local data custody aligned with Egypt's PDPL (Law No. 151 of 2020) and GDPR principles, and contractual zero public model training.",
+  },
+  {
+    question:
+      "Can it run on a 100% air-gapped office box with zero outbound internet traffic?",
+    answer:
+      "Yes. Tier 01 installs dedicated hardware physically inside your law firm's server room or office so zero outbound internet packets leave your building. All indexing, retrieval, and querying execute strictly offline under your firm's physical custody.",
+  },
+  {
+    question:
+      "Does it handle bilingual Arabic, English, and French case bundles and CRCICA, ICC, ICSID, and LCIA rules?",
+    answer:
+      "Yes. The retrieval pipeline indexes scanned and digital Arabic, English, and French pleadings, contracts, police and prosecution transcripts, cassation rulings, and institutional arbitration libraries (CRCICA, ICC, ICSID, and LCIA) in their original languages without losing cross-lingual context.",
+  },
+  {
+    question:
+      "How do you prevent hallucinated articles, dates, or witness quotes?",
+    answer:
+      "Every extracted timeline entry, clause summary, or precedent reference must include a verbatim [Document, Page] citation pointing back to the exact exhibit. When a requested fact, statutory article, or witness detail does not appear in the record, the system refuses to guess and explicitly reports it as absent (غير وارد في المستندات).",
+  },
+];
+
 export default function LawFirmsPrivateAiPage() {
   const jsonLd = {
     "@context": "https://schema.org",
-    "@type": "Service",
-    name: "Sandcastle Private AI for Law Firms & Arbitration Practices",
-    serviceType:
-      "Air-Gapped & Private AI Case Review, Bilingual Legal Retrieval & Arbitration Research",
-    url: "https://alexseif.com/private-ai/law-firms",
-    provider: {
-      "@type": "Organization",
-      "@id": "https://alexseif.com/#sandcastle-holdings",
-      name: "Sandcastle Holdings LLC",
-      alternateName: "شركة ساند كاسلز هولدنج ش.ذ.م.م",
-      identifier: "CR #62661",
-      taxID: "783-874-197",
-      url: "https://alexseif.com/private-ai",
-      founder: {
-        "@type": "Person",
-        "@id": "https://alexseif.com/#alexseif",
-        name: "Alex Seif",
-        jobTitle: "Founder & Software Architect",
-        url: "https://alexseif.com",
+    "@graph": [
+      {
+        "@type": "Service",
+        "@id": "https://alexseif.com/private-ai/law-firms#service",
+        name: "Sandcastle Private AI for Law Firms & Arbitration Practices",
+        serviceType:
+          "Air-Gapped & Private AI Case Review, Bilingual Legal Retrieval & Arbitration Research",
+        url: "https://alexseif.com/private-ai/law-firms",
+        provider: {
+          "@type": "Organization",
+          "@id": "https://alexseif.com/#sandcastle-holdings",
+          name: "Sandcastle Holdings LLC",
+          alternateName: "شركة ساند كاسلز هولدنج ش.ذ.م.م",
+          identifier: "CR #62661",
+          taxID: "783-874-197",
+          url: "https://alexseif.com/private-ai",
+          founder: {
+            "@type": "Person",
+            "@id": "https://alexseif.com/#alexseif",
+            name: "Alex Seif",
+            jobTitle: "Founder & Software Architect",
+            url: "https://alexseif.com",
+          },
+        },
+        audience: {
+          "@type": "Audience",
+          audienceType:
+            "Law Firms, Criminal and Cassation Practices, and International Arbitration Counsel",
+        },
+        description: PAGE_DESCRIPTION,
+        areaServed: [
+          "Egypt",
+          "Middle East",
+          "European Union",
+          "United Kingdom",
+          "Netherlands",
+          "Worldwide",
+        ],
       },
-    },
-    audience: {
-      "@type": "Audience",
-      audienceType:
-        "Law Firms, Criminal and Cassation Practices, and International Arbitration Counsel",
-    },
-    description: PAGE_DESCRIPTION,
-    areaServed: [
-      "Egypt",
-      "Middle East",
-      "European Union",
-      "United Kingdom",
-      "Netherlands",
-      "Worldwide",
+      {
+        "@type": "BreadcrumbList",
+        "@id": "https://alexseif.com/private-ai/law-firms#breadcrumb",
+        itemListElement: [
+          {
+            "@type": "ListItem",
+            position: 1,
+            name: "Home",
+            item: "https://alexseif.com",
+          },
+          {
+            "@type": "ListItem",
+            position: 2,
+            name: "Private AI",
+            item: "https://alexseif.com/private-ai",
+          },
+          {
+            "@type": "ListItem",
+            position: 3,
+            name: "Law Firms & Arbitration",
+            item: "https://alexseif.com/private-ai/law-firms",
+          },
+        ],
+      },
+      {
+        "@type": "FAQPage",
+        "@id": "https://alexseif.com/private-ai/law-firms#faq",
+        mainEntity: LAW_FAQS.map((faq) => ({
+          "@type": "Question",
+          name: faq.question,
+          acceptedAnswer: {
+            "@type": "Answer",
+            text: faq.answer,
+          },
+        })),
+      },
     ],
   };
 
@@ -171,7 +253,7 @@ export default function LawFirmsPrivateAiPage() {
           <section className="space-y-10 border-b border-border/50 pb-20">
             <PrivateAiHeaderBar verticalLabel="Law Firms & Arbitration" />
 
-            <Reveal className="space-y-7 max-w-3xl">
+            <div className="space-y-7 max-w-3xl">
               <p className="text-primary text-xs font-mono tracking-[0.24em] uppercase">
                 Criminal & Cassation Litigation · ICC · ICSID · CRCICA · LCIA
               </p>
@@ -208,7 +290,7 @@ export default function LawFirmsPrivateAiPage() {
                   <span>Compare All Privacy Tiers</span>
                 </Link>
               </div>
-            </Reveal>
+            </div>
           </section>
 
           {/* INTERACTIVE ANIMATED STORY DIAGRAM (LAW & ARBITRATION SCENARIO) */}
@@ -335,6 +417,15 @@ export default function LawFirmsPrivateAiPage() {
               <GdprBadge compact className="w-full" />
             </div>
           </section>
+
+          <Hairline className="h-px bg-border/60 w-full" />
+
+          {/* COMPACT FAQ */}
+          <PrivateAiFaqSection
+            eyebrow="Common Questions"
+            heading="Direct answers on privilege, air-gapping, and citations."
+            items={LAW_FAQS}
+          />
 
           {/* STAGE A READINESS AUDIT CTA */}
           <Reveal>
