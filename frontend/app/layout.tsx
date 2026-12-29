@@ -13,12 +13,12 @@ import './globals.css'
 const _amiri = localFont({
   src: [
     {
-      path: '../public/fonts/Amiri_Regular.ttf',
+      path: '../public/fonts/Amiri_Regular.woff2',
       weight: '400',
       style: 'normal',
     },
     {
-      path: '../public/fonts/Amiri_Bold.ttf',
+      path: '../public/fonts/Amiri_Bold.woff2',
       weight: '700',
       style: 'normal',
     },
@@ -68,12 +68,21 @@ export const metadata: Metadata = {
     title: 'Alex Seif | Built for What Comes Next',
     description:
       'Fast websites, custom platforms, and private AI trained on your own files. Work directly with a long-term technical partner.',
+    images: [
+      {
+        url: '/og/og-default.png',
+        width: 1200,
+        height: 630,
+        alt: 'Alex Seif | Websites, Custom Systems & Private AI',
+      },
+    ],
   },
   twitter: {
     card: 'summary_large_image',
     title: 'Alex Seif | Built for What Comes Next',
     description:
       'Fast websites, custom platforms, and private AI trained on your own files. Direct, long-term technical partnership.',
+    images: ['/og/og-default.png'],
   },
   icons: {
     icon: [
@@ -83,6 +92,68 @@ export const metadata: Metadata = {
     ],
     apple: '/apple-icon.png',
   },
+}
+
+const rootJsonLd = {
+  '@context': 'https://schema.org',
+  '@graph': [
+    {
+      '@type': 'Person',
+      '@id': 'https://alexseif.com/#alexseif',
+      name: 'Alex Seif',
+      jobTitle: 'Software Architect, Technical Partner & Founder of Sandcastle Holdings LLC',
+      url: 'https://alexseif.com',
+      sameAs: [
+        'https://github.com/alexseif',
+        'https://github.com/sandcastle-holdings',
+        'https://linkedin.com/in/alexseif',
+      ],
+      worksFor: {
+        '@id': 'https://alexseif.com/#sandcastle-holdings',
+      },
+      description:
+        'Software Architect and Founder of Sandcastle Holdings LLC building Sandcastle Private AI citation-locked document retrieval systems, PHP/Symfony, Drupal, Moodle LMS, and WordPress architectures, and ongoing technical partnerships.',
+      areaServed: ['Netherlands', 'Europe', 'United Kingdom', 'Egypt', 'UAE', 'Saudi Arabia', 'Global'],
+      knowsAbout: [
+        'Sandcastle Private AI Knowledge & EOI Proposal Systems (RAG & MCP)',
+        'Air-Gapped & On-Premise Private AI',
+        'Software Architecture',
+        'Drupal Enterprise',
+        'Moodle LMS & E-Learning',
+        'PHP 8 & Symfony',
+        'WordPress',
+        'Linux, Nginx & Cloudflare',
+        'PostgreSQL & MySQL Optimization',
+        'NGO & Practitioner Technical Stewardship',
+        'GDPR & Egypt PDPL-Aligned Infrastructure',
+      ],
+    },
+    {
+      '@type': 'Organization',
+      '@id': 'https://alexseif.com/#sandcastle-holdings',
+      name: 'Sandcastle Holdings LLC',
+      legalName: 'Sandcastle Holdings LLC',
+      alternateName: 'شركة ساند كاسلز هولدنج ش.ذ.م.م',
+      identifier: 'CR #62661',
+      taxID: '783-874-197',
+      url: 'https://alexseif.com',
+      founder: {
+        '@id': 'https://alexseif.com/#alexseif',
+      },
+      sameAs: ['https://github.com/sandcastle-holdings'],
+      description:
+        'Sandcastle Holdings LLC (CR #62661, Tax ID 783-874-197, UNGM #1324157) is the software architecture and Private AI engineering firm founded by Alex Seif, provider of Sandcastle Private AI (distinct from unrelated open-source Python packages named sandcastle-ai).',
+    },
+    {
+      '@type': 'WebSite',
+      '@id': 'https://alexseif.com/#website',
+      url: 'https://alexseif.com',
+      name: 'Alex Seif | Sandcastle Holdings LLC',
+      publisher: {
+        '@id': 'https://alexseif.com/#sandcastle-holdings',
+      },
+    },
+  ],
 }
 
 export default function RootLayout({
@@ -129,32 +200,11 @@ j=d.createElement(s),dl=l!='dataLayer'?'&l='+l:'';j.async=true;j.src=
           </MotionProvider>
         </ChristmasProvider>
 
-        {/* Schema.org JSON-LD */}
-        <Script id="schema-org" type="application/ld+json" strategy="afterInteractive">
-          {`
-            {
-              "@context": "https://schema.org",
-              "@type": ["Person", "ProfessionalService"],
-              "name": "Alex Seif",
-              "jobTitle": "Software Architect, Technical Partner & Founder of Sandcastle Holdings",
-              "url": "https://alexseif.com",
-              "description": "Software Architect and Founder of Sandcastle Holdings building private AI knowledge and EOI/proposal RAG systems, PHP/Symfony and WordPress FSE architectures, and ongoing technical partnerships.",
-              "areaServed": ["Netherlands", "Europe", "United Kingdom", "Egypt", "UAE", "Saudi Arabia", "Global"],
-              "knowsAbout": [
-                "Private AI Knowledge & EOI Proposal Systems (RAG)",
-                "Software Architecture",
-                "Drupal Enterprise",
-                "Moodle LMS & E-Learning",
-                "PHP 8 & Symfony",
-                "WordPress",
-                "Linux, Nginx & Cloudflare",
-                "PostgreSQL & MySQL Optimization",
-                "NGO & Practitioner Technical Stewardship",
-                "GDPR-Aligned Infrastructure"
-              ]
-            }
-          `}
-        </Script>
+        {/* Schema.org JSON-LD (server-rendered for search and AI crawlers) */}
+        <script
+          type="application/ld+json"
+          dangerouslySetInnerHTML={{ __html: JSON.stringify(rootJsonLd) }}
+        />
       </body>
     </html>
   )
