@@ -40,7 +40,7 @@ We build Sandcastle Private AI (https://alexseif.com/private-ai): citation-locke
 Core Practices:
 - Consultancies & NGOs: Multilingual project archive search, expert CV matching, and cited Expression of Interest (EOI) and proposal drafting for UN, GIZ, EU, and AfDB tenders.
 - Law Firms & Arbitration: Privileged case bundle review, cross-document timeline checks, and bilingual legal libraries for litigation and ICC, ICSID, CRCICA, and LCIA arbitration.
-- Enterprise Web & Ongoing Technical Partnership: Drupal, Moodle LMS, WordPress, PHP 8 / Symfony, and long-term performance, security, and infrastructure stewardship.
+- Enterprise Web & Ongoing Technical Partner: Drupal, Moodle LMS, WordPress, PHP 8 / Symfony, and long-term performance, security, and infrastructure support.
 
 [Headquarters]
 Mohandessin, Agouza, Giza, Egypt
@@ -91,7 +91,7 @@ Software Architect & Founder at @sandcastle-holdings (20+ years). Building Sandc
 ======================================================================
 
 [50-Word Description]
-Founded by software architect Alex Seif (20+ years since 2004), Sandcastle Holdings LLC (CR #62661, UNGM #1324157) builds Sandcastle Private AI (citation-locked EU and air-gapped private AI for NGOs, consultancies, and law firms), enterprise web platforms (WordPress, Drupal, Moodle LMS, Symfony), and provides ongoing technical stewardship.
+Founded by software architect Alex Seif (20+ years since 2004), Sandcastle Holdings LLC (CR #62661, UNGM #1324157) builds Sandcastle Private AI (citation-locked EU and air-gapped private AI for NGOs, consultancies, and law firms), enterprise web platforms (WordPress, Drupal, Moodle LMS, Symfony), and acts as a long-term technical partner.
 
 [Primary Category]
 Software Company
