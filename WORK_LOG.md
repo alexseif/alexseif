@@ -62,3 +62,37 @@
    - Fine-tune any additional metadata / SEO descriptions.
 3. **Outreach & Job Application Strategy:**
    - Prepare Dutch recruiter cover notes and personalized application blurbs tailored to the new CV and `alexseif.com` case studies.
+
+---
+
+# Session Log: 2026-12-29 to 2026-12-30
+
+**Primary Objective:** Ship a buyer-first animated visual story across all three Private AI pages, pass SEO / GEO / LLM / Core Web Vitals checks while keeping the visual design identical, deploy live to `alexseif.com`, diagnose CI/CD auto-deploy, and start Tier 1 entity profiles (GitHub + LinkedIn).
+
+## 1. Private AI Visual Story & Animated Diagram
+- **Spec, Plan & Todo:** [`ai-work/spec/private-ai-visual-story-spec.md`](file:///var/www/alexseif.com/ai-work/spec/private-ai-visual-story-spec.md), [`ai-work/plan/private-ai-visual-story-plan.md`](file:///var/www/alexseif.com/ai-work/plan/private-ai-visual-story-plan.md), [`ai-work/todo/private-ai-visual-story-todo.md`](file:///var/www/alexseif.com/ai-work/todo/private-ai-visual-story-todo.md) (`e34a99a6`, `86bb7c1b`).
+- **Interactive Animated Diagram ([`PrivateAiStoryDiagram.tsx`](file:///var/www/alexseif.com/frontend/components/private-ai/PrivateAiStoryDiagram.tsx), `cf8b6a39`):** Shared 3-zone Framer Motion + SVG "Locked Research Room" visual story with `Plain English` (ELI5 default) vs. `Technical View` toggle, scenario switcher (`General`, `NGOs`, `Law Firms`) on `/private-ai`, padlocked restricted cabinets, animated `BLOCKED: 0% LEAKED` barrier, clickable `[Document, Page]` citations, and live `[NOT IN YOUR FILES]` / `غير وارد في المستندات` honest refusal demo.
+- **Visual Proof & Before/After Strips ([`PrivateAiVisualProof.tsx`](file:///var/www/alexseif.com/frontend/components/private-ai/PrivateAiVisualProof.tsx), `c4adfe69`):** Empirical `1/4` naive vs. `4/4` tuned recall and `0%` external training comparison, plus NGO and Law workflow contrast strips.
+- **Page Integrations & Cleanup (`b5587729`, `fb9b9214`, `66b1fab7`):** Integrated diagrams, visual proof, and restored [`GdprBadge.tsx`](file:///var/www/alexseif.com/frontend/components/private-ai/GdprBadge.tsx) across `/private-ai`, `/private-ai/ngo-eoi`, and `/private-ai/law-firms`; removed orphaned `ArchitecturePipeline.tsx`.
+
+## 2. SEO, GEO, Page Speed & LLM Remediation (Option A)
+- **Spec, Plan & Todo:** [`ai-work/spec/seo-geo-perf-remediation-spec.md`](file:///var/www/alexseif.com/ai-work/spec/seo-geo-perf-remediation-spec.md), [`ai-work/plan/seo-geo-perf-remediation-plan.md`](file:///var/www/alexseif.com/ai-work/plan/seo-geo-perf-remediation-plan.md), [`ai-work/todo/seo-geo-perf-remediation-todo.md`](file:///var/www/alexseif.com/ai-work/todo/seo-geo-perf-remediation-todo.md) (`acb4fecc`, `47729883`).
+- **Performance (`bc93ac27`, `9ffdc2ee`):**
+  - Converted/subsetted `Amiri_Regular.ttf` and `Amiri_Bold.ttf` (`807 KB` total) to `.woff2` (`~218 KB` total, `-588 KB`/load) with full Arabic shaping preserved.
+  - Removed SSR `opacity: 0` FCP/LCP blocks in `template.tsx`, `HeroSection.tsx`, and all 3 Private AI heroes (local mobile LCP improved from `952ms` to `156-160ms`, `CLS = 0.000`).
+  - Converted homepage `/` and `lib/projects.ts` from `force-dynamic` / `no-store` to `300s` ISR.
+  - Added 5 security headers (`HSTS`, `X-Content-Type-Options`, `X-Frame-Options`, `Referrer-Policy`, `Permissions-Policy`) in `next.config.mjs`.
+- **SEO, OG Cards & LLM Manifests (`1452b79e`, `3cf74be1`, `9999bb88`, `5fca426c`):**
+  - Generated 4 crisp `1200x630` dark-blueprint OG PNGs (`frontend/public/og/*.png`) and wired `og:image` across all 9 audited routes.
+  - Moved root JSON-LD in `layout.tsx` to SSR `<script type="application/ld+json">` (`@graph`: `Person`, `Organization`, `WebSite` with `sameAs` and brand disambiguation).
+  - Updated `robots.ts` to explicitly allow `GPTBot`, `OAI-SearchBot`, `ChatGPT-User`, `ClaudeBot`, `PerplexityBot`, and `Google-Extended`.
+  - Rewrote `public/llms.txt` and created `public/llms-full.txt` covering Egypt PDPL (Law No. 151 of 2020), GDPR/EU AI Act, CRCICA/ICC/ICSID/LCIA, UN/GIZ/EU/AfDB EOIs, and brand disambiguation from PyPI `sandcastle-ai`.
+  - Trimmed Private AI SERP titles (`51-54` chars) and descriptions (`150-152` chars), and added `BreadcrumbList` + `FAQPage` JSON-LD backed by collapsed native `<details>` FAQs ([`PrivateAiFaqSection.tsx`](file:///var/www/alexseif.com/frontend/components/private-ai/PrivateAiFaqSection.tsx)).
+
+## 3. Production Deployment, CI/CD Root Cause & Tier 1 Entity Profiles
+- **Production Live (`139.59.152.188`):** Deployed via `./deployer.sh` and verified HTTP `200` on `/`, `/private-ai`, `/private-ai/ngo-eoi`, `/private-ai/law-firms`, `/llms-full.txt`, `/og/og-private-ai*.png`, SSR FAQs, animated diagram, GDPR badge, and HSTS header.
+- **CI/CD Auto-Deploy Diagnosis:** Updated GitHub secret `SSH_HOST` to `139.59.152.188`. Compared against working `work.alexseif.com` (`ci-cd.yml`), which runs on the exact same server/port `22` using single-connection `appleboy/ssh-action@v1.2.0`; `alexseif`'s `deploy.yml` triggers `Connection timed out` due to the multi-connection `ssh-keyscan` + `scp` burst hitting SSH rate limiting (`ufw limit`). Pending approval to switch `deploy.yml` to `appleboy/ssh-action@v1.2.0`.
+- **Tier 1 Entity Profiles:**
+  - **GitHub:** Updated `sandcastle-holdings` org metadata and published `sandcastle-holdings/.github/profile/README.md`.
+  - **LinkedIn:** Created `Sandcastle Holdings LLC` Company Page (`linkedin.com/company/147199095/`), updated personal headline, added 3 Private AI Featured links, and saved clean copy-paste kit to [`ai-work/linkedin-and-profiles-copy.txt`](file:///var/www/alexseif.com/ai-work/linkedin-and-profiles-copy.txt).
+
