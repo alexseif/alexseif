@@ -91,7 +91,7 @@
 
 ## 3. Production Deployment, CI/CD Root Cause & Tier 1 Entity Profiles
 - **Production Live (`139.59.152.188`):** Deployed via `./deployer.sh` and verified HTTP `200` on `/`, `/private-ai`, `/private-ai/ngo-eoi`, `/private-ai/law-firms`, `/llms-full.txt`, `/og/og-private-ai*.png`, SSR FAQs, animated diagram, GDPR badge, and HSTS header.
-- **CI/CD Auto-Deploy Diagnosis:** Updated GitHub secret `SSH_HOST` to `139.59.152.188`. Compared against working `work.alexseif.com` (`ci-cd.yml`), which runs on the exact same server/port `22` using single-connection `appleboy/ssh-action@v1.2.0`; `alexseif`'s `deploy.yml` triggers `Connection timed out` due to the multi-connection `ssh-keyscan` + `scp` burst hitting SSH rate limiting (`ufw limit`). Pending approval to switch `deploy.yml` to `appleboy/ssh-action@v1.2.0`.
+- **CI/CD Auto-Deploy Fixed & Verified:** Updated GitHub secret `SSH_HOST` to `139.59.152.188` and switched [`.github/workflows/deploy.yml`](file:///var/www/alexseif.com/.github/workflows/deploy.yml) (`14ec1d4d`) from the multi-connection `ssh-keyscan` + `scp` burst (which tripped `ufw limit 22/tcp`) to single-connection `appleboy/ssh-action@v1.2.0` matching `work.alexseif.com`. Verified green end-to-end production auto-deploy on push (`run 52667534791`, `1m7s`).
 - **Tier 1 Entity Profiles:**
   - **GitHub:** Updated `sandcastle-holdings` org metadata and published `sandcastle-holdings/.github/profile/README.md`.
   - **LinkedIn:** Created `Sandcastle Holdings LLC` Company Page (`linkedin.com/company/147199095/`), updated personal headline, added 3 Private AI Featured links, and saved clean copy-paste kit to [`ai-work/linkedin-and-profiles-copy.txt`](file:///var/www/alexseif.com/ai-work/linkedin-and-profiles-copy.txt).
