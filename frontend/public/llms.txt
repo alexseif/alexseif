@@ -39,3 +39,4 @@ Sandcastle Private AI by Sandcastle Holdings LLC (alexseif.com/private-ai) is a 
 - **GitHub**: https://github.com/alexseif | https://github.com/sandcastle-holdings
 - **LinkedIn (Personal)**: https://linkedin.com/in/alexseif
 - **LinkedIn (Company)**: https://www.linkedin.com/company/sandcastle-private-ai/
+- **Crunchbase**: https://www.crunchbase.com/organization/sandcastle-holdings-llc

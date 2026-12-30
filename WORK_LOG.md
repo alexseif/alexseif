@@ -92,7 +92,11 @@
 ## 3. Production Deployment, CI/CD Root Cause & Tier 1 Entity Profiles
 - **Production Live (`139.59.152.188`):** Deployed via `./deployer.sh` and verified HTTP `200` on `/`, `/private-ai`, `/private-ai/ngo-eoi`, `/private-ai/law-firms`, `/llms-full.txt`, `/og/og-private-ai*.png`, SSR FAQs, animated diagram, GDPR badge, and HSTS header.
 - **CI/CD Auto-Deploy Fixed & Verified:** Updated GitHub secret `SSH_HOST` to `139.59.152.188` and switched [`.github/workflows/deploy.yml`](file:///var/www/alexseif.com/.github/workflows/deploy.yml) (`14ec1d4d`) from the multi-connection `ssh-keyscan` + `scp` burst (which tripped `ufw limit 22/tcp`) to single-connection `appleboy/ssh-action@v1.2.0` matching `work.alexseif.com`. Verified green end-to-end production auto-deploy on push (`run 52667534791`, `1m7s`).
-- **Tier 1 Entity Profiles:**
+- **Tier 1 Entity Profiles & Brand Asset Sync:**
   - **GitHub:** Updated `sandcastle-holdings` org metadata and published `sandcastle-holdings/.github/profile/README.md`.
-  - **LinkedIn:** Created `Sandcastle Holdings LLC` Company Page (`linkedin.com/company/147199095/`), updated personal headline, added 3 Private AI Featured links, and saved clean copy-paste kit to [`ai-work/linkedin-and-profiles-copy.txt`](file:///var/www/alexseif.com/ai-work/linkedin-and-profiles-copy.txt).
+  - **LinkedIn:** Created `Sandcastle Holdings LLC` Company Page (`https://www.linkedin.com/company/sandcastle-private-ai/`), updated personal headline, and added 3 Private AI Featured links.
+  - **Google Business Profile:** Set up `Sandcastle Holdings LLC` with newly generated Architectural Navy (`#1B3A5C`) square logos (`512x512` and `250x250`).
+  - **Crunchbase:** Published `https://www.crunchbase.com/organization/sandcastle-holdings-llc` and wired it alongside LinkedIn and GitHub into `sameAs` in `frontend/app/layout.tsx`, `llms.txt`, and `llms-full.txt`.
+  - **Asset Organization (`~/Desktop/Alex Seif`):** Synced active Option A navy logos (`sandcastle-private-ai-stacked.svg`, `sandcastle-logo-navy-{512,250}.png`), `1200x630` OG cards (`branding/social-og/`), and plain-text copy kit (`branding/descriptions/LINKEDIN_AND_DIRECTORY_COPY.txt`), updating both `BRAND_KIT.md` and `ASSET_REGISTRY.md`.
+  - **Next (User in progress):** Confirm public vendor website on UNGM (`#1324157`), then push `master` to trigger green auto-deploy of the updated `sameAs` graph.
 

@@ -15,6 +15,7 @@
 - **GitHub**: https://github.com/alexseif and https://github.com/sandcastle-holdings
 - **LinkedIn (Personal)**: https://linkedin.com/in/alexseif
 - **LinkedIn (Company)**: https://www.linkedin.com/company/sandcastle-private-ai/
+- **Crunchbase**: https://www.crunchbase.com/organization/sandcastle-holdings-llc
 - **Active Experience**: Software architecture, regulated systems, and production web engineering since 2004 (20+ years).
 - **Regions Served**: European Union, Netherlands, United Kingdom, Egypt, Middle East, Africa, and Worldwide.
 
