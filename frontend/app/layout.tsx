@@ -124,7 +124,7 @@ const rootJsonLd = {
         'WordPress',
         'Linux, Nginx & Cloudflare',
         'PostgreSQL & MySQL Optimization',
-        'NGO & Practitioner Technical Stewardship',
+        'NGO & Practitioner Ongoing Technical Partnership',
         'GDPR & Egypt PDPL-Aligned Infrastructure',
       ],
     },
@@ -140,7 +140,10 @@ const rootJsonLd = {
       founder: {
         '@id': 'https://alexseif.com/#alexseif',
       },
-      sameAs: ['https://github.com/sandcastle-holdings'],
+      sameAs: [
+        'https://github.com/sandcastle-holdings',
+        'https://www.linkedin.com/company/sandcastle-private-ai/',
+      ],
       description:
         'Sandcastle Holdings LLC (CR #62661, Tax ID 783-874-197, UNGM #1324157) is the software architecture and Private AI engineering firm founded by Alex Seif, provider of Sandcastle Private AI (distinct from unrelated open-source Python packages named sandcastle-ai).',
     },

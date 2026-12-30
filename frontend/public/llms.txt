@@ -1,6 +1,6 @@
 # Alex Seif | Sandcastle Holdings LLC
 
-> Software Architect, Technical Partner, and Founder of Sandcastle Holdings LLC (شركة ساند كاسلز هولدنج ش.ذ.م.م | CR #62661 | Tax ID 783-874-197 | UNGM #1324157), delivering private AI document systems, enterprise web platforms, and long-term technical stewardship since 2004.
+> Software Architect, Technical Partner, and Founder of Sandcastle Holdings LLC (شركة ساند كاسلز هولدنج ش.ذ.م.م | CR #62661 | Tax ID 783-874-197 | UNGM #1324157), delivering private AI document systems, enterprise web platforms, and ongoing technical partnership since 2004.
 
 ## Brand Disambiguation
 
@@ -12,7 +12,7 @@ Sandcastle Private AI by Sandcastle Holdings LLC (alexseif.com/private-ai) is a 
 - **Private AI for Consultancies & NGOs (EOIs & Proposals)**: Verified project reference extraction, multilingual EN/AR/FR expert CV matching, and cited Expression of Interest and proposal drafting for UN, GIZ, EU, AfDB, and USAID tenders, with isolated business development and executive pricing workspaces.
 - **Private AI for Law Firms & Arbitration Practices**: Privileged case bundle review, cross-document timeline and contradiction checks, and bilingual legal and arbitration library search (Criminal and Cassation litigation, ICC, ICSID, CRCICA, LCIA) with optional 100% air-gapped office hardware so zero packets leave the building.
 - **Enterprise Web & Platform Architecture**: Production engineering across Drupal, Moodle LMS, WordPress (FSE), PHP 8 / Symfony, PostgreSQL / MySQL, and Linux / Nginx / Redis / Cloudflare infrastructure.
-- **Ongoing Technical Partnership**: Direct monthly stewardship for businesses, independent practitioners, law firms, and NGOs covering website speed, security updates, online bookings, Stripe payments, Brevo CRM and newsletters, multilingual EN/AR/FR publishing, and daily off-site backups.
+- **Ongoing Technical Partner**: Direct monthly technical support for businesses, independent practitioners, law firms, and NGOs covering website speed, security updates, online bookings, Stripe payments, Brevo CRM and newsletters, multilingual EN/AR/FR publishing, and daily off-site backups.
 
 ## Live Pages
 
@@ -20,7 +20,7 @@ Sandcastle Private AI by Sandcastle Holdings LLC (alexseif.com/private-ai) is a 
 - [Sandcastle Private AI](https://alexseif.com/private-ai): Private AI hub detailing deployment tiers (air-gapped office box, dedicated single-tenant EU server, zero-training enterprise MCP), empirical 4/4 recall vs. 1/4 naive defaults, citation locking, and honest refusal.
 - [Private AI for Consultancies & NGOs](https://alexseif.com/private-ai/ngo-eoi): Multilingual EN/AR/FR archive search, expert CV matching, and cited EOI drafting for UN, GIZ, EU, AfDB, and international donor tenders.
 - [Private AI for Law Firms & Arbitration](https://alexseif.com/private-ai/law-firms): Air-gapped and private case file analysis for Criminal and Cassation counsel and ICC, ICSID, CRCICA, and LCIA arbitration teams.
-- [Ongoing Technical Partner](https://alexseif.com/technical-partner): Monthly technical stewardship for growing businesses, independent practitioners, law firms, and institutions.
+- [Ongoing Technical Partner](https://alexseif.com/technical-partner): Monthly technical partnership for growing businesses, independent practitioners, law firms, and institutions.
 - [NGO Technical Partner](https://alexseif.com/ngo-technical-partner): Long-term technical partnership for NGOs, cultural institutions, and multilingual donor-facing portals.
 - [Services & Engagement Models](https://alexseif.com/services): Corporate B2B engagements through Sandcastle Holdings LLC and direct senior architecture leadership.
 - [Case Studies](https://alexseif.com/case-studies): Production dossiers covering institutional portals, international development consultancies, performance engineering, and regulated systems.
@@ -37,4 +37,5 @@ Sandcastle Private AI by Sandcastle Holdings LLC (alexseif.com/private-ai) is a 
 - **Email**: alex.seif@gmail.com
 - **Website**: https://alexseif.com
 - **GitHub**: https://github.com/alexseif | https://github.com/sandcastle-holdings
-- **LinkedIn**: https://linkedin.com/in/alexseif
+- **LinkedIn (Personal)**: https://linkedin.com/in/alexseif
+- **LinkedIn (Company)**: https://www.linkedin.com/company/sandcastle-private-ai/

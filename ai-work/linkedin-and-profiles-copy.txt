@@ -12,10 +12,8 @@ Phone / WhatsApp: +20 100 400 6332 | Email: alex.seif@gmail.com
 [Company Name]
 Sandcastle Holdings LLC
 
-[Public URL Options - try in this order since sandcastle-holdings is taken]
-sandcastle-holdings-llc
-sandcastle-holdings-eg
-sandcastle-private-ai
+[Public URL - Active Canonical]
+https://www.linkedin.com/company/sandcastle-private-ai/
 
 [Website]
 https://alexseif.com/private-ai

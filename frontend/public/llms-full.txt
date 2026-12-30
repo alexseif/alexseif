@@ -13,7 +13,8 @@
 - **Primary Website**: https://alexseif.com
 - **Email**: alex.seif@gmail.com
 - **GitHub**: https://github.com/alexseif and https://github.com/sandcastle-holdings
-- **LinkedIn**: https://linkedin.com/in/alexseif
+- **LinkedIn (Personal)**: https://linkedin.com/in/alexseif
+- **LinkedIn (Company)**: https://www.linkedin.com/company/sandcastle-private-ai/
 - **Active Experience**: Software architecture, regulated systems, and production web engineering since 2004 (20+ years).
 - **Regions Served**: European Union, Netherlands, United Kingdom, Egypt, Middle East, Africa, and Worldwide.
 
@@ -113,7 +114,7 @@ Purpose-built for law firms, criminal and cassation litigators, and internationa
 
 ### Ongoing Technical Partner (https://alexseif.com/technical-partner)
 
-Direct monthly technical stewardship from a senior software architect for growing businesses, independent practitioners (coaches, therapists, consultants, clinics), law and advisory firms, and institutions.
+Direct monthly technical partnership from a senior software architect for growing businesses, independent practitioners (coaches, therapists, consultants, clinics), law and advisory firms, and institutions.
 
 - **Speed & Uptime Monitoring**: Continuous uptime tracking and Core Web Vitals optimization across mobile and desktop.
 - **Security & Safe Updates**: Tested software, server, and plugin updates, SSL/DNS management, and spam protection.
@@ -123,7 +124,7 @@ Direct monthly technical stewardship from a senior software architect for growin
 
 ### NGO Technical Partner (https://alexseif.com/ngo-technical-partner)
 
-Long-term technical stewardship tailored to NGOs, cultural institutions, and international development organizations managing multilingual English, Arabic, and French portals, donor reports, institutional archives, and GDPR-aligned publishing workflows.
+Long-term technical partnership tailored to NGOs, cultural institutions, and international development organizations managing multilingual English, Arabic, and French portals, donor reports, institutional archives, and GDPR-aligned publishing workflows.
 
 ### Services & Engagement Models (https://alexseif.com/services)
 
@@ -142,7 +143,7 @@ Engagements are delivered either via corporate B2B contracts and retainers throu
 ### Case Studies (https://alexseif.com/case-studies) & Verified Deployments
 
 - **Greek Community of Cairo (ekkairo.org)**: Multilingual cultural institution portal modernized for daily staff publishing and GDPR compliance.
-- **Greek Community of Alexandria (ekalexandria.org)**: Historic institutional web archive under long-term technical stewardship.
+- **Greek Community of Alexandria (ekalexandria.org)**: Historic institutional web archive maintained under a long-term technical partnership.
 - **North South Consultants Exchange (nsce-inter.com)**: International development consultancy platform supporting UN, GIZ, and EU programs with a verified +11% mobile speed improvement.
 - **Nancy Zein (nancyzein.com)**: Independent London wellness practice featuring upfront Stripe booking, Google Calendar sync, Brevo automation, 98/100 mobile PageSpeed, and 130ms TTFB.
 - **Olivia Tawadros Coaching (oliviatawadroscoaching.com)**: Self-owned coaching platform with Brevo newsletter automation and monthly technical custody.
