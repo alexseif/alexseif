@@ -14,6 +14,7 @@ LIVE OFFICIAL ENTITY URLS:
 - LinkedIn Company: https://www.linkedin.com/company/sandcastle-private-ai/
 - LinkedIn Personal: https://www.linkedin.com/in/alexseif/
 - Crunchbase: https://www.crunchbase.com/organization/sandcastle-holdings-llc
+- Clutch (pending review): https://clutch.co/profile/sandcastle-holdings
 - Google Business Profile: Sandcastle Holdings LLC (Mohandessin, Giza, Egypt)
 - UNGM Vendor ID: #1324157 (https://www.ungm.org/)
 
@@ -111,3 +112,37 @@ Computer Consultant, Internet Marketing Service / Web Designer (optional)
 
 [Street Address]
 Office 511, Unit 52, 5th Floor, 10 Gezirat Al Arab St., Mohandessin, Agouza, Giza, Egypt
+
+======================================================================
+5. TIER 2 DIRECTORIES (CLUTCH, G2, GOODFIRMS, LEGALTECH, DEVEX)
+======================================================================
+
+[Company Name (Clutch / GoodFirms / Devex)]
+Sandcastle Holdings LLC
+
+[Product Name (G2 / AlternativeTo / Legaltech Directories)]
+Sandcastle Private AI
+
+[Product Tagline (One Line)]
+Private AI trained on your own files with exact [Document, Page] citations, honest refusal, and EU or air-gapped hosting.
+
+[Primary Website URL]
+- Clutch / GoodFirms: https://alexseif.com/private-ai
+- G2 / AlternativeTo: https://alexseif.com/private-ai
+- Legaltech Directories: https://alexseif.com/private-ai/law-firms
+- Devex (NGOs): https://alexseif.com/private-ai/ngo-eoi
+
+[Logo Upload]
+/home/alexseif/Desktop/Alex Seif/Sandcastle Holdings/branding/logo/sandcastle-logo-navy-512.png
+
+[Service Focus / Categories]
+- Clutch / GoodFirms: AI Development (40%), Custom Software Development (30%), Web Development (20%), IT Managed Services / Technical Partner (10%)
+- G2: Enterprise Search, Legal AI, Knowledge Management, Document Management
+- Legaltech: Legal Research & Document Analysis, Arbitration & Litigation Support, Air-Gapped / On-Premise Legal AI
+
+[Short Description (for Clutch / G2 / GoodFirms)]
+Sandcastle Holdings LLC (CR #62661, UNGM #1324157), founded by software architect Alex Seif (20+ years since 2004), builds Sandcastle Private AI and enterprise web platforms for development consultancies, NGOs, and law firms across Europe, Egypt, and MENA. Sandcastle Private AI indexes existing multilingual archives (English, Arabic, French) on a 100% air-gapped office box or dedicated single-tenant EU server (GDPR, EU AI Act, and Egypt PDPL Law No. 151 of 2020 aligned), delivering exact [Document, Page] citations and strict refusal when facts are absent.
+
+[Key Clients to List (Publicly Verified)]
+North South Consultants Exchange (NSCE), Greek Community of Cairo (EKK), Greek Community of Alexandria (EKA), Nancy Zein, Olivia Tawadros Coaching
+
